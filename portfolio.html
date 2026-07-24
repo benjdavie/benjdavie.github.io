@@ -1,651 +1,9 @@
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anatomic Pathology & Molecular Oncology — University of Utah Health</title>
-<meta name="description" content="The Division of Anatomic Pathology & Molecular Oncology at the University of Utah Health provides expert diagnostic services, fellowship training, and translational research across 20+ subspecialties in partnership with ARUP Laboratories.">
-<meta property="og:title" content="Anatomic Pathology & Molecular Oncology — University of Utah Health">
-<meta property="og:description" content="30+ expert faculty. 20+ subspecialties. 5 fellowship programs. World-class diagnostic pathology in partnership with ARUP Laboratories.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://medicine.utah.edu/pathology/anatomic-pathology">
-<meta name="theme-color" content="#CC0000">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-:root {
-  --red: #CC0000;
-  --dark: #0f0f0f;
-  --off: #f5f4f2;
-  --rule: #ddd;
-  --display: 'Bebas Neue', Impact, sans-serif;
-  --sans: 'DM Sans', sans-serif;
-}
-body { font-family: var(--sans); background: #fff; color: var(--dark); font-weight: 300; font-size: 12px; line-height: 1.6; }
-a { text-decoration: none; color: inherit; }
-img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-/* ── TOPBAR ── */
-.topbar {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 1.5rem; height: 40px;
-  border-bottom: 1px solid var(--rule);
-  position: sticky; top: 0; background: #fff; z-index: 100;
-}
-.hamburger {
-  display: none; flex-direction: column; gap: 5px;
-  background: none; border: none; cursor: pointer; padding: 4px 0;
-}
-.hamburger span { display: block; width: 20px; height: 1px; background: #111; transition: all 0.2s; }
-.hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-.hamburger.open span:nth-child(2) { opacity: 0; }
-.hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.mobile-nav {
-  display: none; position: fixed; top: 40px; left: 0; right: 0;
-  background: #fff; border-bottom: 1px solid var(--rule);
-  z-index: 99; flex-direction: column;
-}
-.mobile-nav.open { display: flex; }
-.mobile-nav a {
-  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
-  color: #555; padding: 1rem 1.5rem;
-  border-bottom: 1px solid var(--rule); transition: color 0.15s;
-}
-.mobile-nav a:hover { color: var(--red); }
-.topbar-left, .topbar-right { display: flex; gap: 2rem; }
-.topbar span, .topbar a {
-  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-  color: #888; transition: color 0.15s;
-}
-.topbar a:hover { color: #111; }
-.topbar-center {
-  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #aaa;
-}
-
-/* ── HERO ── */
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid var(--rule);
-  min-height: 480px;
-}
-.hero-left {
-  padding: 2rem 1.5rem 1.5rem;
-  display: flex; flex-direction: column; justify-content: space-between;
-  border-right: 1px solid var(--rule);
-}
-.hero-meta {
-  display: flex; justify-content: space-between; align-items: flex-start;
-}
-.hero-meta-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #aaa; line-height: 1.8; }
-.hero-meta-label b { display: block; color: #111; font-weight: 400; }
-.hero-h1 {
-  font-family: var(--display);
-  font-size: clamp(5rem, 10vw, 9rem);
-  line-height: 0.9;
-  letter-spacing: 0.01em;
-  color: var(--dark);
-}
-.hero-sub {
-  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #888;
-}
-.hero-right {
-  position: relative; overflow: hidden; background: #111;
-}
-.hero-right img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: 0.8; }
-.hero-right-label {
-  position: absolute; bottom: 1rem; left: 1.25rem;
-  font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
-  color: rgba(255,255,255,0.5);
-}
-
-/* ── ABOUT ── */
-.about {
-  display: grid; grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid var(--rule);
-}
-.about-left {
-  padding: 2.5rem 1.5rem;
-  border-right: 1px solid var(--rule);
-  display: flex; flex-direction: column; justify-content: space-between;
-}
-.about-heading {
-  font-family: var(--display);
-  font-size: clamp(5rem, 8vw, 7.5rem);
-  line-height: 0.88;
-  color: var(--dark);
-}
-.about-body {
-  font-size: 12.5px; line-height: 1.85; color: #444; font-weight: 300;
-  max-width: 380px;
-}
-.about-callout {
-  border-left: 2px solid var(--red);
-  padding: 0.85rem 1rem; background: var(--off);
-  margin-top: 1.5rem;
-  font-size: 12px; line-height: 1.8; color: #555; font-weight: 300;
-}
-.about-callout a { color: var(--red); border-bottom: 1px solid rgba(204,0,0,0.3); }
-.about-right {
-  display: grid; grid-template-rows: 1fr 1fr;
-}
-.about-stat-grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid var(--rule);
-}
-.about-stat {
-  padding: 2rem 1.5rem;
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-.about-stat:nth-child(even) { border-right: none; }
-.about-stat:nth-child(3), .about-stat:nth-child(4) { border-bottom: none; }
-.about-stat-num {
-  font-family: var(--display);
-  font-size: 4rem; line-height: 0.9; color: var(--dark);
-}
-.about-stat-label {
-  font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #aaa; margin-top: 6px;
-}
-
-/* ── SECTION HEADING STYLE ── */
-.sec-head {
-  display: grid; grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid var(--rule);
-  align-items: end;
-}
-.sec-head-left {
-  padding: 2rem 1.5rem;
-  border-right: 1px solid var(--rule);
-}
-.sec-head-right { padding: 2rem 1.5rem; }
-.sec-big {
-  font-family: var(--display);
-  font-size: clamp(4rem, 7vw, 6.5rem);
-  line-height: 0.9; color: var(--dark);
-}
-.sec-desc {
-  font-size: 13px; line-height: 1.8; color: #555; font-weight: 300; max-width: 360px;
-}
-.sec-label {
-  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem;
-}
-
-/* ── SUBSPECIALTIES ── */
-.spec-grid {
-  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
-  border-bottom: 1px solid var(--rule);
-}
-.spec-col { border-right: 1px solid var(--rule); }
-.spec-col:last-child { border-right: none; }
-.spec-item {
-  padding: 0.8rem 1.25rem;
-  border-bottom: 1px solid var(--rule);
-  font-size: 12px; color: #333; font-weight: 300;
-  transition: background 0.1s, color 0.1s;
-  cursor: default;
-}
-.spec-item:hover { background: var(--dark); color: #fff; }
-.spec-item.featured { font-weight: 500; color: var(--dark); }
-.spec-item.featured:hover { background: var(--red); color: #fff; }
-
-/* ── FACULTY ── */
-.faculty-grid {
-  display: grid; grid-template-columns: 1fr 1fr 1fr;
-  border-bottom: 1px solid var(--rule);
-}
-.faculty-col { border-right: 1px solid var(--rule); }
-.faculty-col:last-child { border-right: none; }
-.faculty-item {
-  padding: 0.7rem 1.25rem;
-  border-bottom: 1px solid var(--rule);
-  display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
-  transition: background 0.1s;
-}
-.faculty-item:hover { background: var(--off); }
-.faculty-name { font-size: 12px; color: #222; font-weight: 300; }
-.faculty-name b { font-weight: 500; }
-.faculty-spec { font-size: 10px; letter-spacing: 0.05em; color: #bbb; white-space: nowrap; }
-
-/* ── FELLOWSHIPS ── */
-.fellow-grid {
-  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
-  border-bottom: 1px solid var(--rule);
-}
-.fellow-item {
-  padding: 2rem 1.25rem;
-  border-right: 1px solid var(--rule);
-}
-.fellow-item:last-child { border-right: none; }
-.fellow-num {
-  font-family: var(--display); font-size: 3.5rem;
-  color: var(--red); opacity: 0.25; line-height: 1; margin-bottom: 1rem;
-}
-.fellow-title { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dark); margin-bottom: 0.5rem; }
-.fellow-desc { font-size: 12px; color: #888; line-height: 1.7; font-weight: 300; }
-
-/* ── CAMPUS ── */
-.campus {
-  display: grid; grid-template-columns: 2fr 1fr;
-  border-bottom: 1px solid var(--rule);
-  min-height: 320px;
-}
-.campus-img { overflow: hidden; }
-.campus-img img { height: 320px; object-position: center 35%; }
-.campus-info {
-  background: var(--dark);
-  padding: 2.5rem 1.5rem;
-  display: flex; flex-direction: column; justify-content: space-between;
-}
-.campus-big {
-  font-family: var(--display);
-  font-size: 3rem; line-height: 0.95; color: #fff; letter-spacing: 0.02em;
-}
-.campus-address {
-  font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.9; font-weight: 300;
-}
-.campus-address b { color: rgba(255,255,255,0.7); font-weight: 400; display: block; margin-bottom: 0.25rem; }
-
-/* ── FOOTER ── */
-footer {
-  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
-  border-top: 3px solid var(--red);
-  background: var(--dark);
-}
-.foot-col {
-  padding: 2rem 1.5rem;
-  border-right: 1px solid rgba(255,255,255,0.07);
-}
-.foot-col:last-child { border-right: none; }
-.foot-title {
-  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: rgba(255,255,255,0.28); margin-bottom: 1rem;
-  padding-bottom: 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.07);
-}
-.foot-links { list-style: none; }
-.foot-links a {
-  display: block; font-size: 12px; color: rgba(255,255,255,0.42);
-  padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);
-  font-weight: 300; transition: color 0.15s;
-}
-.foot-links a:hover { color: rgba(255,255,255,0.82); }
-.foot-contact { font-size: 12px; color: rgba(255,255,255,0.38); line-height: 1.9; font-weight: 300; }
-.foot-contact b { color: rgba(255,255,255,0.65); font-weight: 400; display: block; }
-.foot-wordmark {
-  font-family: var(--display); font-size: 2.5rem;
-  color: rgba(255,255,255,0.12); line-height: 1; margin-bottom: 0.75rem;
-  letter-spacing: 0.03em;
-}
-.foot-sub { font-size: 11px; color: rgba(255,255,255,0.22); line-height: 1.7; }
-.foot-copy {
-  grid-column: 1 / -1;
-  padding: 1rem 1.5rem;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  display: flex; justify-content: space-between;
-}
-.foot-copy span { font-size: 10px; color: rgba(255,255,255,0.18); letter-spacing: 0.05em; }
-
-
-.faculty-link {
-  display: inline-block;
-  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--dark); border-bottom: 1px solid var(--dark);
-  padding-bottom: 2px; font-weight: 400;
-  transition: color 0.15s, border-color 0.15s;
-  margin-top: 1.5rem;
-}
-.faculty-link:hover { color: var(--red); border-color: var(--red); }
-
-.fellow-title-link { text-decoration: none; }
-.fellow-title-link .fellow-title { transition: color 0.15s; }
-.fellow-title-link:hover .fellow-title { color: var(--red); }
-
-/* ── BACK TO TOP ── */
-.back-top {
-  position: fixed; bottom: 2rem; right: 2rem;
-  width: 40px; height: 40px;
-  background: var(--dark); color: #fff;
-  border: none; cursor: pointer;
-  font-size: 16px; display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.25s, background 0.15s;
-  z-index: 200;
-}
-.back-top.visible { opacity: 1; pointer-events: auto; }
-.back-top:hover { background: var(--red); }
-
-/* ── SCROLL PROGRESS ── */
-.scroll-progress {
-  position: fixed; top: 0; left: 0; height: 2px;
-  background: var(--red); width: 0%; z-index: 999;
-  transition: width 0.1s linear;
-}
-
-/* ── CHAIR BLOCK ── */
-.chair-block {
-  border-top: 1px solid var(--rule);
-  padding: 2rem 1.5rem;
-  display: grid; grid-template-columns: 180px 1fr; gap: 0 4rem;
-  background: var(--off);
-  border-bottom: 1px solid var(--rule);
-}
-.chair-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); padding-top: 4px; }
-.chair-content { display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap; }
-.chair-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--dark); line-height: 1; }
-.chair-title { font-size: 12px; color: #888; font-weight: 300; letter-spacing: 0.05em; }
-
-/* ── RECOGNITION BAR ── */
-.recognition {
-  background: var(--dark); color: white;
-  padding: 1.25rem 1.5rem;
-  display: flex; align-items: center; gap: 0;
-  overflow-x: auto; border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-.recog-item {
-  display: flex; align-items: center; gap: 1.5rem;
-  padding: 0 2.5rem; border-right: 1px solid rgba(255,255,255,0.1);
-  white-space: nowrap; flex-shrink: 0;
-}
-.recog-item:first-child { padding-left: 0; }
-.recog-item:last-child { border-right: none; }
-.recog-star { color: var(--red); font-size: 14px; }
-.recog-text { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
-
-/* ── FELLOWSHIP DEADLINE ── */
-.fellow-deadline {
-  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--red); margin-top: 0.75rem; font-weight: 400;
-}
-.fellow-apply {
-  display: inline-block; margin-top: 0.5rem;
-  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: #888; border-bottom: 1px solid #ddd; padding-bottom: 1px;
-  transition: color 0.15s, border-color 0.15s;
-}
-.fellow-title-link:hover .fellow-apply { color: var(--red); border-color: var(--red); }
-
-/* ── HISTO LABEL ── */
-.histo-label-detail {
-  position: absolute; bottom: 12px; left: 1.5rem;
-  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: rgba(255,255,255,0.5); text-shadow: 0 1px 4px rgba(0,0,0,0.5);
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 840px) {
-  .hamburger { display: flex; }
-  .topbar-dot { display: none; }
-  .topbar-right { display: none; }
-  .chair-block { grid-template-columns: 1fr; gap: 0.75rem; }
-  .recognition { gap: 0; }
-  .hero, .about, .campus { grid-template-columns: 1fr; }
-  .hero-right { height: 220px; }
-  .about-stat-grid { grid-template-columns: 1fr 1fr; }
-  .spec-grid, .fellow-grid { grid-template-columns: 1fr 1fr; }
-  .faculty-grid { grid-template-columns: 1fr 1fr; }
-  .sec-head { grid-template-columns: 1fr; }
-  .sec-head-left { border-right: none; border-bottom: 1px solid var(--rule); }
-  footer { grid-template-columns: 1fr 1fr; }
-  .about-right { grid-template-rows: auto; }
-  .campus { grid-template-columns: 1fr; }
-  .campus-img img { height: 220px; }
-  .foot-col { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
-}
-@media (max-width: 520px) {
-  .spec-grid, .fellow-grid, .faculty-grid, footer { grid-template-columns: 1fr; }
-  .hero-h1 { font-size: 5rem; }
-}
-</style>
-</head>
-<body>
-
-<div class="scroll-progress" id="scrollProgress"></div>
-<header class="topbar">
-  <div class="topbar-left">
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-    <span>University of Utah Health</span>
-    <span class="topbar-dot">·</span>
-    <span>Pathology</span>
-  </div>
-  <div class="topbar-center">2026</div>
-  <div class="topbar-right">
-    <a href="#about">About</a>
-    <a href="#subspecialties">Subspecialties</a>
-    <a href="#faculty">Faculty</a>
-    <a href="#fellowships">Fellowships</a>
-    <a href="#contact">Contact</a>
-  </div>
-</header>
-<nav class="mobile-nav" id="mobileNav">
-  <a href="#about">About</a>
-  <a href="#subspecialties">Subspecialties</a>
-  <a href="#faculty">Faculty</a>
-  <a href="#fellowships">Fellowships</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-<section class="hero" id="overview">
-  <div class="hero-left">
-    <div class="hero-meta">
-      <div class="hero-meta-label">
-        Division
-        <b>Anatomic Pathology</b>
-        <b>&amp; Molecular Oncology</b>
-      </div>
-      <div class="hero-meta-label" style="text-align:right">
-        Location
-        <b>Salt Lake City</b>
-        <b>Utah</b>
-      </div>
-    </div>
-    <div class="hero-h1">ANATOMIC<br>PATHOLOGY</div>
-    <div class="hero-sub">University of Utah · Department of Pathology · Est. 1905</div>
-  </div>
-  <div class="hero-right">
-    <img src="YOUR_BASE64_IMAGE_HERE">
-    <div class="hero-right-label">ARUP Laboratories Partnership</div>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="about-left">
-    <h2 class="about-heading">EXPERT<br>DIAGNOSIS.</h2>
-    <div class="about-body">
-      Our division combines world-class diagnostic expertise with cutting-edge translational research. In partnership with ARUP Laboratories, we provide comprehensive consultative services across all major subspecialties, utilizing advanced molecular and genomic techniques to drive precision medicine.
-      <div class="about-callout">
-        <b>Consultation Services</b><br>
-        For secondary review or specialized testing, please visit <a href="#">ARUP Consult</a>.
-      </div>
-    </div>
-  </div>
-  <div class="about-right">
-    <div class="about-stat-grid">
-      <div class="about-stat">
-        <div class="about-stat-num">30+</div>
-        <div class="about-stat-label">Expert Faculty</div>
-      </div>
-      <div class="about-stat">
-        <div class="about-stat-num">20+</div>
-        <div class="about-stat-label">Subspecialties</div>
-      </div>
-      <div class="about-stat">
-        <div class="about-stat-num">5</div>
-        <div class="about-stat-label">Fellowship Programs</div>
-      </div>
-      <div class="about-stat">
-        <div class="about-stat-num">10k</div>
-        <div class="about-stat-label">Consults Annually</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="fellowships">
-  <div class="sec-head">
-    <div class="sec-head-left">
-      <div class="sec-label">Education</div>
-      <h2 class="sec-big">FELLOWSHIPS</h2>
-    </div>
-    <div class="sec-head-right">
-      <div class="sec-desc">Comprehensive training programs leveraging the extensive case volume and specialized expertise of University of Utah Health and ARUP Laboratories.</div>
-    </div>
-  </div>
-  <div class="fellow-grid">
-    <div class="fellow-item">
-      <div class="fellow-num">01</div>
-      <a href="#" class="fellow-title-link">
-        <div class="fellow-title">Surgical Pathology</div>
-      </a>
-      <div class="fellow-desc">High-volume, complex case exposure across all organ systems with opportunities for subspecialty sign-out.</div>
-      <div class="fellow-deadline">Application Deadline: September 1st</div>
-      <a href="#" class="fellow-title-link"><span class="fellow-apply">Apply Now</span></a>
-    </div>
-    <div class="fellow-item">
-      <div class="fellow-num">02</div>
-      <a href="#" class="fellow-title-link">
-        <div class="fellow-title">Cytopathology</div>
-      </a>
-      <div class="fellow-desc">Rigorous training in FNA performance, rapid on-site evaluation, and diverse exfoliative cytology.</div>
-      <div class="fellow-deadline">Application Deadline: August 15th</div>
-      <a href="#" class="fellow-title-link"><span class="fellow-apply">Apply Now</span></a>
-    </div>
-    <div class="fellow-item">
-      <div class="fellow-num">03</div>
-      <a href="#" class="fellow-title-link">
-        <div class="fellow-title">Gastrointestinal Pathology</div>
-      </a>
-      <div class="fellow-desc">Focused expertise in neoplastic and non-neoplastic diseases of the GI tract, liver, and pancreas.</div>
-      <div class="fellow-deadline">Application Deadline: October 1st</div>
-      <a href="#" class="fellow-title-link"><span class="fellow-apply">Apply Now</span></a>
-    </div>
-    <div class="fellow-item">
-      <div class="fellow-num">04</div>
-      <a href="#" class="fellow-title-link">
-        <div class="fellow-title">Molecular Genetic Pathology</div>
-      </a>
-      <div class="fellow-desc">ACGME-accredited program integrating molecular oncology, inherited genetics, and infectious disease testing.</div>
-      <div class="fellow-deadline">Application Deadline: September 15th</div>
-      <a href="#" class="fellow-title-link"><span class="fellow-apply">Apply Now</span></a>
-    </div>
-    <div class="fellow-item">
-      <div class="fellow-num">05</div>
-      <a href="#" class="fellow-title-link">
-        <div class="fellow-title" style="color: var(--red);">Women’s Health Track</div>
-      </a>
-      <div class="fellow-desc">Specialized training and diagnostic expertise in gynecologic and breast pathology.</div>
-      <div class="fellow-deadline">Application Deadline: Fall 2026</div>
-      <a href="#" class="fellow-title-link">
-        <span class="fellow-apply">Apply Now</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="campus">
-  <div class="campus-img">
-    <img src="YOUR_BASE64_IMAGE_HERE">
-  </div>
-  <div class="campus-info">
-    <div>
-      <h2 class="campus-big">OUR<br>CAMPUS</h2>
-    </div>
-    <div class="campus-address">
-      <b>Huntsman Cancer Institute</b>
-      2000 Circle of Hope Dr<br>
-      Salt Lake City, UT 84112<br><br>
-      <b>801-581-4390</b>
-    </div>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="foot-col">
-    <div class="foot-wordmark">U OF U HEALTH</div>
-    <div class="foot-sub">Department of Pathology<br>Anatomic Pathology Division</div>
-  </div>
-  <div class="foot-col">
-    <div class="foot-title">Links</div>
-    <ul class="foot-links">
-      <li><a href="#">Department Home</a></li>
-      <li><a href="#">Residency Program</a></li>
-      <li><a href="#">ARUP Laboratories</a></li>
-      <li><a href="#">Huntsman Cancer Institute</a></li>
-    </ul>
-  </div>
-  <div class="foot-col">
-    <div class="foot-title">Connect</div>
-    <ul class="foot-links">
-      <li><a href="#">Twitter</a></li>
-      <li><a href="#">LinkedIn</a></li>
-      <li><a href="#">Alumni Network</a></li>
-    </ul>
-  </div>
-  <div class="foot-col">
-    <div class="foot-title">Contact</div>
-    <div class="foot-contact">
-      <b>Division Administration</b>
-      15 N Medical Dr East<br>
-      Salt Lake City, UT 84112<br><br>
-      <b>801-581-4390</b>
-    </div>
-  </div>
-  <div class="foot-copy">
-    <span>© 2026 University of Utah Health. All rights reserved.</span>
-    <span>medicine.utah.edu/pathology</span>
-  </div>
-</footer>
-
-<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
-
-<script>
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (t) { e.preventDefault(); window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 44, behavior: 'smooth' }); }
-  });
-});
-
-// Back to top
-const backTop = document.getElementById('backTop');
-window.addEventListener('scroll', () => {
-  backTop.classList.toggle('visible', scrollY > 600);
-  // scroll progress
-  const prog = document.getElementById('scrollProgress');
-  const pct = scrollY / (document.body.scrollHeight - innerHeight) * 100;
-  prog.style.width = Math.min(pct, 100) + '%';
-});
-backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-// Hamburger
-const ham = document.getElementById('hamburger');
-const mobileNav = document.getElementById('mobileNav');
-ham.addEventListener('click', () => {
-  ham.classList.toggle('open');
-  mobileNav.classList.toggle('open');
-});
-mobileNav.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    ham.classList.remove('open');
-    mobileNav.classList.remove('open');
-  });
-});
-</script>
-
-</body>
-</html>
-
-```<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ben Davie — Portfolio</title>
+<title>Ben Davie &mdash; Portfolio</title>
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -671,7 +29,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
 .hero-sub-row{display:flex;align-items:flex-end;justify-content:space-between;width:100%;margin-top:52px;padding-bottom:10px;border-bottom:1px solid var(--light)}
 .hero-discipline{font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mid)}
 .hero-scroll{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;color:var(--light);animation:nudge 2.8s ease-in-out infinite}
-.hero-arrow{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;animation:blink-fade 2.4s ease-in-out infinite;pointer-events:none}
+.hero-arrow{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;animation:blink-fade 2.4s ease-in-out infinite;pointer-events:none}
 .hero-arrow svg{width:20px;height:20px;stroke:var(--black);fill:none;stroke-width:1.5}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @keyframes blink-fade{0%,100%{opacity:.15}50%{opacity:.7}}
@@ -684,6 +42,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
 .project-visual{aspect-ratio:4/3;background:#e8e7e4;overflow:hidden;position:relative;cursor:pointer}
 .project:nth-child(even) .project-visual{background:#dddcda}
 .project-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
+video.project-img{transition:transform .7s}
 .project-visual:hover .project-img{transform:scale(1.02)}
 .project-text{display:flex;flex-direction:column}
 .proj-num{font-family:var(--mono);font-size:.52rem;letter-spacing:.28em;color:var(--light);text-transform:uppercase;margin-bottom:20px}
@@ -715,8 +74,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
 .modal-close{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);background:none;border:none;cursor:pointer;padding:8px 0;transition:color .2s}
 .modal-close:hover{color:var(--black)}
 .modal-body{padding:52px;max-width:1100px;width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.modal-img-wrap{position:sticky;top:96px}
-.modal-img-wrap img{width:100%;display:block;object-fit:cover}
+.modal-gallery{position:sticky;top:96px;display:flex;flex-direction:column;gap:16px}
+.modal-gallery img,.modal-gallery video{width:100%;display:block;cursor:zoom-in;transition:opacity .2s}
+.modal-gallery img:hover{opacity:.88}
 .modal-num{font-family:var(--mono);font-size:.52rem;letter-spacing:.28em;color:var(--light);text-transform:uppercase;margin-bottom:16px}
 .modal-big-title{font-family:var(--sans);font-weight:300;font-size:clamp(2rem,4vw,3.5rem);line-height:.95;letter-spacing:-.03em;color:var(--black);margin-bottom:28px}
 .modal-big-title em{font-style:normal;color:var(--mid)}
@@ -726,7 +86,18 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
 .modal-ext-link{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--black);text-decoration:none;padding-bottom:6px;border-bottom:1px solid var(--black);transition:gap .3s,color .2s}
 .modal-ext-link:hover{gap:20px;color:var(--mid)}
 .modal-ext-link.hidden{display:none}
-@media(max-width:768px){nav,.hero,.project,.contact{padding:0 24px}nav{padding-top:20px}.section-line{left:24px;right:24px}.project-inner{grid-template-columns:1fr;gap:28px;direction:ltr!important}.project-inner>*{direction:ltr!important}.contact-footer{left:24px;right:24px}.modal-header{padding:20px 24px}.modal-body{grid-template-columns:1fr;padding:32px 24px;gap:32px}.modal-img-wrap{position:static}.hero-photo{width:40%}.hero-body{width:60%}}
+.lightbox{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.lightbox.open{opacity:1;pointer-events:all}
+.lightbox img,.lightbox video{max-width:90vw;max-height:90vh;object-fit:contain;display:block}
+.lb-close{position:absolute;top:24px;right:32px;font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);background:none;border:none;cursor:pointer;transition:color .2s}
+.lb-close:hover{color:white}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);font-size:1.2rem;color:rgba(255,255,255,.4);background:none;border:none;cursor:pointer;padding:20px;transition:color .2s}
+.lb-prev{left:16px}.lb-next{right:16px}
+.lb-prev:hover,.lb-next:hover{color:white}
+.lb-counter{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.55rem;letter-spacing:.2em;color:rgba(255,255,255,.35)}
+.confetti-piece{position:fixed;width:10px;height:10px;pointer-events:none;z-index:9999;border-radius:2px;animation:confetti-fall linear forwards}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:768px){nav,.hero,.project,.contact{padding:0 24px}nav{padding-top:20px}.section-line{left:24px;right:24px}.project-inner{grid-template-columns:1fr;gap:28px;direction:ltr!important}.project-inner>*{direction:ltr!important}.contact-footer{left:24px;right:24px}.modal-header{padding:20px 24px}.modal-body{grid-template-columns:1fr;padding:32px 24px;gap:32px}.modal-gallery{position:static}.hero-photo{width:40%}.hero-body{width:60%}}
 </style>
 </head>
 <body>
@@ -741,10 +112,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
 <div class="modal" id="modal">
   <div class="modal-header">
     <span class="modal-title" id="modal-title"></span>
-    <button class="modal-close" id="modal-close">&#x2715; &nbsp;Close</button>
+    <button class="modal-close" id="modal-close">&#x2715;&nbsp; Close</button>
   </div>
   <div class="modal-body">
-    <div class="modal-img-wrap"><img id="modal-img" src="" alt=""></div>
+    <div class="modal-gallery" id="modal-gallery"></div>
     <div class="modal-info">
       <div class="modal-num" id="modal-num"></div>
       <h2 class="modal-big-title" id="modal-big-title"></h2>
@@ -755,27 +126,35 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
   </div>
 </div>
 
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lb-close">&#x2715;&nbsp; Close</button>
+  <button class="lb-prev" id="lb-prev">&#8592;</button>
+  <div id="lb-media"></div>
+  <button class="lb-next" id="lb-next">&#8594;</button>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+
 <section class="section hero" data-i="0">
   <div class="hero-body">
     <h1 class="hero-title reveal">Ben<br><em>Davie</em></h1>
     <div class="hero-sub-row reveal d2">
-      <span class="hero-discipline">Designer &nbsp;&middot;&nbsp; Visual Artist &nbsp;&middot;&nbsp; Creative Technologist</span>
+      <span class="hero-discipline">Designer &nbsp;&middot;&nbsp; Visual Artist &nbsp;&middot;&nbsp; Product Developer</span>
       <span class="hero-scroll">Scroll &#8595;</span>
     </div>
   </div>
-  <div class="hero-photo"><img src="ben.jpg" alt="Ben Davie"></div>
+  <div class="hero-photo" id="hero-photo-wrap" onclick="launchConfetti()" style="cursor:pointer"><img src="ben.jpeg" alt="Ben Davie" onerror="this.src='ben.jpg';this.onerror=function(){this.src='ben.png';this.onerror=null;}"></div>
   <div class="hero-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
   <div class="section-line"></div>
 </section>
 
 <section class="section project" data-i="1">
   <div class="project-inner">
-    <div class="project-visual reveal" onclick="openModal(0)"><img class="project-img" src="angel-tech.jpg" alt="Angel Tech"></div>
+    <div class="project-visual reveal" onclick="openModal(0)"><img class="project-img" src="angel-tech.jpeg" alt="Angel Tech" onerror="tryNext(this,['angel-tech.jpg','angel-tech.png'])"></div>
     <div class="project-text">
       <div class="proj-num reveal d1">01 / 06</div>
       <h2 class="proj-title reveal d2">Angel<br><em>Tech</em></h2>
       <div class="proj-tags reveal d3"><span class="tag">Game Design</span><span class="tag">Wearables</span><span class="tag">Fabrication</span><span class="tag">Narrative</span></div>
-      <p class="proj-desc reveal d4">A fully realised world — a playable game paired with physical acrylic wings, a game controller helmet, and a full reflective suit. Built with a complete original storyline from concept to costume.</p>
+      <p class="proj-desc reveal d4">A fully realised world &mdash; a playable game paired with physical acrylic wings, a game controller helmet, and a full reflective suit. Built with a complete original storyline from concept to costume.</p>
       <button class="proj-link reveal d5" onclick="openModal(0)">View project &nbsp;&#8594;</button>
     </div>
   </div>
@@ -784,12 +163,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
 
 <section class="section project" data-i="2">
   <div class="project-inner">
-    <div class="project-visual reveal" onclick="openModal(1)"><img class="project-img" src="airbnb-redesign.jpg" alt="Airbnb Redesign"></div>
+    <div class="project-visual reveal" onclick="openModal(1)"><video class="project-img" src="grit.mp4" autoplay muted loop playsinline></video></div>
     <div class="project-text">
       <div class="proj-num reveal d1">02 / 06</div>
-      <h2 class="proj-title reveal d2">Airbnb<br><em>Redesign</em></h2>
-      <div class="proj-tags reveal d3"><span class="tag">UI/UX</span><span class="tag">Product Design</span><span class="tag">Adobe</span></div>
-      <p class="proj-desc reveal d4">A ground-up redesign of the Airbnb experience, presented at Adobe. Rethinking how people discover, trust, and book — from information architecture through to polished interface. <a href="https://www.cap.utah.edu/mdd/where-academia-meets-industry-digital-design-students-present-at-adobe/" target="_blank">Article</a></p>
+      <h2 class="proj-title reveal d2">The Grit<br><em>Social &amp; Brand</em></h2>
+      <div class="proj-tags reveal d3"><span class="tag">Social Media</span><span class="tag">Marketing</span><span class="tag">Fashion</span><span class="tag">Brand Identity</span></div>
+      <p class="proj-desc reveal d4">Creative direction and social media marketing for The Grit &mdash; spanning content strategy, campaign visuals, and an in-house clothing line. Building a brand voice from the ground up.</p>
       <button class="proj-link reveal d5" onclick="openModal(1)">View project &nbsp;&#8594;</button>
     </div>
   </div>
@@ -798,12 +177,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
 
 <section class="section project" data-i="3">
   <div class="project-inner">
-    <div class="project-visual reveal" onclick="openModal(2)"><img class="project-img" src="shaped-by-water.jpg" alt="Shaped by Water"></div>
+    <div class="project-visual reveal" onclick="openModal(2)"><img class="project-img" src="shaped-by-water.jpeg" alt="Shaped by Water" onerror="tryNext(this,['shaped-by-water.jpg','shaped-by-water.png'])"></div>
     <div class="project-text">
       <div class="proj-num reveal d1">03 / 06</div>
       <h2 class="proj-title reveal d2">Shaped<br><em>by Water</em></h2>
       <div class="proj-tags reveal d3"><span class="tag">Installation</span><span class="tag">3D Render</span><span class="tag">Collaboration</span><span class="tag">Environment</span></div>
-      <p class="proj-desc reveal d4">A large-scale immersive installation exploring water as form-giver. Includes a full photorealistic 3D render of a lake environment. Created as a group project — concept, space, and world-building working together. <a href="https://www.cap.utah.edu/mdd/shaped-by-water-a-salt-lake-immersive-" target="_blank">Article</a></p>
+      <p class="proj-desc reveal d4">A large-scale immersive installation exploring water as form-giver. Includes a full photorealistic 3D render of a lake environment. Created as a group project &mdash; concept, space, and world-building working together. <a href="https://www.cap.utah.edu/mdd/shaped-by-water-a-salt-lake-immersive-" target="_blank">Article</a></p>
       <button class="proj-link reveal d5" onclick="openModal(2)">View project &nbsp;&#8594;</button>
     </div>
   </div>
@@ -812,12 +191,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
 
 <section class="section project" data-i="4">
   <div class="project-inner">
-    <div class="project-visual reveal" onclick="openModal(3)"><img class="project-img" src="grit-social.jpg" alt="The Grit"></div>
+    <div class="project-visual reveal" onclick="openModal(3)"><video class="project-img" src="research.mp4" autoplay muted loop playsinline></video></div>
     <div class="project-text">
       <div class="proj-num reveal d1">04 / 06</div>
-      <h2 class="proj-title reveal d2">The Grit<br><em>Social &amp; Brand</em></h2>
-      <div class="proj-tags reveal d3"><span class="tag">Social Media</span><span class="tag">Marketing</span><span class="tag">Fashion</span><span class="tag">Brand Identity</span></div>
-      <p class="proj-desc reveal d4">Creative direction and social media marketing for The Grit — spanning content strategy, campaign visuals, and an in-house clothing line. Building a brand voice from the ground up.</p>
+      <h2 class="proj-title reveal d2">City<br><em>Scrapes</em></h2>
+      <div class="proj-tags reveal d3"><span class="tag">Photography</span><span class="tag">Research</span><span class="tag">Public Art</span><span class="tag">Salt Lake City</span></div>
+      <p class="proj-desc reveal d4">A study on how people interact with artwork in public spaces across Salt Lake City &mdash; observing, documenting, and questioning the relationship between art, environment, and the everyday.</p>
       <button class="proj-link reveal d5" onclick="openModal(3)">View project &nbsp;&#8594;</button>
     </div>
   </div>
@@ -826,12 +205,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
 
 <section class="section project" data-i="5">
   <div class="project-inner">
-    <div class="project-visual reveal" onclick="openModal(4)"><img class="project-img" src="city-scrapes.jpg" alt="City Scrapes"></div>
+    <div class="project-visual reveal" onclick="openModal(4)"><img class="project-img" src="keyboard-redesign.jpeg" alt="Keyboard Redesign" onerror="tryNext(this,['keyboard-redesign.jpg','keyboard-redesign.png'])"></div>
     <div class="project-text">
       <div class="proj-num reveal d1">05 / 06</div>
-      <h2 class="proj-title reveal d2">City<br><em>Scrapes</em></h2>
-      <div class="proj-tags reveal d3"><span class="tag">Photography</span><span class="tag">Research</span><span class="tag">Public Art</span><span class="tag">Salt Lake City</span></div>
-      <p class="proj-desc reveal d4">A study on how people interact with artwork in public spaces across Salt Lake City — observing, documenting, and questioning the relationship between art, environment, and the everyday.</p>
+      <h2 class="proj-title reveal d2">Keyboard<br><em>Redesign</em></h2>
+      <div class="proj-tags reveal d3"><span class="tag">Industrial Design</span><span class="tag">Hardware</span><span class="tag">UX</span></div>
+      <p class="proj-desc reveal d4">A ground-up rethink of the keyboard &mdash; form, layout, and feel. Questioning assumptions about how we interact with the most-used tool on a desk.</p>
       <button class="proj-link reveal d5" onclick="openModal(4)">View project &nbsp;&#8594;</button>
     </div>
   </div>
@@ -840,12 +219,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
 
 <section class="section project" data-i="6">
   <div class="project-inner">
-    <div class="project-visual reveal" onclick="openModal(5)"><img class="project-img" src="keyboard-redesign.jpg" alt="Keyboard Redesign"></div>
+    <div class="project-visual reveal" onclick="openModal(5)"><img class="project-img" src="airbnb-redesign.jpeg" alt="Airbnb Redesign" onerror="tryNext(this,['airbnb-redesign.jpg','airbnb-redesign.png'])"></div>
     <div class="project-text">
       <div class="proj-num reveal d1">06 / 06</div>
-      <h2 class="proj-title reveal d2">Keyboard<br><em>Redesign</em></h2>
-      <div class="proj-tags reveal d3"><span class="tag">Industrial Design</span><span class="tag">Hardware</span><span class="tag">UX</span></div>
-      <p class="proj-desc reveal d4">A ground-up rethink of the keyboard — form, layout, and feel. Questioning assumptions about how we interact with the most-used tool on a desk.</p>
+      <h2 class="proj-title reveal d2">Airbnb<br><em>Redesign</em></h2>
+      <div class="proj-tags reveal d3"><span class="tag">UI/UX</span><span class="tag">Product Design</span><span class="tag">Adobe</span></div>
+      <p class="proj-desc reveal d4">A ground-up redesign of the Airbnb experience, presented at Adobe. Rethinking how people discover, trust, and book &mdash; from information architecture through to polished interface. <a href="https://www.cap.utah.edu/mdd/where-academia-meets-industry-digital-design-students-present-at-adobe/" target="_blank">Article</a></p>
       <button class="proj-link reveal d5" onclick="openModal(5)">View project &nbsp;&#8594;</button>
     </div>
   </div>
@@ -858,6 +237,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
     <h2 class="contact-title reveal d2">Get in<br><em>touch</em></h2>
     <a href="mailto:benjidavie@gmail.com" class="contact-link reveal d3">benjidavie@gmail.com &nbsp;&#8594;</a>
     <a href="tel:+14356806264" class="contact-link reveal d4">+1 435 680 6264 &nbsp;&#8594;</a>
+    <a href="https://www.instagram.com/benauxo" target="_blank" class="contact-link reveal d5">@benauxo &nbsp;&#8594;</a>
   </div>
   <div class="contact-footer">
     <span class="contact-copy">&#169; 2026 Ben Davie</span>
@@ -866,35 +246,204 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content
 </section>
 
 <script>
-var projects=[
-  {num:'01 / 06',title:'Angel<br><em>Tech</em>',plain:'Angel Tech',img:'angel-tech.jpg',tags:['Game Design','Wearables','Fabrication','Narrative'],desc:'A fully realised world — a playable game paired with physical acrylic wings, a game controller helmet, and a full reflective suit. Built with a complete original storyline from concept to costume.',link:''},
-  {num:'02 / 06',title:'Airbnb<br><em>Redesign</em>',plain:'Airbnb Redesign',img:'airbnb-redesign.jpg',tags:['UI/UX','Product Design','Adobe'],desc:'A ground-up redesign of the Airbnb experience, presented at Adobe. Rethinking how people discover, trust, and book — from information architecture through to polished interface. <a href="https://www.cap.utah.edu/mdd/where-academia-meets-industry-digital-design-students-present-at-adobe/" target="_blank" style="color:#2563eb;border-bottom:1px solid #2563eb;text-decoration:none">Article</a>',link:'https://www.cap.utah.edu/mdd/where-academia-meets-industry-digital-design-students-present-at-adobe/'},
-  {num:'03 / 06',title:'Shaped<br><em>by Water</em>',plain:'Shaped by Water',img:'shaped-by-water.jpg',tags:['Installation','3D Render','Collaboration','Environment'],desc:'A large-scale immersive installation exploring water as form-giver. Includes a full photorealistic 3D render of a lake environment. Created as a group project — concept, space, and world-building working together. <a href="https://www.cap.utah.edu/mdd/shaped-by-water-a-salt-lake-immersive-" target="_blank" style="color:#2563eb;border-bottom:1px solid #2563eb;text-decoration:none">Article</a>',link:'https://www.cap.utah.edu/mdd/shaped-by-water-a-salt-lake-immersive-'},
-  {num:'04 / 06',title:'The Grit<br><em>Social &amp; Brand</em>',plain:'The Grit',img:'grit-social.jpg',tags:['Social Media','Marketing','Fashion','Brand Identity'],desc:'Creative direction and social media marketing for The Grit — spanning content strategy, campaign visuals, and an in-house clothing line. Building a brand voice from the ground up.',link:''},
-  {num:'05 / 06',title:'City<br><em>Scrapes</em>',plain:'City Scrapes',img:'city-scrapes.jpg',tags:['Photography','Research','Public Art','Salt Lake City'],desc:'A study on how people interact with artwork in public spaces across Salt Lake City — observing, documenting, and questioning the relationship between art, environment, and the everyday.',link:''},
-  {num:'06 / 06',title:'Keyboard<br><em>Redesign</em>',plain:'Keyboard Redesign',img:'keyboard-redesign.jpg',tags:['Industrial Design','Hardware','UX'],desc:'A ground-up rethink of the keyboard — form, layout, and feel. Questioning assumptions about how we interact with the most-used tool on a desk.',link:''}
+function tryNext(img, fallbacks) {
+  var i = parseInt(img.dataset.try || 0);
+  if (i < fallbacks.length) {
+    img.dataset.try = i + 1;
+    img.src = fallbacks[i];
+  } else {
+    img.style.display = 'none';
+  }
+}
+
+var projects = [
+  {num:'01 / 06', title:'Angel<br><em>Tech</em>', plain:'Angel Tech',
+   media:[
+     {type:'img', srcs:['angel-tech.jpeg','angel-tech.jpg','angel-tech.png']},
+     {type:'img', srcs:['angel-tech-2.jpeg','angel-tech-2.jpg','angel-tech-2.png']},
+     {type:'img', srcs:['angel-tech-3.jpeg','angel-tech-3.jpg','angel-tech-3.png']},
+     {type:'img', srcs:['angel-tech-4.jpeg','angel-tech-4.jpg','angel-tech-4.png']},
+     {type:'img', srcs:['angel-tech-5.jpeg','angel-tech-5.jpg','angel-tech-5.png']}
+   ],
+   tags:['Game Design','Wearables','Fabrication','Narrative'],
+   desc:'A fully realised world — a playable game paired with physical acrylic wings, a game controller helmet, and a full reflective suit. Built with a complete original storyline from concept to costume.',
+   link:''},
+  {num:'02 / 06', title:'The Grit<br><em>Social &amp; Brand</em>', plain:'The Grit',
+   media:[
+     {type:'video', srcs:['grit.mp4']},
+     {type:'img', srcs:['grit-social-2.jpeg','grit-social-2.jpg','grit-social-2.png']},
+     {type:'img', srcs:['grit-social-3.jpeg','grit-social-3.jpg','grit-social-3.png']},
+     {type:'img', srcs:['grit-social-4.jpeg','grit-social-4.jpg','grit-social-4.png']},
+     {type:'img', srcs:['grit-social-5.jpeg','grit-social-5.jpg','grit-social-5.png']},
+     {type:'img', srcs:['grit-social-6.jpeg','grit-social-6.jpg','grit-social-6.png']}
+   ],
+   tags:['Social Media','Marketing','Fashion','Brand Identity'],
+   desc:'Creative direction and social media marketing for The Grit — spanning content strategy, campaign visuals, and an in-house clothing line. Building a brand voice from the ground up.',
+   link:''},
+  {num:'03 / 06', title:'Shaped<br><em>by Water</em>', plain:'Shaped by Water',
+   media:[
+     {type:'img', srcs:['shaped-by-water.jpeg','shaped-by-water.jpg','shaped-by-water.png']},
+     {type:'img', srcs:['shaped-by-water-2.jpeg','shaped-by-water-2.jpg','shaped-by-water-2.png']},
+     {type:'img', srcs:['shaped-by-water-3.jpeg','shaped-by-water-3.jpg','shaped-by-water-3.png']}
+   ],
+   tags:['Installation','3D Render','Collaboration','Environment'],
+   desc:'A large-scale immersive installation exploring water as form-giver. Includes a full photorealistic 3D render of a lake environment. Created as a group project — concept, space, and world-building working together. <a href="https://www.cap.utah.edu/mdd/shaped-by-water-a-salt-lake-immersive-" target="_blank" style="color:#2563eb;border-bottom:1px solid #2563eb;text-decoration:none">Article</a>',
+   link:'https://www.cap.utah.edu/mdd/shaped-by-water-a-salt-lake-immersive-'},
+  {num:'04 / 06', title:'City<br><em>Scrapes</em>', plain:'City Scrapes',
+   media:[
+     {type:'video', srcs:['research.mp4']},
+     {type:'img', srcs:['city-scrapes-2.jpeg','city-scrapes-2.jpg','city-scrapes-2.png']},
+     {type:'img', srcs:['city-scrapes-3.jpeg','city-scrapes-3.jpg','city-scrapes-3.png']}
+   ],
+   tags:['Photography','Research','Public Art','Salt Lake City'],
+   desc:'A study on how people interact with artwork in public spaces across Salt Lake City — observing, documenting, and questioning the relationship between art, environment, and the everyday.',
+   link:''},
+  {num:'05 / 06', title:'Keyboard<br><em>Redesign</em>', plain:'Keyboard Redesign',
+   media:[
+     {type:'img', srcs:['keyboard-redesign.jpeg','keyboard-redesign.jpg','keyboard-redesign.png']},
+     {type:'img', srcs:['keyboard-redesign-2.jpeg','keyboard-redesign-2.jpg','keyboard-redesign-2.png']},
+     {type:'img', srcs:['keyboard-redesign-3.jpeg','keyboard-redesign-3.jpg','keyboard-redesign-3.png']}
+   ],
+   tags:['Industrial Design','Hardware','UX'],
+   desc:'A ground-up rethink of the keyboard — form, layout, and feel. Questioning assumptions about how we interact with the most-used tool on a desk.',
+   link:''},
+  {num:'06 / 06', title:'Airbnb<br><em>Redesign</em>', plain:'Airbnb Redesign',
+   media:[
+     {type:'img', srcs:['airbnb-redesign.jpeg','airbnb-redesign.jpg','airbnb-redesign.png']},
+     {type:'img', srcs:['airbnb-redesign-2.jpeg','airbnb-redesign-2.jpg','airbnb-redesign-2.png']},
+     {type:'img', srcs:['airbnb-redesign-3.jpeg','airbnb-redesign-3.jpg','airbnb-redesign-3.png']}
+   ],
+   tags:['UI/UX','Product Design','Adobe'],
+   desc:'A ground-up redesign of the Airbnb experience, presented at Adobe. Rethinking how people discover, trust, and book — from information architecture through to polished interface. <a href="https://www.cap.utah.edu/mdd/where-academia-meets-industry-digital-design-students-present-at-adobe/" target="_blank" style="color:#2563eb;border-bottom:1px solid #2563eb;text-decoration:none">Article</a>',
+   link:'https://www.cap.utah.edu/mdd/where-academia-meets-industry-digital-design-students-present-at-adobe/'}
 ];
 
-var modal=document.getElementById('modal');
-function openModal(i){
-  var p=projects[i];
-  document.getElementById('modal-title').textContent=p.plain;
-  document.getElementById('modal-img').src=p.img;
-  document.getElementById('modal-img').alt=p.plain;
-  document.getElementById('modal-num').textContent=p.num;
-  document.getElementById('modal-big-title').innerHTML=p.title;
-  document.getElementById('modal-desc').innerHTML=p.desc;
-  document.getElementById('modal-tags').innerHTML=p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('');
-  var el=document.getElementById('modal-ext-link');
-  if(p.link){el.href=p.link;el.classList.remove('hidden');}else{el.classList.add('hidden');}
-  modal.scrollTop=0;
-  modal.classList.add('open');
-  document.documentElement.style.overflow='hidden';
+function makeMediaEl(m, altText, onclick) {
+  if (m.type === 'video') {
+    var v = document.createElement('video');
+    v.src = m.srcs[0]; v.autoplay = true; v.muted = true; v.loop = true;
+    v.setAttribute('playsinline','');
+    v.style.cssText = 'width:100%;display:block;';
+    return v;
+  } else {
+    var img = document.createElement('img');
+    img.alt = altText;
+    img.style.cssText = 'width:100%;display:block;cursor:zoom-in;';
+    var i = 0;
+    img.onerror = function() {
+      i++;
+      if (i < m.srcs.length) { img.src = m.srcs[i]; }
+      else { img.style.display = 'none'; }
+    };
+    img.src = m.srcs[0];
+    if (onclick) img.onclick = onclick;
+    return img;
+  }
 }
-function closeModal(){modal.classList.remove('open');document.documentElement.style.overflow='';}
-document.getElementById('modal-close').addEventListener('click',closeModal);
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
 
+var modal = document.getElementById('modal');
+var currentMedia = [];
+
+function openModal(idx) {
+  var p = projects[idx];
+  document.getElementById('modal-title').textContent = p.plain;
+  document.getElementById('modal-num').textContent = p.num;
+  document.getElementById('modal-big-title').innerHTML = p.title;
+  document.getElementById('modal-desc').innerHTML = p.desc;
+  document.getElementById('modal-tags').innerHTML = p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('');
+  var extLink = document.getElementById('modal-ext-link');
+  if (p.link) { extLink.href = p.link; extLink.classList.remove('hidden'); }
+  else { extLink.classList.add('hidden'); }
+  var gallery = document.getElementById('modal-gallery');
+  gallery.innerHTML = '';
+  currentMedia = p.media;
+  p.media.forEach(function(m, i) {
+    var el = makeMediaEl(m, p.plain, m.type === 'img' ? function(){ openLightbox(i); } : null);
+    gallery.appendChild(el);
+  });
+  modal.scrollTop = 0;
+  modal.classList.add('open');
+  document.documentElement.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  document.documentElement.style.overflow = '';
+}
+document.getElementById('modal-close').addEventListener('click', closeModal);
+
+var lbIndex = 0;
+
+function openLightbox(i) {
+  lbIndex = i;
+  renderLightbox();
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function renderLightbox() {
+  var m = currentMedia[lbIndex];
+  var wrap = document.getElementById('lb-media');
+  wrap.innerHTML = '';
+  if (m.type === 'video') {
+    var v = document.createElement('video');
+    v.src = m.srcs[0]; v.autoplay = true; v.muted = true; v.loop = true;
+    v.setAttribute('playsinline','');
+    v.style.cssText = 'max-width:90vw;max-height:90vh;display:block;';
+    wrap.appendChild(v);
+  } else {
+    var img = document.createElement('img');
+    img.style.cssText = 'max-width:90vw;max-height:90vh;display:block;object-fit:contain;';
+    var i = 0;
+    img.onerror = function() { i++; if(i < m.srcs.length) img.src = m.srcs[i]; };
+    img.src = m.srcs[0];
+    wrap.appendChild(img);
+  }
+  document.getElementById('lb-counter').textContent = (lbIndex+1) + ' / ' + currentMedia.length;
+  document.getElementById('lb-prev').style.opacity = lbIndex === 0 ? '0.2' : '1';
+  document.getElementById('lb-next').style.opacity = lbIndex === currentMedia.length-1 ? '0.2' : '1';
+}
+
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+document.getElementById('lb-close').addEventListener('click', closeLightbox);
+document.getElementById('lb-prev').addEventListener('click', function(){ if(lbIndex>0){ lbIndex--; renderLightbox(); } });
+document.getElementById('lb-next').addEventListener('click', function(){ if(lbIndex<currentMedia.length-1){ lbIndex++; renderLightbox(); } });
+document.getElementById('lightbox').addEventListener('click', function(e){ if(e.target===this) closeLightbox(); });
+document.addEventListener('keydown', function(e) {
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    if (e.key==='ArrowLeft' && lbIndex>0){ lbIndex--; renderLightbox(); }
+    if (e.key==='ArrowRight' && lbIndex<currentMedia.length-1){ lbIndex++; renderLightbox(); }
+    if (e.key==='Escape') closeLightbox();
+  } else if (modal.classList.contains('open')) {
+    if (e.key==='Escape') closeModal();
+  }
+});
+
+
+function launchConfetti() {
+  var colors = ['#ff595e','#ffca3a','#6a4c93','#1982c4','#8ac926','#ff595e','#ffffff','#0e0e0e','#ff9f1c'];
+  var shapes = ['square','circle','strip'];
+  for (var i = 0; i < 140; i++) {
+    (function(i) {
+      setTimeout(function() {
+        var el = document.createElement('div');
+        var shape = shapes[Math.floor(Math.random()*shapes.length)];
+        var color = colors[Math.floor(Math.random()*colors.length)];
+        var size = Math.random()*10+6;
+        el.className = 'confetti-piece';
+        el.style.left = Math.random()*100+'vw';
+        el.style.top = '-20px';
+        el.style.width = shape==='strip' ? '4px' : size+'px';
+        el.style.height = shape==='strip' ? (size*3)+'px' : size+'px';
+        el.style.background = color;
+        el.style.borderRadius = shape==='circle' ? '50%' : '2px';
+        el.style.animationDuration = (Math.random()*2+1.5)+'s';
+        el.style.animationDelay = '0s';
+        document.body.appendChild(el);
+        setTimeout(function(){ el.remove(); }, 4000);
+      }, i * 12);
+    })(i);
+  }
+}
 var cur=document.getElementById('cur'),ring=document.getElementById('cur-ring'),mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
 (function tick(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);})();
