@@ -119,13 +119,15 @@
     .loom-wrap.rested .loom-rest { display: block; }
     .loom-wrap.rested video { visibility: hidden; }
     .loom-name {
-      position: absolute; left: 58%; top: 51.5%;
+      position: absolute; z-index: 3; left: 58%; top: 51.5%;
       font-family: var(--display); font-weight: 400; text-transform: uppercase;
       font-size: calc(var(--m, 500px) * 0.026); line-height: 1.04; letter-spacing: 0; color: var(--ink);
     }
     .loom-name span { display: block; visibility: hidden; }
     .loom-name span.on { visibility: visible; }
     .loom-wrap.flying video { position: relative; }
+    /* desktop only: 'darken' hides the video's edge against the page during the intro (iPhone Safari can drop blended videos) */
+    .can-blend .loom-wrap.flying { mix-blend-mode: darken; }
     .loom-wrap:not(.flying) .loom-name { display: none; }
     .loom-wrap:not(.flying) { pointer-events: auto; cursor: pointer; }
     .party-pill {
@@ -473,7 +475,7 @@
       <div class="loom-wrap" id="loom-wrap">
         <div class="loom-name" id="loom-name" aria-hidden="true"><span>Ben Davie</span><span>Des.</span></div>
         <img class="loom-rest" id="loom-rest" src="images/lopapeysa-rest.png" alt="" aria-hidden="true">
-        <video id="loom" src="images/lopapeysa-v2.mp4" poster="images/lopapeysa-poster-v2.jpg" muted playsinline preload="auto"></video>
+        <video id="loom" src="images/lopapeysa-v3.mp4" poster="images/lopapeysa-poster-v2.jpg" muted playsinline preload="auto"></video>
       </div>
     </div>
   </header>
@@ -884,6 +886,8 @@
     copy.querySelector('.r-side h2')?.setAttribute('aria-hidden', 'true');
     document.getElementById('resume-end').appendChild(copy);
   })();
+
+  if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('can-blend');
 
   /* ---------- keep the lopapeysa box clear of the Ben Davie title ---------- */
   (() => {
