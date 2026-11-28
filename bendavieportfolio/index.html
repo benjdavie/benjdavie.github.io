@@ -184,23 +184,38 @@
     .grid button:hover img,
     .grid button:focus-visible img { transform: scale(1.04); }
     .grid button { position: relative; text-align: left; }
+    /* caption: a liquid-glass pill that blurs in over the tile */
     .cap {
-      position: absolute; left: 0; right: 0; bottom: 0;
+      position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2;
       display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-      padding: 12px 14px 13px;
-      background: var(--bg);
+      padding: 11px 14px 12px; border-radius: 16px;
       color: var(--ink);
-      transform: translateY(101%);
-      transition: transform .45s cubic-bezier(.2,.7,.2,1);
+      background: rgba(255,255,255,0);
+      border: 1px solid rgba(255,255,255,0);
+      -webkit-backdrop-filter: blur(0px) saturate(100%); backdrop-filter: blur(0px) saturate(100%);
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+      opacity: 0; transform: translateY(8px) scale(.97);
+      transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1), background .5s ease, border-color .5s ease,
+                  -webkit-backdrop-filter .5s ease, backdrop-filter .5s ease, box-shadow .5s ease;
       pointer-events: none;
     }
     .cap-title {
       font-family: var(--display); font-weight: 400;
       font-size: clamp(0.95rem, 1.25vw, 1.25rem); letter-spacing: -0.01em; line-height: 1.1;
     }
-    .cap-num { font-size: 0.55rem; letter-spacing: 0.2em; color: var(--muted); white-space: nowrap; }
+    .cap-title em { color: rgba(14,14,14,.58); }
+    .cap-num { font-size: 0.55rem; letter-spacing: 0.2em; color: rgba(14,14,14,.55); white-space: nowrap; }
+    .cap-title, .cap-num { opacity: 0; filter: blur(6px); transform: translateY(3px); transition: opacity .45s ease .08s, filter .55s ease .08s, transform .55s ease .08s; }
     .grid button:hover .cap,
-    .grid button:focus-visible .cap { transform: none; }
+    .grid button:focus-visible .cap {
+      opacity: 1; transform: none;
+      background: linear-gradient(180deg, rgba(255,255,255,.52), rgba(255,255,255,.30));
+      border-color: rgba(255,255,255,.65);
+      -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.25), 0 10px 30px rgba(0,0,0,.14);
+    }
+    .grid button:hover .cap-title, .grid button:hover .cap-num,
+    .grid button:focus-visible .cap-title, .grid button:focus-visible .cap-num { opacity: 1; filter: none; transform: none; }
     @media (hover: none) { .cap { display: none; } }
     .grid button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
@@ -877,10 +892,14 @@
     const onResize = () => put(box()); addEventListener('resize', onResize);
     vid.playbackRate = 2;
     vid.play().catch(() => finish());
+    const introSnd = new Audio('images/lopapeysa-sound.m4a');
+    introSnd.playbackRate = 2; introSnd.play().catch(() => {});
     let done = false;
     const finish = () => {
       if (done) return; done = true;
       rest(); showName(99);
+      if (!introSnd.paused) { const v0 = introSnd.volume; const t0 = performance.now();
+        (function fade(now) { const k = 1 - (now - t0) / 450; if (k <= 0) { introSnd.pause(); return; } introSnd.volume = v0 * Math.min(1, k); requestAnimationFrame(fade); })(t0); }
       removeEventListener('resize', onResize);
       ['click', 'keydown', 'wheel', 'touchstart'].forEach(t => removeEventListener(t, finish));
       const from = wrap.getBoundingClientRect(), to = slot.getBoundingClientRect();
@@ -922,6 +941,27 @@
     if (!wrap || !vid) return;
     let cv = null, g = null, raf = 0, waves = [], clicks = [], danceUntil = 0, confetti = null;
         const poster = new Image(); poster.src = vid.poster;
+    // the original soundtrack: one hit per piece, the whole thing when it dances
+    const HITS = [0.31,0.44,0.55,0.68,0.95,1.15,1.34,1.5,1.59,1.75,1.88,2.08,2.25,2.46,2.55,2.71,2.8,2.91,3.09,6.03,6.13,6.23,6.37,6.51,6.65,6.8,6.95,7.06,9.4,9.5,9.59,9.77,9.87,10.29,10.51,10.71,10.91,11.18,11.32,11.44,11.54,11.65,11.8,11.96,12.1,12.21,12.34];
+    let ac = null, buf = null, hitN = 0, song = null;
+    const audioReady = () => {
+      if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return Promise.resolve(null); ac = new AC();
+        buf = fetch('images/lopapeysa-sound.m4a').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).catch(() => null); }
+      if (ac.state === 'suspended') ac.resume();
+      return buf;
+    };
+    const hit = (b, delay) => {
+      const at = ac.currentTime + delay, st = Math.max(0, HITS[hitN++ % HITS.length] - 0.015);
+      const src = ac.createBufferSource(), gn = ac.createGain(); src.buffer = b;
+      gn.gain.setValueAtTime(0, at); gn.gain.linearRampToValueAtTime(0.9, at + 0.006); gn.gain.setTargetAtTime(0, at + 0.14, 0.05);
+      src.connect(gn).connect(ac.destination); src.start(at, st, 0.4);
+    };
+    const playSong = (b, ms) => {
+      if (song) try { song.stop(); } catch (e) {}
+      const src = ac.createBufferSource(), gn = ac.createGain(), at = ac.currentTime, end = at + ms / 1000;
+      src.buffer = b; gn.gain.setValueAtTime(0.9, at); gn.gain.setValueAtTime(0.9, end - 0.8); gn.gain.linearRampToValueAtTime(0, end);
+      src.connect(gn).connect(ac.destination); src.start(at, 0); src.stop(end + 0.05); song = src;
+    };
     // draw whatever is on screen: the resting video frame, or the poster if the video hasn't been seeked to it
     const pic = () => (vid.currentTime > 1 && vid.readyState >= 2) ? [vid, vid.videoWidth, vid.videoHeight] : [poster, poster.naturalWidth, poster.naturalHeight];
     const setup = () => {
@@ -1011,7 +1051,10 @@
       const order = []; byDist.forEach(([, i], k) => order[i] = k);
       waves.push({ t0: now, order });
       clicks = clicks.filter(t => now - t < 1600); clicks.push(now);
-      if (clicks.length >= 4 && now > danceUntil) { danceUntil = now + 10000; clicks = []; rainConfetti(10000); }
+      const wasDancing = now < danceUntil, dance = !wasDancing && clicks.length >= 4;
+      if (dance) { danceUntil = now + 10000; clicks = []; rainConfetti(10000); }
+      const ready = audioReady();
+      if (ready) ready.then(b => { if (!b) return; if (dance) playSong(b, 10000); else if (!wasDancing) order.forEach(k => hit(b, k * 0.09)); });
       run();
     });
   })();
