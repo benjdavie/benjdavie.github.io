@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sound Playground [research]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: full-bleed 3D canvas on grainy paper; HUD in poster vernacular (corner meta, minimap, data-sheet card). Single committed light look. */
+:root{
+  --paper:#efeee9; --paper-2:#f7f6f2; --ink:#141414; --ink-soft:#5b5b58; --anno:#1d3fd1; --hot:#e43fcf; --lime:#c9f23a;
+  --f-cond:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --f-serif:"Instrument Serif","Times New Roman",Times,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -0.62'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme:light;
+}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font:13px/1.5 var(--f-mono);overflow:hidden;overscroll-behavior:none;touch-action:none}
+#game{position:fixed;inset:0;display:block;width:100%;height:100%}
+.grain{position:fixed;inset:0;background-image:var(--grain);opacity:.16;mix-blend-mode:multiply;pointer-events:none;z-index:5}
+.hud{position:fixed;z-index:10;pointer-events:none}
+.hud *{pointer-events:auto}
+.tl{top:calc(14px + env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.hud.tl{right:auto;max-width:calc(100% - 420px)}
+@media (max-width:900px){.hud.tl{max-width:calc(100% - 32px)}}
+.tl *{pointer-events:none}
+.title{font:700 clamp(24px,3.4vw,40px)/.95 var(--f-cond);font-stretch:68%;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:11.5px;color:var(--ink-soft)}
+.meta i{display:inline-block;width:34px;height:1px;background:var(--ink-soft);opacity:.6}
+.meta b{color:var(--ink);font-weight:600}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border:2.5px solid;font:400 14px/1 var(--f-serif);color:var(--ink);box-sizing:border-box;background:var(--paper)}
+.toast{position:fixed;z-index:11;top:calc(92px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font:italic 400 clamp(20px,2.4vw,28px)/1.1 var(--f-serif);color:var(--anno);text-align:center;pointer-events:none;opacity:0;transition:opacity .35s;max-width:min(680px,calc(100% - 32px));text-shadow:0 0 6px var(--paper),0 0 12px var(--paper)}
+.toast small{display:block;font:500 11px var(--f-mono);font-style:normal;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.toast.on{opacity:1}
+.mini{bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;display:flex;flex-direction:column;gap:6px}
+#minimap{width:min(280px,34vw);height:min(280px,34vw);border:1.5px solid var(--ink);background:color-mix(in srgb,var(--paper) 88%,transparent);display:block}
+.keys{font-size:11px;color:var(--ink-soft);max-width:280px}
+.keys kbd{font:600 10.5px var(--f-mono);border:1px solid var(--ink);padding:0 4px;color:var(--ink);background:var(--paper)}
+.target{font-size:11.5px;background:var(--hot);color:#fff;padding:3px 7px;max-width:280px;display:none}
+.target.on{display:block}
+.strip{position:fixed;z-index:6;top:0;bottom:0;right:0;width:14px;display:flex;flex-direction:column;pointer-events:none}
+.strip div{flex:1}
+.prog{display:inline-flex;gap:4px;align-items:center}
+.pip{width:12px;height:12px;border:2px solid #b9b5ab;background:transparent;display:inline-block}
+.pip.open{border-color:var(--c);background:color-mix(in srgb,var(--c) 25%,transparent)}
+.pip.done{border-color:var(--ink);background:var(--c)}
+.nb{all:unset;pointer-events:auto!important;cursor:pointer;font:600 11px var(--f-mono);letter-spacing:.06em;border:1px solid var(--ink);padding:2px 7px;background:var(--paper);color:var(--ink)}
+.nb:hover{background:var(--lime)}
+.nb:focus-visible{outline:2px solid var(--anno);outline-offset:2px}
+.quiz{display:flex;flex-direction:column;gap:9px;border:1.5px solid var(--ink);padding:11px;background:var(--paper)}
+.qq{font:400 20px/1.15 var(--f-serif)}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{all:unset;cursor:pointer;border:1px solid var(--ink);padding:8px 10px;font:500 13px/1.35 var(--f-mono);background:var(--paper-2)}
+.opt:hover:not(:disabled){background:color-mix(in srgb,var(--lime) 45%,var(--paper-2))}
+.opt:focus-visible{outline:2px solid var(--anno);outline-offset:2px}
+.opt.right{background:var(--anno);color:#fff;border-color:var(--anno)}
+.opt.wrong{text-decoration:line-through;color:var(--ink-soft);border-style:dashed}
+.opt:disabled{cursor:default}
+.qmsg{font-size:12.5px;min-height:1em}
+ol.ideas{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:2px}
+ul.learned{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+ul.learned .d{color:var(--ink-soft);font-size:11px}
+.big-s{font:400 22px/1.15 var(--f-serif)}
+.big-s em{color:var(--anno)}
+.track button:disabled{opacity:.45;cursor:default}
+.winlist{margin:0;padding-left:18px;font-size:12px;display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto}
+.insight{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--paper) 62%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);cursor:pointer}
+.insight[hidden]{display:none!important}
+.ins-box{max-width:min(860px,100%);display:flex;flex-direction:column;gap:18px;padding:8px 4px}
+.ins-head{font:600 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;color:var(--ink-soft)}
+.ins-q{margin:0;font:400 clamp(28px,4.2vw,54px)/1.08 var(--f-serif);color:var(--ink);text-wrap:balance;position:relative}
+.ins-q .mark{font-size:1.6em;line-height:0;vertical-align:-.38em;margin-right:.06em;color:var(--c)}
+.ins-q.link{color:var(--anno);font-style:italic}
+.ins-q.idea{font-style:italic}
+.ins-q .tag{display:block;font:600 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#fff;background:var(--hot);align-self:flex-start;width:max-content;padding:2px 7px;margin-bottom:12px}
+.ins-q.in{animation:insIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes insIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ins-cite{font:500 12.5px var(--f-mono);color:var(--ink-soft);border-left:3px solid var(--c);padding-left:10px}
+.ins-foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);padding-top:12px}
+.ins-dots{display:flex;gap:6px}
+.ins-dots i{width:22px;height:5px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.ins-dots i.on{background:var(--c)}
+.ins-dots i.l.on{background:var(--hot)}
+.ins-actions{display:flex;gap:8px;cursor:default}
+@media (prefers-reduced-motion: reduce){.ins-q.in{animation:none}}
+.tag-r{font-family:var(--f-mono);font-weight:500;font-size:.42em;letter-spacing:.04em;color:var(--anno);vertical-align:.5em}
+/* card */
+.card{position:fixed;z-index:12;right:30px;top:calc(16px + env(safe-area-inset-top,0px));width:min(360px,calc(100% - 46px));max-height:calc(100% - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;background:var(--paper-2);border:1.5px solid var(--ink);padding:14px 16px 16px;display:flex;flex-direction:column;gap:11px;box-shadow:6px 6px 0 var(--ink)}
+.card[hidden]{display:none!important}
+.sheet-head{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,2fr) auto;gap:8px;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.sheet-head .k,.sheet-head .n{font:500 11.5px var(--f-mono)}
+.sheet-head .t{font:600 21px/1.05 var(--f-cond);font-stretch:72%;text-wrap:balance}
+.x{all:unset;cursor:pointer;font:600 16px var(--f-mono);padding:0 4px}
+.card h3{font:600 10.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0;display:flex;gap:8px;align-items:center}
+.card h3::after{content:"";flex:1;height:1px;background:var(--ink-soft);opacity:.5}
+.card p{margin:0}
+.found{font:500 11px var(--f-mono);background:var(--anno);color:#fff;padding:2px 7px;align-self:flex-start;letter-spacing:.06em;text-transform:uppercase}
+.tags{display:flex;flex-wrap:wrap;gap:4px 10px;font:500 14.5px var(--f-cond);font-stretch:75%}
+.tags b{font:500 10px var(--f-mono);border:1px dashed var(--ink-soft);padding:0 3px;color:var(--ink-soft);margin-left:3px}
+.track{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.track button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:9px;align-items:center;padding:4px;cursor:pointer}
+.track button:hover,.track button:focus-visible{background:color-mix(in srgb,var(--hot) 14%,transparent)}
+.track .t{font:600 15px/1.15 var(--f-cond);font-stretch:74%}
+.track .d{display:block;font:400 11px/1.35 var(--f-mono);color:var(--ink-soft)}
+.track .go{font:600 10px var(--f-mono);color:var(--hot);letter-spacing:.06em}
+.note{font-size:11.5px;border:1px dashed var(--ink-soft);padding:6px 8px;color:var(--ink-soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:7px 11px;color:var(--ink);background:var(--paper)}
+.btn.primary{background:var(--anno);border-color:var(--anno);color:#fff}
+.btn:focus-visible,.x:focus-visible{outline:2px solid var(--anno);outline-offset:2px}
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--paper) 55%,transparent)}
+.overlay[hidden]{display:none!important}
+.intro{background:var(--paper-2);border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);max-width:560px;width:100%;padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px;max-height:calc(100% - 32px);overflow:auto}
+.spaced{font:500 11.5px var(--f-mono);letter-spacing:.6em;color:var(--ink-soft)}
+.intro h1{font:700 clamp(38px,7vw,62px)/.9 var(--f-cond);font-stretch:66%;margin:0;letter-spacing:-.01em}
+.intro .lede{font:400 23px/1.15 var(--f-serif);margin:0}
+.intro .lede em{color:var(--anno)}
+.ctl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:12px;align-items:center}
+.ctl kbd{font:600 11px var(--f-mono);border:1px solid var(--ink);padding:1px 5px;background:var(--paper);justify-self:start}
+.big-btn{all:unset;cursor:pointer;background:var(--ink);color:var(--paper);font:700 22px var(--f-cond);font-stretch:70%;padding:10px 18px;align-self:flex-start;letter-spacing:.01em}
+.big-btn:focus-visible{outline:3px solid var(--anno);outline-offset:3px}
+.big-btn:hover{background:var(--anno)}
+/* touch */
+.touch{display:none}
+@media (pointer:coarse){
+  .touch{display:block}
+  .keys,.target,.ctl-desk{display:none!important}
+  .ctl-phone{display:grid!important}
+  .mini{left:auto;right:16px;bottom:auto;top:calc(78px + env(safe-area-inset-top,0px))}
+  #minimap{width:112px;height:112px}
+  .title{font-size:24px}
+  .meta{font-size:10.5px;gap:4px 8px;max-width:calc(100% - 128px)}
+  .meta i,#whereLabel,.meta>span:has(#themeCount){display:none}
+  .toast{top:calc(150px + env(safe-area-inset-top,0px));font-size:20px}
+  .strip{display:none}
+  .card{left:12px;right:12px;width:auto;top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:62%;box-shadow:4px 4px 0 var(--ink)}
+  .ins-q{font-size:clamp(24px,7vw,40px)}
+  .ins-foot .btn{padding:10px 14px}
+  .intro{padding:18px 16px;gap:12px}
+  .intro h1{font-size:40px}
+  .intro .lede{font-size:19px}
+}
+@media (pointer:coarse) and (orientation:landscape){
+  .mini{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:auto;left:50%;transform:translateX(-50%)}
+  #minimap{width:96px;height:96px}
+  .toast{top:calc(64px + env(safe-area-inset-top,0px))}
+  .card{left:auto;right:16px;width:min(380px,48%);top:12px;bottom:12px;max-height:none}
+}
+.overlay,.intro,.card,.insight{touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ctl-phone{display:none}
+#stick{position:fixed;z-index:10;left:22px;bottom:calc(26px + env(safe-area-inset-bottom,0px));width:124px;height:124px;border:1.5px solid var(--ink);border-radius:50%;background:color-mix(in srgb,var(--paper) 70%,transparent)}
+#stick span{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;background:var(--ink);border-radius:50%}
+#jumpbtn{position:fixed;z-index:10;right:30px;bottom:calc(34px + env(safe-area-inset-bottom,0px));width:88px;height:88px;border-radius:50%;border:none;background:var(--lime);color:var(--ink);font:700 18px var(--f-cond);font-stretch:70%;box-shadow:0 0 0 1.5px var(--ink)}
+@media (max-width:640px){.card{right:16px;left:16px;width:auto;top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-height:58%}.strip{display:none}}
+@media (prefers-reduced-motion: reduce){.toast{transition:none}}
+</style>
+
+</head>
+<body>
+<canvas id="game" aria-label="3D platformer: jump between idea islands"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="strip" aria-hidden="true"><div style="background:#16bf68;flex:3"></div><div style="background:#e2ee1a;flex:1.2"></div><div style="background:#e43fcf;flex:2.5"></div><div style="background:#2f8fe0;flex:1"></div><div style="background:#c9f23a;flex:.6"></div></div>
+
+<div class="hud tl">
+  <div class="title">Sound Playground <span class="tag-r">[research]</span></div>
+  <div class="meta"><span class="prog" id="prog" aria-label="Island progress"></span><i></i><span>BOOKS STUDIED <b id="foundCount">00/10</b></span><i></i><span id="whereLabel">in the sky</span><i></i><span>THEMES CROSSED <b id="themeCount">00</b></span><button class="nb" id="ambBtn">AMBIENT <b>ON</b></button><button class="nb" id="muteBtn">SOUND <b>ON</b></button><button class="nb" id="nbBtn">NOTEBOOK <b id="nbCount">00</b></button></div>
+</div>
+<div class="toast" id="toast" aria-live="polite"></div>
+<div class="hud mini">
+  <div class="target" id="target"></div>
+  <canvas id="minimap" width="560" height="560" aria-label="Minimap"></canvas>
+  <div class="keys"><kbd>W A S D</kbd> move &nbsp;<kbd>Space</kbd> jump &nbsp;drag to look &nbsp;<kbd>Esc</kbd> close card</div>
+</div>
+
+<aside class="card" id="card" hidden aria-live="polite"></aside>
+<div class="insight" id="insight" hidden role="dialog" aria-label="Insight">
+  <div class="ins-box">
+    <div class="ins-head" id="insHead"></div>
+    <blockquote class="ins-q" id="insQuote"></blockquote>
+    <div class="ins-cite" id="insCite"></div>
+    <div class="ins-foot"><div class="ins-dots" id="insDots"></div>
+      <div class="ins-actions"><button class="btn" id="insDetails">Details</button><button class="btn primary" id="insNext">Next insight →</button></div></div>
+  </div>
+</div>
+
+<div class="touch"><div id="stick" aria-label="Move"><span></span></div><button id="jumpbtn" aria-label="Jump">JUMP</button></div>
+
+<div class="overlay" id="intro">
+  <div class="intro">
+    <div class="spaced">b i b l i o g r a p h y</div>
+    <h1>Sound Playground <span class="tag-r">[research]</span></h1>
+    <p class="lede">Ten books float on six playground islands. Read each island's books to unlock the next one, crossing <em>shared themes</em> on the way, and play with what you find: drums, synth keys, chimes, a trampoline, talk tubes. The hub in the middle opens last.</p>
+    <div class="ctl ctl-phone">
+      <kbd>Left</kbd><span>thumb on the circle to move</span>
+      <kbd>Jump</kbd><span>green button (hold for higher)</span>
+      <kbd>Look</kbd><span>drag anywhere else on the screen</span>
+      <kbd>Book</kbd><span>walk into an open book, tap to turn pages</span>
+      <kbd>Sound</kbd><span>turn your ringer on to hear the playground</span>
+    </div>
+    <div class="ctl ctl-desk">
+      <kbd>W A S D</kbd><span>move (arrow keys work too)</span>
+      <kbd>Space</kbd><span>jump, and hold it a beat longer for height</span>
+      <kbd>Drag</kbd><span>turn the camera (or <b>Q</b> / <b>E</b>)</span>
+      <kbd>Book</kbd><span>walk into an open book and its insights pop up; <b>Space</b> or click for the next one</span>
+      <kbd>Xbox</kbd><span>left stick move, <b>A</b> jump / next insight, right stick look, <b>B</b> close, <b>Y</b> notebook</span>
+      <kbd>Play</kbd><span>jump on drums, keys and trampolines; walk under chimes and up to the horns (sound on)</span>
+    </div>
+
+    <button class="big-btn" id="startBtn">Start on island 01 →</button>
+  </div>
+</div>
+<div class="overlay" id="win" hidden>
+  <div class="intro">
+    <div class="spaced">a l l &nbsp; s t u d i e d</div>
+    <h1>Playground complete</h1>
+    <p class="lede" id="winBody"></p>
+    <ul class="winlist" id="winList"></ul>
+    <button class="big-btn" id="winBtn">Keep exploring →</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const ARTICLES=[
+ {id:"1XgI8YzdvjHHog8FUyvupVhFlcrv26pz6",isl:"sound",short:"Sound Art in Public Spaces",title:"Engaging the Audience: A Primer for Sound Art in Public Spaces",author:"Jesse Seay",year:2014,summary:"A short teaching piece offering four rules for student sound installations in galleries and public spaces: avoid headphones, be a good neighbor, the gallery is not a theater, and survey the site first.",ideas:["No headphones: listening is social","Be a good neighbor to other works","The gallery is not a theater","Survey the site first"],themes:["sound art","public space","participation","site-specificity"]},
+ {id:"1e5QP_8kal3Y15Bs43iOSHl5aWJAqz767",isl:"sound",short:"Sonic Playground",title:"Sonic Playground",author:"Yuri Suzuki",year:null,summary:"Six colorful steel sound sculptures on the High Museum of Art plaza in Atlanta. Horns, pipes and parabolic dishes carry voices between visitors depending on where they stand, kneel or speak.",ideas:["Interactive acoustic sculptures","Horns, pipes and parabolic dishes","Exploring to find sound sweet spots","Engineered for safety and acoustics"],themes:["sound art","play","public space","participation","embodiment"]},
+ {id:"1lHBONNYjtPrbfx347Qu9Nt5h1lRBU5eF",isl:"site",short:"Site-Specific Installation",title:"Site-Specific Installation Art in Historical Perspective",author:"Tatja Scholte",year:2022,summary:"Traces site-specific installation from 1960s–70s critiques of institutions to today. Building on Kwon's typology, it proposes a network of site-specific functions so museums can preserve and re-stage such works.",ideas:["Kwon's phenomenological, institutional and discursive site","Serra's Tilted Arc","Spatial, experiential and discursive functions","Re-staging and preserving installations"],themes:["site-specificity","public space","installation art","institutions"]},
+ {id:"1qlothbXyp4DWE5uTKmYqcWG0EMHPfvZL",isl:"site",short:"Public Art & Public Space",title:"Public Art and Public Space",author:"David H. Fisher",year:1996,summary:"Answers the arguments against funding public art by rethinking what public space is. Drawing on Chicago's 'Culture in Action' projects, Fisher argues for 'new genre public art': noticeable, collaborative work that represents real differences and helps heal a divided society.",ideas:["Site vs place: frameworks vs what fills them","New genre public art is based on engagement","Public and private space are not cleanly divided","Art as social healing (Culture in Action, Chicago)"],themes:["public space","community","site-specificity","participation"]},
+ {id:"1N9jWC33mdi7QO6UomyTymxb8p3Y4kJ9A",isl:"eco",short:"Dead Silence",title:"Dead Silence: Ecological Silencing and Environmentally Engaged Sound Art",author:"Dugal McKinnon",year:2013,summary:"Draws on Cage's silence, Kahn's critique of it and acoustic ecology to define 'ecological silencing', the loss of sounds and soundmakers to environmental damage. Applies it to works by Sally Ann McIntyre and Katie Paterson.",ideas:["Cagean silence and Kahn's critique","Musicalization as silencing","Soundscape and acoustic ecology","Extinct sounds and melting ice"],themes:["sound art","ecology","listening","technology"]},
+ {id:"1nmFczJkxZolmRdYud05ob-pDlDtUqDNH",isl:"tech",short:"The Early Synthesizer",title:"The Social Construction of the Early Electronic Music Synthesizer",author:"Trevor Pinch & Frank Trocco",year:1998,summary:"A social-construction-of-technology history of the Moog and Buchla synthesizers. The design was open to many forms but settled on the keyboard, and the synthesizer and the counterculture shaped each other.",ideas:["Interpretive flexibility","Moog (East) vs Buchla (West)","A machine becomes an instrument","Technology and counterculture co-shape"],themes:["technology","sound art","design","community"]},
+ {id:"11nz894MA-VQ0X-TEJ7kxYRLyJ3O5LTgd",isl:"nonverbal",short:"Nonverbal Communication",title:"Non Verbal Communication: What, Why, and How",author:"Arthur E. Garner & Leila M. Acklen",year:1980,summary:"Urges middle-school teachers to read and send nonverbal cues to early adolescents. Cites Mehrabian's 7/38/55 split and groups cues as physical, social and environmental.",ideas:["Mehrabian 7–38–55 model","Physical, social, environmental cues","Eye contact, touch, proximity","Cues need context to interpret"],themes:["nonverbal communication","embodiment","education","community"]},
+ {id:"1N_fW84aEixsmwP0sAGbligeraT-lS8ml",isl:"nonverbal",short:"African Drumming",title:"An Exploratory Study into African Drumming as an Intervention in Diversity Training",author:"Praneschen Govender & Shaun Ruggunan",year:2013,summary:"A South African case study of group drumming sessions held before workplace diversity workshops. Drumming built a sense of community and opened honest talk about stereotypes; 89% of participants rated it motivating. The authors call it promising but under-researched.",ideas:["The drum circle as a model of communication","Breaking down barriers between participants","Social identity theory: we can reshape our identities","89% of participants found it motivating"],themes:["community","inclusion","participation","nonverbal communication","embodiment"]},
+ {id:"1TdXgux3-tH6-QA-i-nUR4kz7dOHRbvPz",isl:"play",short:"Inclusive Playgrounds",title:"Systematic Review of Evidence-Based Practices for Inclusive Playground Design",author:"Courtney L. Fernelius & Keith M. Christensen",year:2017,summary:"A systematic review identifying 10 evidence-based design practices that let children with disabilities take part in playground play, separating merely accessible playgrounds from truly inclusive ones.",ideas:["Accessible vs inclusive design","10 evidence-based practices","Surfacing, ramps, sensory variety","Play supports child development"],themes:["play","inclusion","public space","design","embodiment"]},
+ {id:"1i4a6gI7GlFycuF_LKNa_KbTFn3uv_PJR",isl:"play",short:"Creative Playthings",title:"Creative Playthings: Educational Toys and Postwar American Culture",author:"Amy F. Ogata",year:2004,summary:"How Holgate, Playskool and Creative Playthings sold 'creative' educational toys to baby-boom parents, turning creativity into a consumable, largely upper-middle-class value tied to postwar national identity.",ideas:["Creativity as a postwar ideal","Educational toy design and marketing","Class and suburban contradictions","Toys as material culture"],themes:["play","design","childhood","material culture"]}
+];
+const QUOTES={"1lHBONNYjtPrbfx347Qu9Nt5h1lRBU5eF": [{"text": "There is no particular art movement or art form called “site-specific installation art.” Nevertheless, site specificity has dominated the art discourse for decades.", "page": "53"}, {"text": "Because they were physically rooted in the site, these artworks were thought to resist commodification and distribution, an effective strategy to circumvent the market.", "page": "54"}, {"text": "That said, the impact of the restaged Amsterdam Project was completely different from its original iteration, not least because the sociocultural context had radically changed over forty years.", "page": "77"}], "1TdXgux3-tH6-QA-i-nUR4kz7dOHRbvPz": [{"text": "Thus, making an environment “accessible” does not always address the wide spectrum of social and developmental needs of children with disabilities.", "page": "80"}, {"text": "While it may not be possible to make every part of the play environment physically accessible to all users, the social experience, or opportunities for meaningful peer interactions, must be accessible to everyone.", "page": "80"}, {"text": "Not all children respond well to loud noises, so musical equipment should be dispersed throughout the playground to reduce the amount of sounds in one location.", "page": "89"}], "1i4a6gI7GlFycuF_LKNa_KbTFn3uv_PJR": [{"text": "The role of design in stimulating creativity, while ostensibly aimed at children, was always intended for adults.", "page": "154"}, {"text": "Since “sculptured” playgrounds allowed for many children to play simultaneously (rather than waiting for turns), they were sold as a practical, aesthetic, and social improvement.", "page": "152–153"}, {"text": "Faith in objects to teach lessons is a continuing motivator of today’s toy market.", "page": "156"}], "11nz894MA-VQ0X-TEJ7kxYRLyJ3O5LTgd": [{"text": "Messages of real feeling are most often transmitted through non-verbal expressions and motions, and are more reliable indicators of true, basic human responses than are verbal expressions.", "page": "7"}, {"text": "When a teacher looks at a child and maintains eye contact it says “you are important in your own right.”", "page": "6"}, {"text": "We have a tendency to interpret everyone’s behavior as if it were our own. This often precipitates a misunderstanding of the real message.", "page": "7"}], "1nmFczJkxZolmRdYud05ob-pDlDtUqDNH": [{"text": "In the beginning, the synthesizer was a piece of technology that could be designed in a variety of ways. Despite this interpretative flexibility in its design, it stabilised as a keyboard instrument.", "page": "9"}, {"text": "So it really was an instrument more than a machine, we've been talking about it as a machine; it took on characteristics of whoever was using it.", "page": "24", "speaker": "Weiss, an early Moog user"}, {"text": "The synthesizer had evolved into the instrument that everyone thought they wanted, but, as it lost its early promiscuity, it also lost some of its original appeal to instrumentalists, composers and engineers on the frontiers of musical creativity.", "page": "28"}], "1N9jWC33mdi7QO6UomyTymxb8p3Y4kJ9A": [{"text": "Sounds can be captured and restored but their sources and makers cannot be.", "page": "74"}, {"text": "It is of course the case that it is not the extinction of sounds that should give cause for concern, but the extinction of the things that make those sounds or the ecosystems in which they are enmeshed.", "page": "71–72"}, {"text": "Silence, as a signal that all is not well in the biosphere, is to be filled with the sonic abundance—noisiness—that signals a healthy ecosystem.", "page": "72"}], "1XgI8YzdvjHHog8FUyvupVhFlcrv26pz6": [{"text": "Sound cannot be contained in space. It bleeds, affecting everyone in earshot.", "page": "77"}, {"text": "Headphones create solitary listening. People often visit galleries as a social activity, and one cannot socialize while wearing headphones.", "page": "77"}, {"text": "We can gauge our success by audience reactions—a slow, dawning smile, a thoughtful pause. Oblivious passersby indicate failure. The behavior of strangers is a powerful teacher.", "page": "78"}], "1e5QP_8kal3Y15Bs43iOSHl5aWJAqz767": [{"text": "Colorful sculptures that modify and transmit sound in unusual, engaging and playful ways.", "page": null}, {"text": "This installation is made up of 6 interactive sound sculptures that manipulate sound depending on where you are standing, listening or speaking.", "page": null}, {"text": "These require a certain amount of exploring, finding the exact spot where you can hear the reflection of sound at its most prominent.", "page": null}], "1N_fW84aEixsmwP0sAGbligeraT-lS8ml": [{"text": "Research conducted on drumming circles indicates that group drumming fosters a sense of community by breaking down barriers between participants and creating a space where respect and tolerance for others are valued.", "page": "149"}, {"text": "You need to listen to the other group, you need to communicate. That analogy of people playing together so we have a good rhythm, it bolsters that kind of positivity.", "page": "162", "speaker": "Manyano, a workshop participant"}, {"text": "By demonstrating that we are active producers and shapers of our own identities (as argued by social identity theory), stereotyping and prejudice can be actively challenged.", "page": "164"}], "1qlothbXyp4DWE5uTKmYqcWG0EMHPfvZL": [{"text": "In a divided society a new type of public art might move social awareness towards healing the wounds caused by unreconciled difference.", "page": "43"}, {"text": "This art must be noticeable, demanding public attention rather than serving as an unobtrusive background for other public activities.", "page": "43"}, {"text": "Sites are like frameworks. Places are what fill them out and make them work.", "page": "44", "speaker": "Jeff Kelley"}]};
+const ISL=[
+ {id:"sound",name:"Sound Art in Public Space",color:"#2f8fe0",x:0,z:0,top:2,r:5.6},
+ {id:"site",name:"Site, Place & Public Art",color:"#ff6a2b",x:-15,z:-11,top:4.2,r:5.4},
+ {id:"eco",name:"Sound, Ecology & Listening",color:"#16bf68",x:15,z:-11.5,top:3.2,r:4.6},
+ {id:"tech",name:"Sound Technology & Society",color:"#7b5cff",x:17,z:9.5,top:1,r:4.6},
+ {id:"nonverbal",name:"Nonverbal & Embodied Communication",color:"#e43fcf",x:0.5,z:17,top:0,r:5.4},
+ {id:"play",name:"Play, Childhood & Design",color:"#d6e214",x:-16,z:10,top:2.6,r:5.4}
+];
+const NEON=["#2f8fe0","#ff6a2b","#16bf68","#e43fcf","#d6e214","#7b5cff"];
+const D="https://drive.google.com/file/d/";
+const islById=Object.fromEntries(ISL.map(i=>[i.id,i]));
+const artById=Object.fromEntries(ARTICLES.map(a=>[a.id,a]));
+const ORDER=["site","play","nonverbal","tech","eco","sound"];
+ISL.forEach(isl=>{isl.n=ORDER.indexOf(isl.id)+1;isl.arts=ARTICLES.filter(a=>a.isl===isl.id);isl.arts.forEach((a,j)=>a.n=`${isl.n}.${j+1}`)});
+const shared=(a,b)=>a.themes.filter(t=>b.themes.includes(t));
+const pad2=n=>String(n).padStart(2,"0");
+const themeCount={};ARTICLES.forEach(a=>a.themes.forEach(t=>themeCount[t]=(themeCount[t]||0)+1));
+const THEMES=Object.keys(themeCount).sort((a,b)=>themeCount[b]-themeCount[a]||a.localeCompare(b));
+const themeColor=t=>NEON[THEMES.indexOf(t)%NEON.length];
+const bridges=[];
+for(let i=0;i<ISL.length;i++)for(let j=i+1;j<ISL.length;j++){
+  const tally={};ISL[i].arts.forEach(a=>ISL[j].arts.forEach(b=>shared(a,b).forEach(t=>tally[t]=(tally[t]||0)+1)));
+  const w=Object.values(tally).reduce((s,v)=>s+v,0);
+  if(w>0)bridges.push({a:ISL[i],b:ISL[j],w,top:Object.entries(tally).sort((x,y)=>y[1]-x[1]).map(e=>e[0])});
+}
+let seed=23;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- three setup ---------- */
+const canvas=document.getElementById("game");
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.5:2));
+const scene=new THREE.Scene();
+const PAPER=new THREE.Color("#efeee9");scene.background=PAPER;scene.fog=new THREE.Fog(PAPER,34,105);
+const camera=new THREE.PerspectiveCamera(55,1,.1,400);
+scene.add(new THREE.HemisphereLight(0xffffff,0xcfc9bb,.95));
+const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(12,30,10);scene.add(sun);
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener("resize",resize);resize();
+
+const INK=0x141414;
+const mat=c=>new THREE.MeshLambertMaterial({color:c});
+const inkMat=new THREE.MeshBasicMaterial({color:INK});
+
+/* canvas label helper */
+function labelSprite(w,h,draw,worldW){
+  const s=2,cv=document.createElement("canvas");cv.width=w*s;cv.height=h*s;const g=cv.getContext("2d");g.scale(s,s);draw(g,w,h);
+  const tex=new THREE.CanvasTexture(cv);tex.minFilter=THREE.LinearFilter;tex.anisotropy=4;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,fog:false}));
+  sp.scale.set(worldW,worldW*h/w,1);sp.userData.redraw=fn=>{g.clearRect(0,0,w,h);fn(g,w,h);tex.needsUpdate=true};return sp;
+}
+const measure=(font,txt)=>{const g=document.createElement("canvas").getContext("2d");g.font=font;return g.measureText(txt).width};
+const MONO='500 22px "IBM Plex Mono", Menlo, monospace';
+const COND='600 44px "Archivo", "Arial Narrow", Arial, sans-serif';
+const SERIF_I='italic 400 40px "Instrument Serif", "Times New Roman", serif';
+function drawBoxLabel(text,on){return(g,w,h)=>{g.fillStyle=on?"#1d3fd1":"#efeee9";g.strokeStyle=on?"#1d3fd1":"#141414";g.lineWidth=2;g.fillRect(1,1,w-2,h-2);g.strokeRect(1,1,w-2,h-2);
+  g.fillStyle=on?"#fff":"#141414";g.font=MONO;g.textBaseline="middle";g.textAlign="center";g.fillText(text,w/2,h/2+1)}}
+
+/* ---------- world ---------- */
+const platforms=[]; // {x,z,r,top,kind,ref}
+const world=new THREE.Group();scene.add(world);
+const glowTex=(()=>{const cv=document.createElement("canvas");cv.width=cv.height=128;const g=cv.getContext("2d");const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.45,"rgba(255,255,255,.5)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(cv)})();
+/* books */
+const PAPER_HEX=0xf7f6f2;
+const lineTex=(()=>{const cv=document.createElement("canvas");cv.width=64;cv.height=96;const g=cv.getContext("2d");g.fillStyle="#f7f6f2";g.fillRect(0,0,64,96);g.fillStyle="#9a9a95";for(let y=12;y<88;y+=7)g.fillRect(8,y,48-(y%21===0?18:0),1.6);return new THREE.CanvasTexture(cv)})();
+const pageMat=new THREE.MeshLambertMaterial({color:PAPER_HEX});
+const pageTopMat=new THREE.MeshLambertMaterial({map:lineTex});
+// flat closed book: W along x (spine at -x), T thickness, Dp depth
+function flatBook(W,T,Dp,color){
+  const g=new THREE.Group(),c=Math.min(.07,T*.2),m=mat(color);
+  const top=new THREE.Mesh(new THREE.BoxGeometry(W,c,Dp),m);top.position.y=T-c/2;
+  const bot=new THREE.Mesh(new THREE.BoxGeometry(W,c,Dp),m);bot.position.y=c/2;
+  const spine=new THREE.Mesh(new THREE.BoxGeometry(c,T,Dp),m);spine.position.set(-W/2+c/2,T/2,0);
+  const pages=new THREE.Mesh(new THREE.BoxGeometry(W-c-.06,T-2*c,Dp-.08),pageMat);pages.position.set(c/2-.03,T/2,0);
+  g.add(top,bot,spine,pages);return g;
+}
+// open book for sources: two halves in a shallow V around the spine (z axis)
+function openBook(){
+  const g=new THREE.Group(),coverMat=new THREE.MeshLambertMaterial({color:0x141414});const W=.8,D=1.1;
+  [-1,1].forEach(s=>{const half=new THREE.Group();half.rotation.z=s*-.42;
+    const cover=new THREE.Mesh(new THREE.BoxGeometry(W,.06,D),coverMat);cover.position.set(s*W/2,0,0);
+    const pg=new THREE.Mesh(new THREE.BoxGeometry(W-.06,.14,D-.08),[pageMat,pageMat,pageTopMat,pageMat,pageMat,pageMat]);pg.position.set(s*(W/2-.01),.1,0);
+    half.add(cover,pg);g.add(half)});
+  const spine=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1.1,8),coverMat);spine.rotation.x=Math.PI/2;g.add(spine);
+  g.userData.cover=coverMat;return g;
+}
+function underside(cx,cz,top,R,depth){
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(R*.96,depth,9,1),inkMat);cone.rotation.x=Math.PI;cone.position.set(cx,top-.5-depth/2,cz);cone.rotation.y=rnd()*3;world.add(cone);
+}
+
+/* islands */
+const totems=[];
+const STACK_COLORS=["#141414","#f7f6f2"];
+ISL.forEach(isl=>{
+  isl.discMat=mat(isl.color);const disc=new THREE.Mesh(new THREE.CylinderGeometry(isl.r,isl.r,.5,40),isl.discMat);disc.position.set(isl.x,isl.top-.25,isl.z);world.add(disc);
+  underside(isl.x,isl.z,isl.top,isl.r,6+rnd()*3);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:new THREE.Color(isl.color),transparent:true,opacity:.28,depthWrite:false}));
+  glow.scale.set(isl.r*5,isl.r*4,1);glow.position.set(isl.x,isl.top-4,isl.z);glow.renderOrder=-1;world.add(glow);isl.glow=glow;isl.stackGroup=new THREE.Group();world.add(isl.stackGroup);
+  platforms.push({x:isl.x,z:isl.z,r:isl.r+.1,top:isl.top,kind:"island",ref:isl});
+  isl.tex=rubberTex(isl.color);
+  const offs=isl.arts.length===1?[[0,0]]:[[-2.3,-.8],[2.3,.8]];
+  isl.arts.forEach((a,i)=>{
+    const [ox,oz]=offs[i];
+    const book=openBook();book.scale.setScalar(1.45);book.position.set(isl.x+ox,isl.top+1.2,isl.z+oz);world.add(book);
+    const shadow=new THREE.Mesh(new THREE.CircleGeometry(.55,20),new THREE.MeshBasicMaterial({color:INK,transparent:true,opacity:.2}));shadow.rotation.x=-Math.PI/2;shadow.position.set(book.position.x,isl.top+.02,book.position.z);world.add(shadow);
+    totems.push({a,box:book,shadow,base:book.position.clone(),label:null,found:false});
+  });
+});
+
+/* ---------- sound (Web Audio, starts on the Start click) ---------- */
+let AC=null,MASTER=null,muted=false;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.gain.value=.55;MASTER.connect(AC.destination)}catch(e){AC=null}}return AC}
+function env(g,t0,a,d,peak){g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(peak,t0+a);g.gain.exponentialRampToValueAtTime(0.0001,t0+a+d)}
+function osc(type,f,t0,dur,peak,dest){const c=ac();if(!c||muted)return null;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);env(g,t0,.005,dur,peak);o.connect(g);g.connect(dest||MASTER);o.start(t0);o.stop(t0+dur+.05);return o}
+/* ---------- ambient bed: soft wind + ethereal synth pad ---------- */
+const AMB={on:true,bus:null,timers:[]};
+function impulse(c,sec,decay){const n=Math.floor(c.sampleRate*sec),b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,decay)}return b}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function lfo(c,rate,depth,param,phase=0){const o=c.createOscillator(),g=c.createGain();o.frequency.value=rate;g.gain.value=depth;o.connect(g);g.connect(param);o.start(c.currentTime+phase);return o}
+function startAmbient(){const c=ac();if(!c||AMB.bus)return;const t=c.currentTime;
+  const bus=c.createGain();bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(AMB.on?1:0,t+5);bus.connect(MASTER);AMB.bus=bus;
+  const verb=c.createConvolver();verb.buffer=impulse(c,5,2.4);const wet=c.createGain();wet.gain.value=.7;verb.connect(wet);wet.connect(bus);
+  // wind: two layers of looping noise, slowly breathing
+  const nb=c.createBuffer(1,c.sampleRate*6,c.sampleRate),nd=nb.getChannelData(0);let last=0;for(let i=0;i<nd.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;nd[i]=last*3.2}
+  const mkWind=(f,q,vol,rate,depth,gRate)=>{const src=c.createBufferSource();src.buffer=nb;src.loop=true;src.playbackRate.value=.8+Math.random()*.4;
+    const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=f;bp.Q.value=q;lfo(c,rate,depth,bp.frequency,Math.random()*3);
+    const g=c.createGain();g.gain.value=vol;lfo(c,gRate,vol*.7,g.gain,Math.random()*3);src.connect(bp);bp.connect(g);g.connect(bus);g.connect(verb);src.start(t)};
+  mkWind(520,.6,.22,.045,260,.07);mkWind(1500,6,.035,.08,500,.11);mkWind(260,.8,.12,.03,90,.05);
+  // pad: slow-moving open chords, detuned and filtered, mostly reverb
+  const padLP=c.createBiquadFilter();padLP.type="lowpass";padLP.frequency.value=1400;padLP.Q.value=.3;lfo(c,.03,500,padLP.frequency);
+  const padG=c.createGain();padG.gain.value=.05;padLP.connect(padG);padG.connect(verb);padG.connect(bus);
+  const chords=[[57,64,71,74,76],[53,60,67,72,76],[55,62,69,74,79],[52,59,66,71,74],[50,57,64,69,72]];let ci=0;
+  const playChord=()=>{if(!AC)return;const now=c.currentTime,ch=chords[ci++%chords.length];
+    ch.forEach((m,k)=>{[-5,5].forEach(det=>{const o=c.createOscillator(),g=c.createGain();o.type=k===0?"triangle":"sine";o.frequency.value=mtof(m);o.detune.value=det+(Math.random()-.5)*4;
+      g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(k===0?.5:.32,now+3.5+k*.4);g.gain.setValueAtTime(k===0?.5:.32,now+8);g.gain.linearRampToValueAtTime(0,now+14);
+      o.connect(g);g.connect(padLP);o.start(now);o.stop(now+14.2)})})};
+  playChord();AMB.timers.push(setInterval(playChord,9000));
+  // sparkles: sparse high notes drifting through the reverb
+  const sparkle=()=>{if(!AC)return;const now=c.currentTime,m=[76,79,81,83,86,88,91][Math.floor(Math.random()*7)];const o=c.createOscillator(),g=c.createGain();
+    o.type="sine";o.frequency.value=mtof(m);g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.025,now+.05);g.gain.exponentialRampToValueAtTime(.0001,now+2.5);
+    const pan=c.createStereoPanner?c.createStereoPanner():null;o.connect(g);if(pan){pan.pan.value=Math.random()*1.6-.8;g.connect(pan);pan.connect(verb)}else g.connect(verb);o.start(now);o.stop(now+2.6);
+    AMB.timers.push(setTimeout(sparkle,2500+Math.random()*5500))};
+  AMB.timers.push(setTimeout(sparkle,3000));
+}
+function ambLevel(v,sec=1.2){if(!AMB.bus||!AC)return;const t=AC.currentTime;AMB.bus.gain.cancelScheduledValues(t);AMB.bus.gain.setValueAtTime(AMB.bus.gain.value,t);AMB.bus.gain.linearRampToValueAtTime(AMB.on?v:0,t+sec)}
+document.addEventListener("visibilitychange",()=>{if(!AC)return;if(document.hidden)AC.suspend&&AC.suspend();else AC.resume&&AC.resume()});
+
+const SFX={
+  drum(f){const c=ac();if(!c||muted)return;const t=c.currentTime;const o=osc("sine",f*2.2,t,.45,.7);if(o)o.frequency.exponentialRampToValueAtTime(f,t+.12);
+    const n=c.createBufferSource(),b=c.createBuffer(1,c.sampleRate*.08,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+    const ng=c.createGain();ng.gain.value=.25;n.buffer=b;n.connect(ng);ng.connect(MASTER);n.start(t)},
+  key(f){const c=ac();if(!c||muted)return;const t=c.currentTime;const lp=c.createBiquadFilter();lp.type="lowpass";lp.Q.value=8;lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(380,t+.5);lp.connect(MASTER);
+    osc("sawtooth",f,t,.7,.22,lp);osc("square",f/2,t,.7,.08,lp)},
+  chime(f){const c=ac();if(!c||muted)return;const t=c.currentTime;osc("sine",f,t,2.4,.18);osc("sine",f*2.76,t,1.2,.05);osc("sine",f*5.4,t,.6,.02)},
+  boing(h=1){const c=ac();if(!c||muted)return;const t=c.currentTime;const o=osc("sine",140,t,.5,.35);if(o)o.frequency.exponentialRampToValueAtTime(420*h,t+.35)},
+  flip(first){const c=ac();if(!c||muted)return;const t=c.currentTime,len=.42;
+    const buf=c.createBuffer(1,Math.floor(c.sampleRate*len),c.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++){const x=i/d.length;const flutter=.55+.45*Math.sin(x*Math.PI*9+Math.random()*.6);d[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*Math.min(1,x*1.15)),1.6)*flutter}
+    const src=c.createBufferSource();src.buffer=buf;const bp=c.createBiquadFilter();bp.type="bandpass";bp.Q.value=.7;bp.frequency.setValueAtTime(900,t);bp.frequency.exponentialRampToValueAtTime(3800,t+len*.8);
+    const hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=350;const g=c.createGain();g.gain.value=first?.5:.42;src.connect(bp);bp.connect(hp);hp.connect(g);g.connect(MASTER);src.start(t);
+    // paper settling tap at the end
+    const tap=c.createBufferSource(),tb=c.createBuffer(1,Math.floor(c.sampleRate*.05),c.sampleRate),td=tb.getChannelData(0);for(let i=0;i<td.length;i++)td[i]=(Math.random()*2-1)*Math.pow(1-i/td.length,3);
+    tap.buffer=tb;const tf=c.createBiquadFilter();tf.type="lowpass";tf.frequency.value=1800;const tg=c.createGain();tg.gain.value=.35;tap.connect(tf);tf.connect(tg);tg.connect(MASTER);tap.start(t+len*.82);
+    if(first){const o=osc("sine",110,t,.18,.25);if(o)o.frequency.exponentialRampToValueAtTime(70,t+.15)}},
+  close(){const c=ac();if(!c||muted)return;const t=c.currentTime;const o=osc("sine",95,t,.16,.35);if(o)o.frequency.exponentialRampToValueAtTime(55,t+.14);
+    const n=c.createBufferSource(),b=c.createBuffer(1,Math.floor(c.sampleRate*.08),c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
+    const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=1200;const g=c.createGain();g.gain.value=.4;n.buffer=b;n.connect(f);f.connect(g);g.connect(MASTER);n.start(t)},
+  done(big){const c=ac();if(!c||muted)return;const t=c.currentTime+.05,R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
+    // random key, scale, timbre, rhythm and contour, so no two completions sound the same
+    const root=pick([392,415,440,466,494,523,554,587])*(R()<.3?.5:1);
+    const scale=pick([[0,2,4,7,9,12,14,16],[0,2,4,7,11,12,14,19],[0,3,5,7,10,12,15,17],[0,4,7,11,12,16,19,23],[0,2,5,7,9,12,14,17]]);
+    const voice=pick([{type:"sine",dur:.9,vol:.2,harm:2.76},{type:"triangle",dur:.35,vol:.2,harm:4},{type:"sine",dur:1.4,vol:.14,harm:5.4},{type:"square",dur:.22,vol:.05,harm:2}]);
+    const n=big?6+Math.floor(R()*3):3+Math.floor(R()*3),gap=pick([.07,.09,.11,.13]),dir=R();
+    let idx=Math.floor(R()*3);const steps=[];
+    for(let i=0;i<n;i++){steps.push(scale[Math.max(0,Math.min(scale.length-1,idx))]);idx+=dir<.6?1+Math.floor(R()*2):dir<.85?(R()<.5?-1:2):-1+Math.floor(R()*3)}
+    if(dir>=.6)steps[steps.length-1]=pick([12,7,16].filter(x=>scale.includes(x))||[12]);
+    steps.forEach((st,i)=>{const f=root*Math.pow(2,st/12)*(1+(R()-.5)*.004),tt=t+i*gap*(1+(R()-.5)*.25),last=i===steps.length-1;
+      osc(voice.type,f,tt,voice.dur*(last?1.8:1),voice.vol*(last?1.15:1));osc("sine",f*voice.harm,tt,voice.dur*.4,voice.vol*.18)});
+    if(big){const end=t+n*gap;[0,4,7,12].forEach((st,i)=>osc("sine",root*Math.pow(2,(scale.includes(st)?st:scale[i])/12)/2,end+i*.015,2.2,.07))}},
+  clank(){const c=ac();if(!c||muted)return;const t=c.currentTime;osc("triangle",880,t,.25,.12);osc("triangle",1320,t,.18,.06)},
+  whirr(){const c=ac();if(!c||muted)return;const t=c.currentTime;const o=osc("triangle",220,t,.6,.12);if(o)o.frequency.exponentialRampToValueAtTime(330,t+.5)},
+  tube(){const c=ac();if(!c||muted)return;const t=c.currentTime;[523,659,784].forEach((f,i)=>{osc("sine",f,t+i*.09,.35,.16)});
+    const dl=c.createDelay(1);dl.delayTime.value=.42;const fb=c.createGain();fb.gain.value=.35;dl.connect(fb);fb.connect(dl);dl.connect(MASTER);[523,659,784].forEach((f,i)=>osc("sine",f*1.5,t+i*.09,.3,.08,dl))}
+};
+const hints={};
+function hint(key,title,sub){if(hints[key])return;hints[key]=1;toast(title,sub,4)}
+
+/* ---------- playground toys, one set per island, each tied to a book ---------- */
+const toys=[];
+function rubberTex(col){const cv=document.createElement("canvas");cv.width=cv.height=256;const g=cv.getContext("2d");g.fillStyle=col;g.fillRect(0,0,256,256);
+  for(let i=0;i<2600;i++){g.fillStyle=Math.random()<.5?"rgba(255,255,255,.28)":"rgba(0,0,0,.14)";const s=1+Math.random()*2.2;g.fillRect(Math.random()*256,Math.random()*256,s,s)}
+  const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);return t}
+function toyPlat(isl,x,z,r,top,opts){const p={x:isl.x+x,z:isl.z+z,r,top:isl.top+top,kind:"toy",ref:isl,...opts};platforms.push(p);return p}
+const GEO={cyl:new THREE.CylinderGeometry(1,1,1,24)};
+function buildToys(isl){
+  const G=isl.stackGroup,X=isl.x,Y=isl.top,Z=isl.z;const add=(m,x,y,z)=>{m.position.set(X+x,Y+y,Z+z);G.add(m);return m};
+  if(isl.id==="site"){ // climbing frame: "Sites are like frameworks"
+    const bar=new THREE.MeshLambertMaterial({color:0x141414}),deck=mat("#ff6a2b");
+    const cx=0,cz=-3.1,h=1.9,w=1.25;
+    [[-w,-w],[w,-w],[-w,w],[w,w]].forEach(([dx,dz])=>{const m=new THREE.Mesh(GEO.cyl,bar);m.scale.set(.07,h,.07);add(m,cx+dx,h/2,cz+dz)});
+    for(let k=1;k<=3;k++){const y=h*k/3;[[0,-w,2*w,0],[0,w,2*w,0],[-w,0,0,2*w],[w,0,0,2*w]].forEach(([dx,dz,sx,sz])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(sx||.06,.06,sz||.06),bar);add(m,cx+dx,y,cz+dz)})}
+    const top=new THREE.Mesh(new THREE.BoxGeometry(2*w+.1,.12,2*w+.1),deck);add(top,cx,h,cz);
+    const step=new THREE.Mesh(new THREE.BoxGeometry(.9,.8,.9),mat("#141414"));add(step,cx+w+.9,.4,cz+.3);
+    toyPlat(isl,cx,cz,1.2,h+.06,{hit(){SFX.clank();hint("frame","Climbing frame","“Sites are like frameworks. Places are what fill them out” (Kelley, quoted by Fisher)")}});
+    toyPlat(isl,cx+w+.9,cz+.3,.5,.8,{hit(){SFX.clank()}});
+    // slide off the deck
+    const x0=cx-w,x1=-4.0,zc=-2.6,drop=h+.06,len=Math.hypot(x0-x1,drop),ang=Math.atan2(drop,x0-x1);
+    const chute=new THREE.Mesh(new THREE.BoxGeometry(len,.08,.9),mat("#e2ee1a"));chute.rotation.z=ang;add(chute,(x0+x1)/2,drop/2+.03,zc);
+    [-.48,.48].forEach(o=>{const rail=new THREE.Mesh(new THREE.BoxGeometry(len,.22,.06),mat("#141414"));rail.rotation.z=ang;add(rail,(x0+x1)/2,drop/2+.12,zc+o)});
+    platforms.push({x:X+(x0+x1)/2,z:Z+zc,r:len,top:Y+drop,kind:"toy",ref:isl,slide:{dx:-1},
+      shape(px,pz){const lx=px-X,lz=pz-Z;if(lz<zc-.45||lz>zc+.45||lx>x0||lx<x1)return null;return Y+drop*(lx-x1)/(x0-x1)+.04},
+      hit(){SFX.whirr();hint("slide","Slide","down the framework and back into the place")}});
+  }
+  if(isl.id==="play"){ // trampoline + merry-go-round
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.12,8,28),mat("#141414"));ring.rotation.x=Math.PI/2;add(ring,0,.45,-3);
+    const mesh=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.04,28),mat("#2f8fe0"));add(mesh,0,.45,-3);
+    [0,1,2,3].forEach(k=>{const l=new THREE.Mesh(GEO.cyl,mat("#141414"));l.scale.set(.06,.45,.06);const a=k*Math.PI/2+.6;add(l,Math.cos(a)*.95,.22,-3+Math.sin(a)*.95)});
+    toyPlat(isl,0,-3,1.05,.45,{bounce:15.5,anim:mesh,hit(){SFX.boing(1.2);hint("tramp","Trampoline","bounce high to see the whole archipelago")}});
+    const mg=new THREE.Group();mg.position.set(X,Y,Z+3.1);G.add(mg);
+    const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,.2,6),mat("#e43fcf"));disc.position.y=.25;mg.add(disc);
+    for(let k=0;k<6;k++){const a=k/6*Math.PI*2;const r=new THREE.Mesh(GEO.cyl,mat(k%2?"#141414":"#d6e214"));r.scale.set(.05,.9,.05);r.position.set(Math.cos(a)*1.25,.8,Math.sin(a)*1.25);mg.add(r)}
+    const hub=new THREE.Mesh(GEO.cyl,mat("#141414"));hub.scale.set(.12,1.1,.12);hub.position.y=.85;mg.add(hub);
+    toyPlat(isl,0,3.1,1.6,.35,{spin:1.6,spinMesh:mg,hit(){SFX.whirr();hint("spin","Merry-go-round","many children playing at once, like the “sculptured” playgrounds in Ogata")}});
+  }
+  if(isl.id==="nonverbal"){ // drum circle
+    const pos=[[-2.5,2.4],[-1.3,3.4],[0,3.8],[1.3,3.4],[2.5,2.4]],hs=[.55,.8,1.05,.8,.55],fs=[98,123,147,165,196];
+    pos.forEach(([x,z],i)=>{const g=new THREE.Group();g.position.set(X+x,Y,Z+z);G.add(g);
+      const body=new THREE.Mesh(new THREE.CylinderGeometry(.62,.5,hs[i],18),mat(i%2?"#e43fcf":"#141414"));body.position.y=hs[i]/2;g.add(body);
+      const skin=new THREE.Mesh(new THREE.CylinderGeometry(.64,.64,.05,18),mat("#f3ead8"));skin.position.y=hs[i];g.add(skin);
+      toyPlat(isl,x,z,.62,hs[i]+.02,{bounce:7.5,anim:skin,hit(){SFX.drum(fs[i]);hint("drum","Drum circle","listen and answer each other: rhythm as communication (Govender & Ruggunan)")}})});
+  }
+  if(isl.id==="tech"){ // floor synth keys
+    const notes=[262,294,330,349,392,440,494,523];
+    notes.forEach((f,i)=>{const x=-2.8+i*.8;const key=new THREE.Mesh(new THREE.BoxGeometry(.74,.25,1.7),mat(i%2?"#f7f6f2":"#ffffff"));add(key,x,.13,2.35);
+      const edge=new THREE.Mesh(new THREE.BoxGeometry(.06,.27,1.7),mat("#141414"));add(edge,x+.4,.13,2.35);
+      [1.85,2.85].forEach(z=>toyPlat(isl,x,z,.38,.26,{anim:key,hit(){SFX.key(f);hint("keys","Synth keys","the synthesizer “stabilised as a keyboard instrument” (Pinch & Trocco)")}}))});
+    const panel=new THREE.Mesh(new THREE.BoxGeometry(6.6,.7,.5),mat("#7b5cff"));add(panel,0,.35,3.45);
+    for(let k=0;k<10;k++){const kn=new THREE.Mesh(GEO.cyl,mat("#141414"));kn.scale.set(.12,.12,.12);kn.rotation.x=Math.PI/2;add(kn,-2.9+k*.64,.45,3.2)}
+  }
+  if(isl.id==="eco"){ // wind chimes
+    const frame=new THREE.MeshLambertMaterial({color:0x141414});const cz=-2.7;
+    [-1.8,1.8].forEach(x=>{const p=new THREE.Mesh(GEO.cyl,frame);p.scale.set(.07,2.6,.07);add(p,x,1.3,cz)});
+    const beam=new THREE.Mesh(new THREE.BoxGeometry(3.8,.1,.1),frame);add(beam,0,2.6,cz);
+    const fs=[523,587,659,784,880,1047];
+    fs.forEach((f,i)=>{const piv=new THREE.Group();piv.position.set(X-1.25+i*.5,Y+2.55,Z+cz);G.add(piv);
+      const len=1.3-i*.12;const tube=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,len,10),mat(i%2?"#16bf68":"#c9d1cc"));tube.position.y=-len/2-.1;piv.add(tube);
+      toys.push({kind:"chime",isl,piv,f,x:X-1.25+i*.5,z:Z+cz,swing:0,cool:0})});
+  }
+  if(isl.id==="sound"){ // Sonic Playground talk tubes + centre trampoline
+    [[-3.6,2.6,"#ff6a2b",.7],[3.6,2.6,"#16bf68",-.7]].forEach(([x,z,c,rot])=>{
+      const post=new THREE.Mesh(GEO.cyl,mat("#141414"));post.scale.set(.09,1.6,.09);add(post,x,.8,z);
+      const horn=new THREE.Mesh(new THREE.CylinderGeometry(.75,.12,1.3,20,1,true),new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide}));
+      horn.rotation.z=Math.PI/2*Math.sign(-x);horn.rotation.y=rot;add(horn,x,1.75,z);
+      toys.push({kind:"tube",isl,x:isl.x+x,z:isl.z+z,cool:0,horn})});
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.12,8,28),mat("#141414"));ring.rotation.x=Math.PI/2;add(ring,0,.45,-3.1);
+    const mesh=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.04,28),mat("#e2ee1a"));add(mesh,0,.45,-3.1);
+    toyPlat(isl,0,-3.1,1.05,.45,{bounce:17,anim:mesh,hit(){SFX.boing(1.4)}});
+  }
+}
+function toyStep(dt){
+  toys.forEach(ty=>{if(!unlocked(ty.isl))return;const d=Math.hypot(S.pos.x-ty.x,S.pos.z-ty.z);ty.cool-=dt;
+    if(ty.kind==="chime"){if(d<1.1&&ty.cool<=0&&S.pos.y<ty.isl.top+3){ty.swing=1;ty.cool=.6;SFX.chime(ty.f);hint("chime","Wind chimes","a full soundscape signals a healthy ecosystem (McKinnon)")}
+      ty.swing*=Math.pow(.25,dt);ty.piv.rotation.z=Math.sin(t*6+ty.f)*.35*ty.swing}
+    if(ty.kind==="tube"){if(d<1.6&&ty.cool<=0){ty.cool=2.2;SFX.tube();ty.horn.scale.setScalar(1.15);hint("tube","Talk tube","sound travels between the horns, like Yuri Suzuki's Sonic Playground")}
+      ty.horn.scale.lerp(new THREE.Vector3(1,1,1),Math.min(1,dt*4))}});
+  platforms.forEach(p=>{if(p.anim){p.anim.scale.y+=(1-p.anim.scale.y)*Math.min(1,dt*10)}if(p.spinMesh)p.spinMesh.rotation.y+=p.spin*dt});
+}
+
+ISL.forEach(buildToys);
+/* stepping stones: single books laid along each bridge */
+const stones=[],coverWords=[];
+bridges.forEach(b=>{
+  const A=b.a,B=b.b;const dx=B.x-A.x,dz=B.z-A.z,L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;
+  const s0=A.r+.9,s1=L-B.r-.9;if(s1-s0<0||L>31)return;
+  const n=Math.max(1,Math.ceil((s1-s0)/2.7));b.stones=[];
+  for(let k=0;k<=n;k++){
+    const t=k/n,s=s0+(s1-s0)*t,x=A.x+ux*s,z=A.z+uz*s;
+    if(ISL.some(o=>o!==A&&o!==B&&Math.hypot(x-o.x,z-o.z)<o.r+1.3))continue;
+    if(stones.some(st=>Math.hypot(st.x-x,st.z-z)<1.9))continue;
+    const top=A.top+(B.top-A.top)*t+Math.sin(k*1.7+L)*.35+.25;
+    const theme=b.top[k%Math.min(b.top.length,2)];
+    const T=.42,bk=flatBook(2,T,1.45,themeColor(theme));bk.position.set(x,top-T,z);bk.rotation.y=-Math.atan2(dz,dx)+(rnd()-.5)*.35;world.add(bk);
+    const word=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.5),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));word.rotation.x=-Math.PI/2;word.position.set(.06,T+.006,0);bk.add(word);coverWords.push({mesh:word,theme});
+    const p={x,z,r:.95,top,kind:"stone",ref:b,theme,mesh:bk};platforms.push(p);stones.push(p);b.stones.push(p);
+  }
+});
+
+bridges.forEach(b=>{if(!b.stones||!b.stones.length)return;const pts=b.stones.map(p=>new THREE.Vector3(p.x,p.top+.05,p.z));
+  b.hint=new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts),new THREE.PointsMaterial({color:0x9a968c,size:.22,sizeAttenuation:true,transparent:true,opacity:.7}));b.hint.visible=false;world.add(b.hint)});
+/* backdrop: one dashed orbit */
+{const pts=[];for(let k=0;k<=128;k++){const a=k/128*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*24,-8,Math.sin(a)*24))}
+ const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:0x1d3fd1,dashSize:.6,gapSize:.9,transparent:true,opacity:.45}));ln.computeLineDistances();world.add(ln)}
+
+/* player */
+const player=new THREE.Group();scene.add(player);
+const body=new THREE.Mesh(new THREE.BoxGeometry(.75,.9,.75),mat(0xc9f23a));body.position.y=.45;player.add(body);
+body.add(new THREE.LineSegments(new THREE.EdgesGeometry(body.geometry),new THREE.LineBasicMaterial({color:INK})));
+[-.17,.17].forEach(x=>{const e=new THREE.Mesh(new THREE.BoxGeometry(.11,.2,.04),inkMat);e.position.set(x,.12,-.38);body.add(e)});
+const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.45,5),inkMat);antenna.position.set(0,.68,0);body.add(antenna);
+const ant2=new THREE.Mesh(new THREE.SphereGeometry(.1,8,6),new THREE.MeshBasicMaterial({color:0xe43fcf}));ant2.position.set(0,.92,0);body.add(ant2);
+const pShadow=new THREE.Mesh(new THREE.CircleGeometry(.48,20),new THREE.MeshBasicMaterial({color:INK,transparent:true,opacity:.35,depthWrite:false}));pShadow.rotation.x=-Math.PI/2;scene.add(pShadow);
+
+/* beacon + link arcs */
+const beacon=new THREE.Group();beacon.visible=false;scene.add(beacon);
+{const pts=[];for(let k=0;k<40;k++)pts.push(new THREE.Vector3(0,k*.6,0));
+ const g=new THREE.BufferGeometry().setFromPoints(pts);beacon.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xe43fcf,size:.32,sizeAttenuation:true,fog:false})))}
+let arcs=null;
+function showArcs(a){
+  if(arcs){scene.remove(arcs);arcs=null}if(!a)return;
+  arcs=new THREE.Group();const from=totems.find(t=>t.a===a).base;
+  totems.forEach(t=>{if(t.a===a||!shared(a,t.a).length)return;const to=t.base;
+    const mid=from.clone().add(to).multiplyScalar(.5);mid.y+=5+from.distanceTo(to)*.15;
+    const pts=new THREE.QuadraticBezierCurve3(from.clone(),mid,to.clone()).getPoints(48);
+    const pg=new THREE.BufferGeometry().setFromPoints(pts);
+    arcs.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xe43fcf,size:.18+shared(a,t.a).length*.06,sizeAttenuation:true})));
+    const words=shared(a,t.a),txt=`${words.join(" · ")}  →  ${t.a.n}`;const w=Math.ceil(measure(MONO,txt)+26),h=40;
+    const lb=labelSprite(w,h,(g)=>{g.fillStyle="#e43fcf";g.fillRect(0,0,w,h);g.fillStyle="#fff";g.font=MONO;g.textAlign="center";g.textBaseline="middle";g.fillText(txt,w/2,h/2+1)},w/88);
+    lb.position.copy(pts[24]).add(new THREE.Vector3(0,.5,0));arcs.add(lb)});
+  scene.add(arcs);
+}
+
+/* ---------- labels (after fonts) ---------- */
+const fadeLabels=[],signs=[];
+function buildLabels(){
+  ISL.forEach(isl=>{
+    const meta=`${pad2(isl.arts.length)} SRC`;const nameW=measure(COND,isl.name),w=Math.ceil(70+nameW+20),h=96;
+    const prev=islOrder[ORDER.indexOf(isl.id)-1];
+    const draw=locked=>(g)=>{g.fillStyle="#efeee9";g.fillRect(0,4,48,48);g.strokeStyle=locked?"#9a968c":isl.color;g.lineWidth=5;g.strokeRect(2.5,6.5,43,43);
+      g.fillStyle="#141414";g.font='400 30px "Instrument Serif", serif';g.textAlign="center";g.textBaseline="middle";g.fillText(pad2(isl.n),24,30);
+      g.textAlign="left";g.font=COND;g.lineWidth=8;g.strokeStyle="#efeee9";g.lineJoin="round";g.fillStyle=locked?"#7d7a72":"#141414";g.strokeText(isl.name,62,30);g.fillText(isl.name,62,30);
+      const sub=locked?(isl.id==="sound"?"LOCKED · study islands 01–05 first":`LOCKED · finish island ${pad2(prev.n)} first`):meta+" · island "+pad2(isl.n);
+      g.font='600 18px "IBM Plex Mono", monospace';g.fillStyle=locked?"#e43fcf":"#5b5b58";g.strokeText(sub,62,74);g.fillText(sub,62,74)};
+    const w2=Math.max(w,Math.ceil(70+measure('600 18px "IBM Plex Mono", monospace',"LOCKED · study islands 01–05 first")+20));
+    const sp=labelSprite(w2,h,draw(!unlocked(isl)),w2/105);isl.labelRedraw=locked=>sp.userData.redraw(draw(locked));
+    sp.position.set(isl.x,isl.top+6.2,isl.z);world.add(sp);fadeLabels.push({sp,near:9,far:14});
+  });
+  totems.forEach(t=>{const txt=`${t.a.n}  ${t.a.short.toUpperCase()}`;const w=Math.ceil(measure(MONO,txt)+28),h=40;
+    t.label=labelSprite(w,h,drawBoxLabel(txt,false),w/95);t.label.position.copy(t.base).add(new THREE.Vector3(0,1.25,0));world.add(t.label);t.txt=txt;t.label.visible=unlocked(islById[t.a.isl])});
+  ISL.forEach(i=>setLockedLook(i,!unlocked(i)));
+  coverWords.forEach(cw=>{const cv=document.createElement("canvas");cv.width=512;cv.height=142;const g=cv.getContext("2d");
+    g.font='700 64px "Archivo", "Arial Narrow", sans-serif';let fs=64;while(g.measureText(cw.theme.toUpperCase()).width>480&&fs>30){fs-=4;g.font=`700 ${fs}px "Archivo", "Arial Narrow", sans-serif`}
+    g.textAlign="center";g.textBaseline="middle";g.fillStyle="#141414";g.fillText(cw.theme.toUpperCase(),256,74);
+    const tex=new THREE.CanvasTexture(cv);tex.anisotropy=8;cw.mesh.material.map=tex;cw.mesh.material.opacity=1;cw.mesh.material.needsUpdate=true});
+  bridges.forEach(b=>{if(!b.stones||!b.stones.length)return;const mid=b.stones[Math.floor(b.stones.length/2)];
+    const pairs=[];b.a.arts.forEach(x=>b.b.arts.forEach(y=>{const sh=shared(x,y);if(sh.length)pairs.push({x,y,sh})}));
+    const head=`${pad2(b.a.n)} ${b.a.name.toUpperCase()}  ⟷  ${pad2(b.b.n)} ${b.b.name.toUpperCase()}`;
+    const themesTxt="linked by "+b.top.join(" · ");
+    const rows=pairs.map(pr=>({l:`${pr.x.n} ${pr.x.short}  ⟷  ${pr.y.n} ${pr.y.short}`,r:pr.sh.join(", ")}));
+    const ROWF='500 19px "IBM Plex Mono", monospace',ROWB='italic 400 26px "Instrument Serif", serif',HEADF='600 15px "IBM Plex Mono", monospace';
+    const w=Math.ceil(Math.max(measure(HEADF,head),measure(SERIF_I,themesTxt),...rows.map(r=>Math.max(measure(ROWF,r.l),measure(ROWB,r.r))))+40);
+    const h=40+72+rows.length*62+12;
+    const sp=labelSprite(w,h,(g)=>{g.fillStyle="#f7f6f2";g.fillRect(0,0,w,h);g.strokeStyle="#141414";g.lineWidth=3;g.strokeRect(1.5,1.5,w-3,h-3);
+      g.fillStyle="#141414";g.fillRect(0,0,w,34);g.fillStyle="#f7f6f2";g.font=HEADF;g.textBaseline="middle";g.textAlign="left";g.fillText(head,18,18);
+      g.fillStyle="#1d3fd1";g.font=SERIF_I;g.fillText(themesTxt,18,70);
+      rows.forEach((r,i)=>{const y=128+i*62;g.strokeStyle="rgba(20,20,20,.25)";g.lineWidth=1;g.beginPath();g.moveTo(18,y-18);g.lineTo(w-18,y-18);g.stroke();
+        g.fillStyle="#141414";g.font=ROWF;g.fillText(r.l,18,y);g.fillStyle="#1d3fd1";g.font=ROWB;g.fillText(r.r,18,y+27)})},w/150);
+    sp.position.set(mid.x,mid.top+1.4+sp.scale.y/2,mid.z);sp.visible=false;world.add(sp);signs.push({sp,b,mid})});
+  if(0){const txt="archipelago";const w=1800,h=380;const sp=labelSprite(w,h,(g)=>{g.font='italic 400 340px "Instrument Serif", serif';g.textAlign="center";g.textBaseline="middle";g.strokeStyle="rgba(20,20,20,.22)";g.lineWidth=2;g.strokeText(txt,w/2,h/2)},150);
+   sp.position.set(0,6,-78);sp.material.fog=false;world.add(sp)}
+}
+
+/* ---------- game state ---------- */
+const START=islById.site;
+const S={unlocked:new Set(),done:new Set(),pos:new THREE.Vector3(START.x+1,START.top,START.z+2.5),vel:new THREE.Vector3(),grounded:false,ground:null,lastIsland:START,coyote:0,buffer:0,
+  yaw:0.35,pitch:.42,dist:10,started:false,found:new Set(),themes:new Set(),face:0,squash:1,target:null,openId:null,camPos:new THREE.Vector3(),toastT:0,onStone:null};
+const keys={};
+addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;
+  if(ins){if(e.code==="Space"||e.code==="Enter"||e.code==="ArrowRight"){e.preventDefault();if(!e.repeat)nextInsight()}else if(e.code==="Escape"){const tt=ins.tt,fresh=ins.fresh;closeInsights();if(fresh)studied(tt)}return}
+  keys[e.code]=true;
+  if(e.code==="Space"){S.buffer=.14;e.preventDefault()}if(e.code==="Escape")closeCard();
+  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault()});
+addEventListener("keyup",e=>{keys[e.code]=false});
+let drag=null;
+canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;S.yaw-=(e.clientX-drag.x)*.006;S.pitch=Math.min(1.15,Math.max(.12,S.pitch+(e.clientY-drag.y)*.004));drag.x=e.clientX;drag.y=e.clientY});
+canvas.addEventListener("pointerup",()=>drag=null);canvas.addEventListener("pointercancel",()=>drag=null);
+canvas.addEventListener("wheel",e=>{S.dist=Math.min(18,Math.max(6,S.dist+e.deltaY*.01));e.preventDefault()},{passive:false});
+/* touch stick */
+const stick=document.getElementById("stick"),knob=stick.querySelector("span");let stickV={x:0,y:0},stickId=null;
+stick.addEventListener("pointerdown",e=>{stickId=e.pointerId;stick.setPointerCapture(e.pointerId);moveStick(e)});
+stick.addEventListener("pointermove",e=>{if(e.pointerId===stickId)moveStick(e)});
+const endStick=()=>{stickId=null;stickV={x:0,y:0};knob.style.transform=""};stick.addEventListener("pointerup",endStick);stick.addEventListener("pointercancel",endStick);
+function moveStick(e){const r=stick.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2);const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}stickV={x,y};knob.style.transform=`translate(${x*38}px,${y*38}px)`}
+const jb=document.getElementById("jumpbtn");jb.addEventListener("pointerdown",e=>{e.preventDefault();S.buffer=.14;keys.TouchJump=true});jb.addEventListener("pointerup",()=>keys.TouchJump=false);jb.addEventListener("pointercancel",()=>keys.TouchJump=false);
+
+/* ui */
+const $=id=>document.getElementById(id);
+function toast(html,sub,t=2.4){$("toast").innerHTML=html+(sub?`<small>${sub}</small>`:"");$("toast").classList.add("on");S.toastT=t}
+const numBox=(n,c)=>`<span class="num" style="border-color:${c}">${n}</span>`;
+function openCard(a,fresh){
+  S.openId=a.id;const isl=islById[a.isl];
+  const conns=ARTICLES.filter(o=>o!==a).map(o=>({o,s:shared(a,o)})).filter(x=>x.s.length).sort((x,y)=>y.s.length-x.s.length);
+  $("card").innerHTML=`<div class="sheet-head"><span class="k" style="box-shadow:inset 0 -3px ${isl.color}">${esc(isl.name)}</span><span class="n">${a.n}</span><span class="t">${esc(a.title)}</span><button class="x" data-close aria-label="Close">×</button></div>
+  ${fresh?`<span class="found">✓ Book studied · ${pad2(S.found.size)}/10</span>`:""}
+  <p style="color:var(--ink-soft)">${esc(a.author)} · ${a.year||"n.d."}</p>
+  ${a.scan?`<p class="note">Scanned PDF. This summary is based on the title and journal only.</p>`:""}
+  <p>${esc(a.summary)}</p>
+  <h3>Themes</h3><div class="tags">${a.themes.map(t=>`<span>${esc(t)}<b>${pad2(themeCount[t])}</b></span>`).join("")}</div>
+  <h3>How it connects</h3><ul class="track">${conns.map(x=>`<li><button data-target="${x.o.id}" ${unlocked(islById[x.o.isl])?"":"disabled"}>${numBox(pad2(x.o.n.split(".")[0]),islById[x.o.isl].color)}<span><span class="t">${esc(x.o.short)}${S.found.has(x.o.id)?" ✓":""}</span><span class="d">via ${esc(x.s.join(", "))}</span></span><span class="go">${unlocked(islById[x.o.isl])?"GO ↗":"LOCKED"}</span></button></li>`).join("")}</ul>
+  <div class="row"><a class="btn primary" href="${D+a.id}/view" target="_blank" rel="noopener">Open PDF ↗</a><button class="btn" data-close>Keep going</button></div>`;
+  $("card").hidden=false;showArcs(a);
+}
+function closeCard(){$("card").hidden=true;S.openId=null;quiz=null;showArcs(null)}
+$("card").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if("close" in b.dataset)closeCard();else if(b.dataset.opt!==undefined)answer(+b.dataset.opt);else if(b.dataset.target){setTarget(b.dataset.target);closeCard()}});
+function setTarget(id,quiet){const t=totems.find(t=>t.a.id===id);S.target=t;beacon.visible=true;beacon.position.copy(t.base).add(new THREE.Vector3(0,.8,0));
+  $("target").textContent=`NEXT BOOK ${t.a.n} ${t.a.short} · follow the magenta beacon`;$("target").classList.add("on");
+  if(!quiet)toast(`Head for <b>${esc(t.a.short)}</b>`,`island ${pad2(islById[t.a.isl].n)} · ${islById[t.a.isl].name}`)}
+function updateHUD(){$("foundCount").textContent=`${pad2(S.found.size)}/10`;$("themeCount").textContent=pad2(S.themes.size)}
+$("startBtn").addEventListener("click",()=>{ac();if(AC&&AC.resume)AC.resume();startAmbient();$("intro").hidden=true;S.started=true;canvas.focus?.();toast("Island 01 · "+START.name,"walk into an open book to read its insights",3.2);setTarget(START.arts[0].id,true)});
+$("nbBtn").addEventListener("click",openNotebook);
+$("ambBtn").addEventListener("click",()=>{AMB.on=!AMB.on;$("ambBtn").innerHTML=`AMBIENT <b>${AMB.on?"ON":"OFF"}</b>`;if(AMB.on&&!AMB.bus)startAmbient();ambLevel(ins?.45:1,.8)});
+$("muteBtn").addEventListener("click",()=>{muted=!muted;if(MASTER&&AC)MASTER.gain.setTargetAtTime(muted?0:.55,AC.currentTime,.08);$("muteBtn").innerHTML=muted?"SOUND <b>OFF</b>":"SOUND <b>ON</b>";if(!muted){ac();AC&&AC.resume&&AC.resume()}});
+$("winBtn").addEventListener("click",()=>{$("win").hidden=true});
+
+/* ---------- physics + loop ---------- */
+const G=26,JUMP=10.2,SPEED=6.6;
+function topOf(p,x,z){if(p.shape)return p.shape(x,z);return Math.hypot(x-p.x,z-p.z)>p.r?null:p.top}
+function groundAt(x,z,y,prevY){let best=null,bt=-1e9;for(const p of platforms){if(!active(p))continue;const tp=topOf(p,x,z);if(tp==null)continue;if(prevY>=tp-(p.shape?.35:.06)&&y<=tp+.001&&tp>bt){best=p;bt=tp}}if(best)best._t=bt;return best}
+function shadowY(x,z,y){let best=-999;for(const p of platforms){if(!active(p))continue;const tp=topOf(p,x,z);if(tp==null)continue;if(tp<=y+.01&&tp>best)best=tp}return best}
+const clock=new THREE.Clock();let t=0;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function step(dt){
+  t+=dt;
+  if(S.started&&S.paused){S.vel.x=S.vel.z=0}
+  if(S.started&&!S.paused){
+    let ix=0,iz=0;
+    if(keys.KeyW||keys.ArrowUp)iz-=1;if(keys.KeyS||keys.ArrowDown)iz+=1;if(keys.KeyA||keys.ArrowLeft)ix-=1;if(keys.KeyD||keys.ArrowRight)ix+=1;
+    ix+=stickV.x+PAD.lx;iz+=stickV.y+PAD.ly;
+    S.yaw-=PAD.rx*dt*2.6;S.pitch=Math.min(1.15,Math.max(.12,S.pitch+PAD.ry*dt*1.6));if(keys.PadLB)S.yaw+=dt*1.8;if(keys.PadRB)S.yaw-=dt*1.8;
+    if(keys.KeyQ)S.yaw+=dt*1.8;if(keys.KeyE)S.yaw-=dt*1.8;
+    const m=Math.hypot(ix,iz);if(m>1){ix/=m;iz/=m}
+    const fx=-Math.sin(S.yaw),fz=-Math.cos(S.yaw),rx=Math.cos(S.yaw),rz=-Math.sin(S.yaw);
+    const wx=(rx*ix+fx*-iz)*SPEED,wz=(rz*ix+fz*-iz)*SPEED;
+    const k=S.grounded?14:5;S.vel.x+=(wx-S.vel.x)*Math.min(1,k*dt);S.vel.z+=(wz-S.vel.z)*Math.min(1,k*dt);
+    if(m>.1)S.face=Math.atan2(-wx,-wz);
+    S.coyote=S.grounded?.11:S.coyote-dt;S.buffer-=dt;
+    if(S.buffer>0&&S.coyote>0){S.vel.y=JUMP;S.grounded=false;S.coyote=0;S.buffer=0;S.squash=1.25}
+    const holding=keys.Space||keys.TouchJump||keys.PadJump;
+    if(S.vel.y<=0)S.launch=false;S.vel.y-=G*dt*(S.vel.y>0&&!holding&&!S.launch?1.9:1);
+    const prevY=S.pos.y;S.pos.addScaledVector(S.vel,dt);
+    const g=groundAt(S.pos.x,S.pos.z,S.pos.y,prevY);
+    if(g&&S.vel.y<=0){const wasG=S.grounded&&S.ground===g;if(!S.grounded&&prevY-g._t>.3)S.squash=.72;S.pos.y=g._t;S.vel.y=0;S.grounded=true;S.ground=g;onLand(g);
+      if(!wasG&&g.hit){g.hit();if(g.anim)g.anim.scale.y=.35}
+      if(g.bounce&&!wasG){S.vel.y=g.bounce+((keys.Space||keys.TouchJump||keys.PadJump)?3:0);S.grounded=false;S.ground=null;S.squash=.6;S.launch=true}}
+    else {S.grounded=false;S.ground=null}
+    if(S.grounded&&S.ground&&S.ground.slide){S.vel.x=Math.min(S.vel.x,-7.5);S.coyote=.11}
+    if(S.grounded&&S.ground&&S.ground.spin){const p=S.ground,a=p.spin*dt,dx=S.pos.x-p.x,dz=S.pos.z-p.z,c=Math.cos(-a),sn=Math.sin(-a);S.pos.x=p.x+dx*c-dz*sn;S.pos.z=p.z+dx*sn+dz*c;S.yaw+=a*.6}
+    if(S.pos.y<-26)respawn();
+    // totems
+    totems.forEach(tt=>{const d=Math.hypot(S.pos.x-tt.base.x,S.pos.z-tt.base.z),dy=tt.base.y-S.pos.y;
+      if(d<1.25&&dy>-.4&&dy<2.2&&S.openId!==tt.a.id&&!tt.cool&&unlocked(islById[tt.a.isl])){collect(tt);tt.cool=true}if(d>2.2)tt.cool=false});
+  }else{S.yaw+=reduce?0:dt*.08}
+  // visuals
+  totems.forEach((tt,i)=>{tt.box.position.y=tt.base.y+(reduce?0:Math.sin(t*1.6+i)*.15);tt.box.rotation.y+=reduce?0:dt*.7});
+  S.squash+=(1-S.squash)*Math.min(1,dt*10);
+  player.position.copy(S.pos);player.rotation.y+=(((S.face-player.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI)*Math.min(1,dt*12);
+  body.scale.set(1/Math.sqrt(S.squash),S.squash,1/Math.sqrt(S.squash));
+  const sy=shadowY(S.pos.x,S.pos.z,S.pos.y);pShadow.visible=sy>-900;if(pShadow.visible){pShadow.position.set(S.pos.x,sy+.03,S.pos.z);const h=S.pos.y-sy;pShadow.scale.setScalar(Math.max(.4,1-h*.08));pShadow.material.opacity=Math.max(.1,.38-h*.03)}
+  const cp=Math.cos(S.pitch);const want=new THREE.Vector3(S.pos.x+Math.sin(S.yaw)*S.dist*cp,S.pos.y+1+Math.sin(S.pitch)*S.dist,S.pos.z+Math.cos(S.yaw)*S.dist*cp);
+  if(!S.camInit){S.camPos.copy(want);S.camInit=true}S.camPos.lerp(want,Math.min(1,dt*7));camera.position.copy(S.camPos);camera.lookAt(S.pos.x,S.pos.y+1,S.pos.z);
+  if(S.toastT>0){S.toastT-=dt;if(S.toastT<=0)$("toast").classList.remove("on")}
+  if(beacon.visible&&!reduce)beacon.rotation.y+=dt;
+  toyStep(dt);
+  for(let i=grow.length-1;i>=0;i--){const gr=grow[i];gr.t+=dt;const k=Math.min(1,Math.max(0,gr.t/.35));const e=1-Math.pow(1-k,3);gr.o.scale.setScalar(Math.max(.001,e*(1+.15*Math.sin(k*Math.PI))));if(k>=1){gr.o.scale.setScalar(1);grow.splice(i,1)}}
+  {let best=null,bd=9;if(!S.openId)signs.forEach(sg=>{if(!(unlocked(sg.b.a)&&unlocked(sg.b.b)))return;const d=sg.b===S.onStone?0:Math.min(...sg.b.stones.map(st=>Math.hypot(st.x-S.pos.x,st.z-S.pos.z)));if(d<bd){bd=d;best=sg}});
+   signs.forEach(sg=>{const on=sg===best&&S.started;sg.cur=(sg.cur||0)+((on?1:0)-(sg.cur||0))*Math.min(1,dt*8);sg.sp.material.opacity=sg.cur;sg.sp.visible=sg.cur>.02})}
+  fadeLabels.forEach(f=>{const d=f.sp.position.distanceTo(camera.position);let o=Math.min(1,Math.max(0,(d-f.near)/(f.far-f.near)));if(f.hide)o*=Math.min(1,Math.max(0,(f.hide-d)/6));f.sp.material.opacity=o;f.sp.visible=o>.02});
+}
+function onLand(g){
+  if(g.kind==="island"||g.kind==="toy"){const isl=g.ref;if(S.lastIsland!==isl||!S.whereSet){S.lastIsland=isl;S.whereSet=true;$("whereLabel").innerHTML=`ISLAND <b>${pad2(isl.n)}</b> ${esc(isl.name)}`;
+      if(S.onStone)toast(`Island ${pad2(isl.n)}`,`${isl.name} · ${isl.arts.filter(a=>!S.found.has(a.id)).length} book${isl.arts.length>1?"s":""} to study`)}S.onStone=null}
+  else if(S.onStone!==g.ref){S.onStone=g.ref;const b=g.ref;const fresh=b.top.filter(t=>!S.themes.has(t));b.top.forEach(t=>S.themes.add(t));updateHUD();
+    $("whereLabel").innerHTML=`CROSSING <b>${esc(b.top.join(" + "))}</b>`;
+    toast(esc(b.top.join(" · ")),`${b.a.name} ⟷ ${b.b.name}${fresh.length?" · new theme":""}`,3)}
+}
+function respawn(){const isl=S.lastIsland;S.pos.set(isl.x,isl.top+3,isl.z+1.5);S.vel.set(0,0,0);toast("Lost in the sky",`back to island ${pad2(isl.n)} · ${isl.name}`)}
+function collect(tt){openInsights(tt)}
+
+/* ---------- progression: unlock islands in order, center last ---------- */
+const islOrder=ORDER.map(id=>islById[id]);
+const unlocked=isl=>S.unlocked.has(isl.id);
+const active=p=>p.kind==="stone"?unlocked(p.ref.a)&&unlocked(p.ref.b):unlocked(p.ref);
+const GREY=new THREE.Color("#d6d3cb");
+const grow=[];
+function setLockedLook(isl,locked){
+  isl.discMat.map=locked?null:isl.tex;isl.discMat.color.set(locked?GREY:new THREE.Color(0xffffff));isl.discMat.needsUpdate=true;isl.glow.visible=!locked;
+  isl.stackGroup.visible=!locked;totems.filter(t=>t.a.isl===isl.id).forEach(t=>{t.box.visible=!locked;t.shadow.visible=!locked;if(t.label)t.label.visible=!locked});
+  if(isl.labelRedraw)isl.labelRedraw(locked);
+}
+function refreshBridges(animate){
+  bridges.forEach(b=>{if(!b.stones)return;const on=unlocked(b.a)&&unlocked(b.b);
+    b.stones.forEach((p,k)=>{if(on&&!p.mesh.visible){p.mesh.visible=true;if(animate){p.mesh.scale.setScalar(.001);grow.push({o:p.mesh,t:-k*.12})}}if(!on)p.mesh.visible=false});
+    if(b.hint)b.hint.visible=!on&&(unlocked(b.a)||unlocked(b.b))});
+}
+function unlockIsland(isl,animate){
+  S.unlocked.add(isl.id);setLockedLook(isl,false);refreshBridges(animate);
+  if(animate){isl.flash=1}updateProgress();
+}
+function updateProgress(){
+  $("prog").innerHTML=islOrder.map(i=>{const st=S.done.has(i.id)?"done":unlocked(i)?"open":"locked";return `<span class="pip ${st}" style="--c:${i.color}" title="Island ${pad2(i.n)} ${esc(i.name)}: ${st}"></span>`}).join("");
+  $("nbCount").textContent=pad2(S.found.size);
+}
+/* questions */
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function makeQuestion(a){
+  const isl=islById[a.isl],idx=isl.arts.indexOf(a),nextIsl=islOrder[ORDER.indexOf(isl.id)+1];
+  // second book on an island (or the hub) asks about a connection; first asks about the book itself
+  let partner=null;
+  if(idx===isl.arts.length-1&&isl.arts.length>1||isl.id==="sound"){
+    const pool=(nextIsl?nextIsl.arts:ARTICLES.filter(o=>o.isl!==a.isl)).filter(o=>shared(a,o).length);
+    partner=pool[0]||ARTICLES.filter(o=>o!==a&&shared(a,o).length).sort((x,y)=>shared(a,y).length-shared(a,x).length)[0];
+    if(isl.id==="sound")partner=ARTICLES.filter(o=>o.isl!==a.isl&&shared(a,o).length)[Math.floor(Math.random()*5)]||partner;
+  }
+  if(partner){const s=shared(a,partner);const wrong=shuffle(THEMES.filter(t=>!a.themes.includes(t)&&!partner.themes.includes(t))).slice(0,2);
+    return {q:`Which theme connects <b>${esc(a.short)}</b> to <b>${esc(partner.short)}</b> (island ${pad2(islById[partner.isl].n)})?`,
+      opts:shuffle([{t:s[0],ok:true},...wrong.map(w=>({t:w,why:`“${w}” isn't a theme of either book.`}))]),
+      after:`Both books deal with <b>${esc(s.join(", "))}</b>. ${s.length>1?"That's more than one shared idea, so the stepping-stone path between them is a strong one.":"That one shared idea is the bridge between them."}`};}
+  const right=a.ideas[Math.floor(Math.random()*a.ideas.length)];
+  const others=shuffle(ARTICLES.filter(o=>o.isl!==a.isl)).slice(0,2).map(o=>({t:o.ideas[Math.floor(Math.random()*o.ideas.length)],why:`That idea comes from <b>${esc(o.short)}</b> on island ${pad2(islById[o.isl].n)}.`}));
+  return {q:`Which of these is a key idea from <b>${esc(a.short)}</b>?`,opts:shuffle([{t:right,ok:true},...others]),after:`Key ideas here: ${a.ideas.map(esc).join("; ")}.`};
+}
+let quiz=null;
+function lessonHTML(a){const isl=islById[a.isl];
+  return `<div class="sheet-head"><span class="k" style="box-shadow:inset 0 -3px ${isl.color}">Island ${pad2(isl.n)}</span><span class="n">${a.n}</span><span class="t">${esc(a.title)}</span><button class="x" data-close aria-label="Close">×</button></div>
+  <p style="color:var(--ink-soft)">${esc(a.author)} · ${a.year||"n.d."}</p>
+  ${a.scan?`<p class="note">Scanned PDF. This summary is based on the title and journal only.</p>`:""}
+  <p>${esc(a.summary)}</p>
+  <h3>Key ideas</h3><ol class="ideas">${a.ideas.map(i=>`<li>${esc(i)}</li>`).join("")}</ol>
+  <h3>Themes</h3><div class="tags">${a.themes.map(t=>`<span>${esc(t)}<b>${pad2(themeCount[t])}</b></span>`).join("")}</div>`}
+function openLesson(tt){
+  const a=tt.a;S.openId=a.id;quiz={tt,...makeQuestion(a)};
+  $("card").innerHTML=lessonHTML(a)+`<div class="quiz"><h3>Quick check to study this book</h3><p class="qq">${quiz.q}</p>
+    <div class="opts">${quiz.opts.map((o,i)=>`<button class="opt" data-opt="${i}">${esc(o.t)}</button>`).join("")}</div><p class="qmsg" id="qmsg"></p></div>`;
+  $("card").hidden=false;$("card").scrollTop=0;showArcs(null);
+}
+function answer(i){const o=quiz.opts[i],btn=$("card").querySelector(`[data-opt="${i}"]`);
+  if(o.ok){btn.classList.add("right");$("card").querySelectorAll(".opt").forEach(b=>b.disabled=true);
+    $("qmsg").innerHTML=`<b>Right.</b> ${quiz.after}`;const tt=quiz.tt;quiz=null;
+    setTimeout(()=>studied(tt),650)}
+  else{btn.classList.add("wrong");btn.disabled=true;$("qmsg").innerHTML=`<b>Not quite.</b> ${o.why} Try again.`}
+}
+function studied(tt,quiet){
+  {const isl0=islById[tt.a.isl];const last=isl0.arts.every(x=>x===tt.a||S.found.has(x.id));setTimeout(()=>SFX.done(last),last?180:120)}
+  const a=tt.a,isl=islById[a.isl];S.found.add(a.id);tt.found=true;tt.box.userData.cover.color.set(0x1d3fd1);if(tt.label)tt.label.userData.redraw(drawBoxLabel(tt.txt,true));updateHUD();updateProgress();
+  if(S.target===tt){S.target=null;beacon.visible=false;$("target").classList.remove("on")}
+  const left=isl.arts.filter(x=>!S.found.has(x.id));
+  if(left.length){toast("Added to your notebook",`one more book on island ${pad2(isl.n)}: ${left[0].short}`,3);setTarget(left[0].id,true)}
+  else islandComplete(isl);
+}
+function islandComplete(isl){
+  S.done.add(isl.id);const k=ORDER.indexOf(isl.id),next=islOrder[k+1];
+  const themesHere=[...new Set(isl.arts.flatMap(a=>a.themes))];
+  let nextHTML="";
+  if(next){unlockIsland(next,true);const b=bridges.find(b=>(b.a===isl&&b.b===next)||(b.b===isl&&b.a===next));
+    const via=b?b.top:[];setTarget(next.arts[0].id,true);
+    nextHTML=`<h3>Next stop</h3><p class="big-s">Island ${pad2(next.n)} <em>${esc(next.name)}</em> is unlocked.</p>
+      <p>${next.id==="sound"?"This is the hub: the two books here touch almost every theme you have crossed so far.":`It connects to what you just read through <b>${esc(via.join(", ")||"shared themes")}</b>. Look for books with ${via.length>1?"those words":"that word"} on the cover.`}</p>`;
+    toast(`Island ${pad2(next.n)} unlocked`,next.name+(via.length?` · follow ${via[0].toUpperCase()}`:""),3.4)}
+  $("card").innerHTML=`<div class="sheet-head"><span class="k" style="box-shadow:inset 0 -3px ${isl.color}">Island ${pad2(isl.n)}</span><span class="n">✓</span><span class="t">${esc(isl.name)} complete</span><button class="x" data-close aria-label="Close">×</button></div>
+    <h3>What you learned here</h3><ul class="learned">${isl.arts.map(a=>{const q=(QUOTES[a.id]||[])[0];return `<li><b>${esc(a.short)}</b> ${q?`<i>“${esc(q.text)}”</i>`:esc(a.ideas[0])+"."}</li>`}).join("")}</ul>
+    <h3>Themes on this island</h3><div class="tags">${themesHere.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+    ${nextHTML}<div class="row"><button class="btn primary" data-close>${next?"Go to island "+pad2(next.n)+" →":"Finish"}</button></div>`;
+  $("card").hidden=false;$("card").scrollTop=0;S.openId="__done";showArcs(null);
+  if(!next)setTimeout(showWin,700);
+}
+function showWin(){
+  const used=THEMES.filter(t=>themeCount[t]>1);
+  $("winBody").innerHTML=`You studied all ten books and crossed <em>${S.themes.size}</em> themes. ${used.slice(0,2).map(esc).join(" and ")} came up the most: they are the threads that tie this bibliography together.`;
+  $("winList").innerHTML=used.map(t=>`<li><b>${esc(t)}</b> ${ARTICLES.filter(a=>a.themes.includes(t)).map(a=>esc(a.short)).join(" · ")}</li>`).join("");
+  $("win").hidden=false;
+}
+function openNotebook(){
+  S.openId="__nb";showArcs(null);
+  const rows=islOrder.filter(i=>i.arts.some(a=>S.found.has(a.id))).map(i=>`<h3>Island ${pad2(i.n)} · ${esc(i.name)}</h3><ul class="learned">${i.arts.filter(a=>S.found.has(a.id)).map(a=>`<li><b>${esc(a.short)}</b> <span class="d">${esc(a.author)}, ${a.year||"n.d."}</span><br>${(QUOTES[a.id]||[]).length?(QUOTES[a.id]).map(q=>`<i>“${esc(q.text)}”</i>${q.page?` <span class="d">p. ${esc(q.page)}</span>`:""}`).join("<br>"):esc(a.ideas.join("; "))+"."}</li>`).join("")}</ul>`).join("");
+  $("card").innerHTML=`<div class="sheet-head"><span class="k">Notebook</span><span class="n">${pad2(S.found.size)}</span><span class="t">What you've learned</span><button class="x" data-close aria-label="Close">×</button></div>
+   ${rows||`<p class="note">Nothing yet. Walk into an open book on island 01 to collect its insights.</p>`}
+   ${S.themes.size?`<h3>Themes crossed</h3><div class="tags">${[...S.themes].map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}`;
+  $("card").hidden=false;$("card").scrollTop=0;
+}
+
+/* ---------- insights: quotes pop up mid-screen ---------- */
+let ins=null;
+function insightSlides(a){
+  const surname=x=>x.author.split(/ & | and /)[0].trim().split(" ").pop()+(/&/.test(x.author)?" and "+x.author.split("&")[1].trim().split(" ").pop():"");
+  const qs=(QUOTES[a.id]||[]).map(q=>({kind:"quote",text:q.text,say:q.text+(q.speaker?"  ... "+q.speaker.split(",")[0]+", quoted by "+surname(a)+".":"  ... "+surname(a)+"."),cite:`${q.speaker?q.speaker+", quoted in ":""}${a.author}${a.year?", "+a.year:""}${q.page?" · p. "+q.page:""}`}));
+  const slides=qs.length?qs:a.ideas.slice(0,3).map(t=>({kind:"idea",text:t,say:t,cite:"Key idea · from the title and journal (scanned PDF, no quotable text)"}));
+  // connection slide (my framing, not a quote)
+  const isl=islById[a.isl],next=islOrder[ORDER.indexOf(isl.id)+1];
+  let partner=null;
+  if(next)partner=next.arts.map(o=>({o,s:shared(a,o)})).filter(x=>x.s.length).sort((x,y)=>y.s.length-x.s.length)[0];
+  if(!partner)partner=ARTICLES.filter(o=>o.isl!==a.isl).map(o=>({o,s:shared(a,o)})).filter(x=>x.s.length).sort((x,y)=>y.s.length-x.s.length)[0];
+  if(partner)slides.push({kind:"link",text:`${a.short} meets ${partner.o.short} through ${partner.s.join(", ")}.`,say:`How it connects. ${a.short} meets ${partner.o.short}, through ${partner.s.join(", and ")}.`,cite:`Connection · ${partner.o.author}${partner.o.year?", "+partner.o.year:""} on island ${pad2(islById[partner.o.isl].n)}`});
+  return slides;
+}
+function openInsights(tt){ambLevel(.45);
+  closeCard();const a=tt.a;ins={tt,i:0,slides:insightSlides(a),fresh:!S.found.has(a.id)};S.openId=a.id;S.paused=true;
+  const isl=islById[a.isl];$("insight").style.setProperty("--c",isl.color);
+  $("insHead").innerHTML=`<span class="num" style="border-color:${isl.color}">${pad2(isl.n)}</span> ${a.n} &nbsp;${esc(a.short)}`;
+  renderInsight();$("insight").hidden=false;$("insNext").focus({preventScroll:true});
+}
+function renderInsight(){const sl=ins.slides[ins.i],last=ins.i===ins.slides.length-1;SFX.flip(ins.i===0);
+  const el=$("insQuote");el.className="ins-q "+sl.kind;el.classList.remove("in");void el.offsetWidth;el.classList.add("in");
+  el.innerHTML=sl.kind==="quote"?`<span class="mark" aria-hidden="true">“</span>${esc(sl.text)}`:sl.kind==="link"?`<span class="tag">How it connects</span>${esc(sl.text)}`:esc(sl.text);
+  $("insCite").textContent=sl.cite;
+  $("insDots").innerHTML=ins.slides.map((s,i)=>`<i class="${i===ins.i?"on":""}${s.kind==="link"?" l":""}"></i>`).join("");
+  $("insNext").textContent=last?(ins.fresh?"Add to notebook ✓":"Close"):"Next insight →";
+}
+function nextInsight(){if(!ins)return;if(ins.i<ins.slides.length-1){ins.i++;renderInsight();return}
+  const tt=ins.tt,fresh=ins.fresh;closeInsights();if(fresh)studied(tt)}
+function closeInsights(){SFX.close();ambLevel(1,2);$("insight").hidden=true;ins=null;S.paused=false;if(S.openId&&S.openId.length>8)S.openId=null;S.buffer=0;}
+$("insNext").addEventListener("click",e=>{e.stopPropagation();nextInsight()});
+$("insDetails").addEventListener("click",e=>{e.stopPropagation();const a=ins.tt.a,tt=ins.tt,fresh=ins.fresh;closeInsights();if(fresh)studied(tt,true);openCard(a,false)});
+$("insight").addEventListener("click",e=>{if(e.target.closest(".ins-actions"))return;nextInsight()});
+
+
+/* minimap */
+const mm=$("minimap"),mg=mm.getContext("2d");
+function drawMini(){const W=mm.width,H=mm.height,sc=W/56,cx=W/2,cy=H/2+2,f=W/336;mg.clearRect(0,0,W,H);
+  mg.strokeStyle="rgba(29,63,209,.4)";mg.lineWidth=1.5*f;mg.setLineDash([4*f,6*f]);mg.beginPath();mg.arc(cx,cy,24*sc,0,7);mg.stroke();mg.setLineDash([]);
+  bridges.forEach(b=>{if(!b.stones)return;const on=unlocked(b.a)&&unlocked(b.b);mg.strokeStyle=on?"rgba(20,20,20,.18)":"rgba(20,20,20,.08)";mg.lineWidth=2*f;mg.setLineDash(on?[]:[3*f,5*f]);mg.beginPath();mg.moveTo(cx+b.a.x*sc,cy+b.a.z*sc);mg.lineTo(cx+b.b.x*sc,cy+b.b.z*sc);mg.stroke();mg.setLineDash([])});
+  stones.forEach(s=>{if(!active(s))return;mg.fillStyle=themeColor(s.theme);mg.fillRect(cx+s.x*sc-4*f,cy+s.z*sc-3*f,8*f,6*f)});
+  bridges.forEach(b=>{if(!b.stones||!(unlocked(b.a)&&unlocked(b.b)))return;const x1=cx+b.a.x*sc,y1=cy+b.a.z*sc,x2=cx+b.b.x*sc,y2=cy+b.b.z*sc;let ang=Math.atan2(y2-y1,x2-x1);if(ang>Math.PI/2)ang-=Math.PI;if(ang<-Math.PI/2)ang+=Math.PI;
+    mg.save();mg.translate((x1+x2)/2,(y1+y2)/2);mg.rotate(ang);mg.font=`italic 400 ${15*f}px "Instrument Serif", serif`;mg.textAlign="center";mg.textBaseline="middle";
+    const t=b.top[0]+(b.top.length>1?` +${b.top.length-1}`:"");mg.lineWidth=4*f;mg.strokeStyle="#f3f2ee";mg.strokeText(t,0,-8*f);mg.fillStyle="#1d3fd1";mg.fillText(t,0,-8*f);mg.restore()});
+  ISL.forEach(i=>{const x=cx+i.x*sc,y=cy+i.z*sc;mg.fillStyle=unlocked(i)?i.color:"#d6d3cb";mg.beginPath();mg.arc(x,y,i.r*sc,0,7);mg.fill();
+    if(S.lastIsland===i&&S.started){mg.strokeStyle="#141414";mg.lineWidth=2.5*f;mg.stroke()}
+    mg.fillStyle="#141414";mg.font=`600 ${15*f}px "IBM Plex Mono", monospace`;mg.textAlign="center";mg.textBaseline="middle";mg.fillText(pad2(i.n),x,y-i.r*sc*.45);
+    if(!unlocked(i)){mg.fillStyle="#7d7a72";mg.fillRect(x-7*f,y-2*f,14*f,11*f);mg.strokeStyle="#7d7a72";mg.lineWidth=2.4*f;mg.beginPath();mg.arc(x,y-2*f,4.5*f,Math.PI,0);mg.stroke()}
+    if(S.done.has(i.id)){mg.fillStyle="#141414";mg.font=`700 ${16*f}px "IBM Plex Mono", monospace`;mg.fillText("✓",x,y+6*f)}mg.fillStyle="#141414";
+    const short={sound:"Sound Art (hub)",site:"Site & Place",eco:"Ecology",tech:"Technology",nonverbal:"Nonverbal",play:"Play"}[i.id];mg.font=`600 ${15*f}px "Archivo", "Arial Narrow", sans-serif`;mg.fillText(short,x,y+i.r*sc+11*f)});
+  totems.forEach(tt=>{if(!unlocked(islById[tt.a.isl]))return;const x=cx+tt.base.x*sc,y=cy+tt.base.z*sc;mg.fillStyle=tt.found?"#1d3fd1":"#141414";mg.fillRect(x-6*f,y-4*f,12*f,8*f);mg.fillStyle="#f7f6f2";mg.fillRect(x-.6*f,y-4*f,1.2*f,8*f)});
+  if(S.target){mg.strokeStyle="#e43fcf";mg.lineWidth=3*f;mg.beginPath();mg.arc(cx+S.target.base.x*sc,cy+S.target.base.z*sc,12*f,0,7);mg.stroke()}
+  const px=cx+S.pos.x*sc,pz=cy+S.pos.z*sc;mg.save();mg.translate(px,pz);mg.rotate(-S.yaw);mg.fillStyle="#c9f23a";mg.strokeStyle="#141414";mg.lineWidth=2*f;mg.beginPath();mg.moveTo(0,-13*f);mg.lineTo(9*f,10*f);mg.lineTo(-9*f,10*f);mg.closePath();mg.fill();mg.stroke();mg.restore()}
+
+/* ---------- Xbox / standard gamepad ---------- */
+const PAD={lx:0,ly:0,rx:0,ry:0,prev:[],on:false,remote:null,remoteT:0};
+// a projector/host frame can forward its controller: postMessage({type:"sp-pad",axes:[...],buttons:[true,false,...]})
+addEventListener("message",e=>{const d=e.data;if(!d||d.type!=="sp-pad"||!Array.isArray(d.axes)||!Array.isArray(d.buttons))return;
+  if(!PAD.remote)toast("Controller connected","via the projector frame · A jump · B close · Y notebook",3);
+  PAD.remote={connected:true,axes:d.axes.map(Number),buttons:d.buttons.map(b=>({pressed:!!b}))};PAD.remoteT=performance.now()});
+const dz=v=>Math.abs(v)<.18?0:(v-Math.sign(v)*.18)/.82;
+addEventListener("keydown",()=>{},{once:true});
+let padNoticeShown=false;function padBlockedNotice(){if(padNoticeShown||!PAD.blocked)return;padNoticeShown=true;toast("Controller blocked here","this window doesn't allow game controllers · use the downloaded version",5)}
+addEventListener("gamepadconnected",()=>{PAD.on=true;toast("Controller connected","left stick move · A jump · right stick look · B close · Y notebook",3.5)});
+function pollPad(){
+  let gp=null;if(!PAD.blocked)try{const list=navigator.getGamepads?navigator.getGamepads():[];for(const g of list)if(g&&g.connected){gp=g;break}}catch(e){gp=null;if(!PAD.blocked){PAD.blocked=true;console.warn("Gamepad blocked:",e)}}
+  if(!gp&&PAD.remote&&performance.now()-PAD.remoteT<600)gp=PAD.remote;
+  if(!gp){if(PAD.blocked)padBlockedNotice();PAD.lx=PAD.ly=PAD.rx=PAD.ry=0;keys.PadJump=false;return}
+  const b=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed),edge=i=>b(i)&&!PAD.prev[i];
+  PAD.lx=dz(gp.axes[0]||0);PAD.ly=dz(gp.axes[1]||0);PAD.rx=dz(gp.axes[2]||0);PAD.ry=dz(gp.axes[3]||0);
+  if(b(12))PAD.ly=-1;if(b(13))PAD.ly=1;if(b(14))PAD.lx=-1;if(b(15))PAD.lx=1; // d-pad
+  const A=0,B=1,X=2,Y=3,LB=4,RB=5,START=9;
+  if(!$("intro").hidden){if(edge(A)||edge(START))$("startBtn").click()}
+  else if(!$("win").hidden){if(edge(A)||edge(B))$("winBtn").click()}
+  else if(ins){if(edge(A)||edge(RB))nextInsight();else if(edge(B)){const tt=ins.tt,fresh=ins.fresh;closeInsights();if(fresh)studied(tt)}else if(edge(X))$("insDetails").click()}
+  else if(!$("card").hidden&&(edge(B)||edge(A)&&S.openId==="__done"))closeCard();
+  else{if(edge(A))S.buffer=.14;if(edge(Y))openNotebook();if(edge(START))openNotebook()}
+  keys.PadJump=b(A)&&$("card").hidden&&!ins;
+  keys.PadLB=b(LB);keys.PadRB=b(RB);
+  PAD.prev=gp.buttons.map(x=>x.pressed);
+}
+
+function loop(){const dt=Math.min(.033,clock.getDelta());pollPad();step(dt);renderer.render(scene,camera);drawMini();requestAnimationFrame(loop)}
+unlockIsland(START,false);ISL.forEach(i=>setLockedLook(i,!unlocked(i)));updateHUD();
+Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1800))]).then(()=>{buildLabels()});
+loop();
+</script>
+
+</body>
+</html>
