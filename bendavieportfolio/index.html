@@ -788,7 +788,7 @@
       let r;
       if (src.endsWith('.glb')) {
         const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
-        const obj = (await new GLTFLoader().loadAsync(src)).scene;
+        const obj = (await new GLTFLoader().loadAsync(src + '?v=1128b')).scene;
         const holder = new THREE.Group(); holder.add(obj); holder.rotation.x = -Math.PI / 2; holder.updateMatrixWorld(true);
         const box = new THREE.Box3().setFromObject(holder), c = box.getCenter(new THREE.Vector3());
         holder.position.sub(c); r = box.getBoundingSphere(new THREE.Sphere()).radius;
@@ -797,7 +797,10 @@
           scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
           scene.environmentIntensity = 0.35;
         }
-        obj.traverse(m => { if (m.isMesh && m.material.transparent) { m.material.depthWrite = false; m.material.side = THREE.FrontSide; m.renderOrder = 2; } });
+        obj.traverse(m => {
+          if (m.isMesh && m.material.transparent) { m.material.depthWrite = false; m.material.side = THREE.FrontSide; m.renderOrder = 2; }
+          if (m.isLine) { m.material = new THREE.LineBasicMaterial({ color: 0x9a9a9a, transparent: true, opacity: 0.55, depthWrite: false }); m.renderOrder = 3; }
+        });
         scene.add(holder);
       } else {
         const geo = new STLLoader().parse(await (await fetch(src)).arrayBuffer());
