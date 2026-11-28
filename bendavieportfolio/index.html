@@ -524,7 +524,7 @@
       tags: ['Game Design', 'Wearables', 'Fabrication', 'Narrative'],
       desc: 'A wearable world built with Mikey Faubert by merging the stories from our last projects. Gabriel, the angel from my Elevator Carryall, rides an elevator shaft watched over by E.O. down into an Underworld of living light to retrieve light orbs, the cure for the Corruptor that has consumed Mikey’s pixelated Overworld. The helmet is the game controller, housing an Arduino, a joystick and swappable visors, and the game on the monitor can only be seen through the polarized green visor. The wings are laser cut acrylic engraved with the story and attach with magnets, the containment heart holds the core light, and the reflective suit gives Gabriel a glowing aura. Everything was modeled in Rhino 3D, then 3D printed, laser cut, heat molded, cut on the bandsaw and sewn.',
       links: [['Helmet 3D model (.stl)', P+'angel-tech-helmet.stl']],
-      media: [P+'angel-tech-poster.jpg', P+'angel-tech-board.jpg', P+'angel-tech.jpg', P+'angel-tech-game.mp4', P+'angel-tech-artboard-1.jpg', P+'angel-tech-artboard-2.jpg', P+'angel-tech-story.jpg', P+'angel-tech-helmet.stl', P+'angel-tech-models.jpg', P+'angel-tech-helmet-renders.jpg', P+'angel-tech-cardboard.jpg', P+'angel-tech-heart-cap.jpg', P+'angel-tech-3.jpg', P+'angel-tech-4.jpg', P+'angel-tech-5.jpg', P+'angel-tech-6.jpg']
+      media: [P+'angel-tech-poster.jpg', P+'angel-tech-board.jpg', P+'angel-tech.jpg', P+'angel-tech-game.mp4', P+'angel-tech-artboard-1.jpg', P+'angel-tech-artboard-2.jpg', P+'angel-tech-story.jpg', P+'angel-tech-wearables.glb', P+'angel-tech-helmet.stl', P+'angel-tech-models.jpg', P+'angel-tech-helmet-renders.jpg', P+'angel-tech-cardboard.jpg', P+'angel-tech-heart-cap.jpg', P+'angel-tech-3.jpg', P+'angel-tech-4.jpg', P+'angel-tech-5.jpg', P+'angel-tech-6.jpg']
     },
     'the-grit': {
       title: 'The Grit <em>Social &amp; Brand</em>',
@@ -567,7 +567,7 @@
         ['Full presentation (PDF)', P+'lost-toy-speaker.pdf'],
         ['Watch the video on YouTube', 'https://youtu.be/tg0vCeG22CM']
       ],
-      media: [P+'lost-toy-speaker.mp4', P+'lost-toy-1.jpg', P+'lost-toy-2.jpg', P+'lost-toy-3.jpg', P+'lost-toy-4.jpg', P+'lost-toy-5.jpg', P+'lost-toy-6.jpg', P+'lost-toy-7.jpg']
+      media: [P+'lost-toy-speaker.glb', P+'lost-toy-speaker.mp4', P+'lost-toy-1.jpg', P+'lost-toy-2.jpg', P+'lost-toy-3.jpg', P+'lost-toy-4.jpg', P+'lost-toy-5.jpg', P+'lost-toy-6.jpg', P+'lost-toy-7.jpg']
     },
     'keyboard-redesign': {
       title: 'Keyboard <em>Redesign</em>',
@@ -647,8 +647,8 @@
     },
     'desk-lamp':            { title: 'Desk <em>Lamp</em>',            tags: [], desc: '', media: [] },
     'live-set':             { title: 'Live <em>Set</em>',              tags: ['Music', 'DJ', 'Performance'], desc: '', media: [P+'live-set-2.jpg'] },
-    'capitol-story': {
-      title: 'Capitol <em>Story</em>',
+    'capital-story': {
+      title: 'Capital <em>Story</em>',
       tags: ['Illustration', 'Storytelling', 'Editorial'],
       desc: 'Visiting An Old Friend: an illustrated story about Barbra, who explores the Utah State Capitol to honor her late husband, a passionate advocate for historical preservation. Each ink drawing follows her through the building, from the approach and the grand staircase to the summit where she rests, carrying his memory with every step.',
       media: [P+'capitol-story-1.jpg', P+'capitol-story-2.jpg']
@@ -676,7 +676,7 @@
     ['16-stone-chords.jpg',       'stone-chords',        'Stone Chords interface with painted rocks on screen'],
     ['17-speaker.jpg',            'lost-toy-speaker',    'Lost Toy speaker render with a clear case and ferrofluid window'],
     ['18-app-screens.jpg',        'airbnb-redesign',     'Three redesigned Airbnb app screens'],
-    ['19-stairway-sketch.jpg',    'capitol-story',       'Ink sketch of the Utah State Capitol staircase'],
+    ['19-stairway-sketch.jpg',    'capital-story',       'Ink sketch of the Utah State Capitol staircase'],
     ['20-cave-masks.jpg',         'barriers',            'Barriers, colorful folded masks held up in a cave']
   ];
   const tilePos = { '15-dj-set.jpg': '75% center', '16-stone-chords.jpg': '10% 25%', '20-cave-masks.jpg': '80% center' };
@@ -800,7 +800,7 @@
         r = geo.boundingSphere.radius;
         scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf2f1ec, roughness: 0.55, metalness: 0.05 })));
       }
-      if (/building/.test(src)) camera.position.set(r * 0.9, r * 2.3, r * 1.4); else if (/keyboard-redesign/.test(src)) camera.position.set(r * 1.45, r * 1.25, r * 2.1); else camera.position.set(r * 1.6, r * 0.9, r * 2.4);
+      if (/building/.test(src)) camera.position.set(r * 0.9, r * 2.3, r * 1.4); else if (/keyboard-redesign|lost-toy/.test(src)) camera.position.set(r * 1.45, r * 1.25, r * 2.1); else camera.position.set(r * 1.6, r * 0.9, r * 2.4);
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.6; controls.enablePan = false;
       controls.minDistance = r * 1.4; controls.maxDistance = r * 6;
