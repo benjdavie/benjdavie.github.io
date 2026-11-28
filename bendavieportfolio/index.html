@@ -178,6 +178,8 @@
     .grid .hover-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
     .grid iframe.hover-media { width: 177.78%; left: -38.89%; }
     .grid button.playing .hover-media { opacity: 1; }
+    .grid .stl-view.hover-media { aspect-ratio: auto; cursor: pointer; background: #ebebe7; }
+    .grid .stl-view.hover-media span { display: none; }
     .grid button:hover img,
     .grid button:focus-visible img { transform: scale(1.04); }
     .grid button { position: relative; text-align: left; }
@@ -770,6 +772,24 @@
     // hover a tile to play its video right in the square
     const pj = projects[slug];
     const vid = (pj.hero && isVideo(pj.hero)) ? pj.hero : pj.media.find(isVideo);
+    const model = !vid && pj.media.find(isModel);
+    if (model && matchMedia('(hover: hover)').matches) {
+      // no video: hovering reveals the spinning 3D model behind the photo
+      const btn = li.querySelector('button');
+      let el = null, ready = null, over = false;
+      btn.addEventListener('mouseenter', () => {
+        over = true;
+        if (!el) {
+          el = document.createElement('div');
+          el.className = 'stl-view hover-media'; el.setAttribute('aria-hidden', 'true');
+          el.innerHTML = '<span></span>';
+          btn.insertBefore(el, btn.querySelector('.cap'));
+          ready = initSTL(el, model);
+        }
+        ready.then(() => { if (over) btn.classList.add('playing'); });
+      });
+      btn.addEventListener('mouseleave', () => { over = false; btn.classList.remove('playing'); });
+    }
     if (vid && matchMedia('(hover: hover)').matches) {
       const btn = li.querySelector('button');
       let el = null, timer = null;
@@ -1100,6 +1120,7 @@
         scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf2f1ec, roughness: 0.55, metalness: 0.05 })));
       }
       if (/sego-lily/.test(src)) camera.position.set(r * 0.55, r * 0.95, r * 2.35); else if (/building/.test(src)) camera.position.set(r * 0.9, r * 2.3, r * 1.4); else if (/keyboard-redesign|lost-toy/.test(src)) camera.position.set(r * 1.45, r * 1.25, r * 2.1); else camera.position.set(r * 1.6, r * 0.9, r * 2.4);
+      if (el.clientWidth / Math.max(el.clientHeight, 1) < 1.2) camera.position.multiplyScalar(1.25);   // square tiles: pull back a bit
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.6; controls.enablePan = false;
       controls.minDistance = r * 1.4; controls.maxDistance = r * 6;

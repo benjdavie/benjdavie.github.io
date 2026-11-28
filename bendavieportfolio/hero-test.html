@@ -1126,6 +1126,7 @@
         scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf2f1ec, roughness: 0.55, metalness: 0.05 })));
       }
       if (/sego-lily/.test(src)) camera.position.set(r * 0.55, r * 0.95, r * 2.35); else if (/building/.test(src)) camera.position.set(r * 0.9, r * 2.3, r * 1.4); else if (/keyboard-redesign|lost-toy/.test(src)) camera.position.set(r * 1.45, r * 1.25, r * 2.1); else camera.position.set(r * 1.6, r * 0.9, r * 2.4);
+      if (el.clientWidth / Math.max(el.clientHeight, 1) < 1.2) camera.position.multiplyScalar(1.25);   // square tiles: pull back a bit
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.6; controls.enablePan = false;
       controls.minDistance = r * 1.4; controls.maxDistance = r * 6;
