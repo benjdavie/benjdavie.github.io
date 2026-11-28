@@ -97,6 +97,38 @@
       margin-top: 1rem;
     }
 
+
+    /* ---------- Lopapeysa intro + header slot ---------- */
+    header { position: relative; }
+    .loom-slot {
+      position: absolute; right: var(--edge); left: 43%;
+      top: calc(var(--edge) + 2.4rem); bottom: calc(var(--edge) + 1.6rem);
+      pointer-events: none;
+    }
+    .loom-wrap { position: absolute; inset: 0; overflow: hidden; }
+    .loom-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #intro {
+      position: fixed; inset: 0; z-index: 90; background: var(--bg);
+      transition: opacity .5s ease;
+    }
+    #intro.fade { opacity: 0; pointer-events: none; }
+    #intro .skip {
+      position: absolute; right: var(--edge); bottom: var(--edge);
+      font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint);
+      background: none; border: 0; cursor: pointer;
+    }
+    .loom-wrap.flying { position: fixed; z-index: 91; inset: auto; }
+    body.intro-on { overflow: hidden; }
+    @media (max-width: 700px) {
+      header { min-height: calc(30vw + 230px); }
+      .loom-slot { left: var(--edge); top: calc(var(--edge) + 2.2rem); bottom: auto; height: 30vw; }
+    }
+
+    /* ---------- Resume at the bottom ---------- */
+    .resume-end { border-top: 1px solid var(--line); margin: 0 var(--edge); }
+    .resume-end > .eyebrow { padding-top: clamp(40px, 6vw, 90px); }
+    .resume-end .r-body { padding-left: 0; padding-right: 0; }
+
     /* ---------- Selected works ---------- */
     .works-head {
       display: flex;
@@ -390,7 +422,13 @@
       <p class="roles label">Artist · Designer · Product Developer</p>
     </div>
     <span class="scroll">Scroll ↓</span>
+    <div class="loom-slot" id="loom-slot" aria-hidden="true">
+      <div class="loom-wrap" id="loom-wrap">
+        <video id="loom" src="images/lopapeysa.mp4" poster="images/lopapeysa-poster.jpg" muted loop playsinline preload="auto"></video>
+      </div>
+    </div>
   </header>
+  <div id="intro" aria-hidden="true"><button type="button" class="skip" id="intro-skip">Skip ›</button></div>
 
   <main>
     <ul class="grid" id="grid"></ul>
@@ -425,6 +463,10 @@
       <li><a href="https://instagram.com/benauxo" target="_blank" rel="noopener">@benauxo</a></li>
       <li><a href="https://auxo.love" target="_blank" rel="noopener">auxo.love</a></li>
     </ul>
+  </section>
+
+  <section class="resume-end" id="resume-end" aria-label="Resume">
+    <p class="eyebrow">Resume</p>
   </section>
 
   <footer>© 2026 Ben Davie. All rights reserved.</footer>
@@ -723,7 +765,57 @@
         setTimeout(() => { li.classList.remove('rise'); li.style.transitionDelay = ''; }, 1000 + k * 90);
       });
   }, { threshold: 0.12 });
-  lis.forEach(li => io.observe(li));
+  let gridStarted = false;
+  const startGrid = () => { if (gridStarted) return; gridStarted = true; lis.forEach(li => io.observe(li)); };
+
+  /* ---------- Resume copy at the bottom of the page ---------- */
+  (() => {
+    const src = document.querySelector('#resume .r-body');
+    if (!src) return;
+    const copy = src.cloneNode(true);
+    copy.querySelectorAll('.p-reveal').forEach(el => el.classList.remove('p-reveal'));
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    copy.querySelector('.r-side h2')?.setAttribute('aria-hidden', 'true');
+    document.getElementById('resume-end').appendChild(copy);
+  })();
+
+  /* ---------- Lopapeysa intro, then it settles into the header ---------- */
+  (() => {
+    const intro = document.getElementById('intro'), wrap = document.getElementById('loom-wrap');
+    const slot = document.getElementById('loom-slot'), vid = document.getElementById('loom');
+    let seen = false; try { seen = sessionStorage.getItem('loomSeen') === '1'; } catch (e) {}
+    const settled = () => { vid.play().catch(() => {}); startGrid(); };
+    if (seen || reduce || location.hash) {
+      intro.remove(); if (!reduce) { vid.currentTime = 4.2; settled(); } else startGrid();
+      return;
+    }
+    try { sessionStorage.setItem('loomSeen', '1'); } catch (e) {}
+    document.body.classList.add('intro-on'); scrollTo(0, 0);
+    const box = () => { const m = Math.min(innerWidth, innerHeight) * 0.72; return { left: (innerWidth - m) / 2, top: (innerHeight - m) / 2, width: m, height: m }; };
+    const put = r => Object.assign(wrap.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    wrap.classList.add('flying'); put(box());
+    const onResize = () => put(box()); addEventListener('resize', onResize);
+    vid.play().catch(() => {});
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      removeEventListener('resize', onResize);
+      ['click', 'keydown', 'wheel', 'touchstart'].forEach(t => removeEventListener(t, finish));
+      const from = wrap.getBoundingClientRect(), to = slot.getBoundingClientRect();
+      intro.classList.add('fade');
+      const anim = wrap.animate([
+        { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px' },
+        { left: to.left + 'px', top: to.top + 'px', width: to.width + 'px', height: to.height + 'px' }
+      ], { duration: 1100, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+      anim.onfinish = () => {
+        wrap.classList.remove('flying'); wrap.removeAttribute('style'); anim.cancel();
+        document.body.classList.remove('intro-on'); intro.remove(); settled();
+      };
+    };
+    vid.addEventListener('timeupdate', function t() { if (vid.currentTime >= 4.3) { vid.removeEventListener('timeupdate', t); finish(); } });
+    setTimeout(finish, 9000);
+    setTimeout(() => ['click', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, finish, { passive: true })), 300);
+  })();
 
   /* ---------- Project landing pages ---------- */
   const pane = document.getElementById('project');
