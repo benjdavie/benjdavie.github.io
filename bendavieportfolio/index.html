@@ -581,9 +581,10 @@
       desc: 'A large-scale immersive installation exploring water as form-giver, built together with our class of SBW designers. I led the projections and sound design. After brainstorming the sounds we needed with the group, Arwyn, Olive, Victor and I went scuba diving at Neptune Divers to record underwater audio and video. In Logic Pro X I turned recordings like sand from the Great Salt Lake into eerie soundscapes, and Bluetooth speakers running off a live stream sent the sound through the room in a wave, from the top of the space down around the lake. I also helped build the lake and other parts of the exhibit. The show opened November 15 at V. Project Studio.',
       links: [
         ['Event video · YouTube', 'https://www.youtube.com/watch?v=7R25iKBQ2ek&t=27s'],
-        ['Article · CAP Utah', 'https://www.cap.utah.edu/mdd/shaped-by-water-a-salt-lake-immersive-']
+        ['Article · CAP Utah', 'https://www.cap.utah.edu/mdd/shaped-by-water-a-salt-lake-immersive-'],
+        ['Building model (.stl)', 'images/projects/shaped-by-water-building.stl']
       ],
-      media: [P+'shaped-by-water-poster.jpg', P+'shaped-by-water.jpg', P+'shaped-by-water-scuba.mp4', P+'shaped-by-water-clip.mp4', P+'shaped-by-water-reflection-1.jpg', P+'shaped-by-water-reflection-2.jpg', P+'shaped-by-water-reflection-3.jpg', P+'shaped-by-water-2.jpg', P+'shaped-by-water-3.jpg', P+'shaped-by-water-4.jpg', P+'shaped-by-water-5.jpg']
+      media: [P+'shaped-by-water-poster.jpg', P+'shaped-by-water.jpg', P+'shaped-by-water-building.stl', P+'shaped-by-water-scuba.mp4', P+'shaped-by-water-crew.jpg', P+'shaped-by-water-clip.mp4', P+'shaped-by-water-reflection-1.jpg', P+'shaped-by-water-reflection-2.jpg', P+'shaped-by-water-reflection-3.jpg', P+'shaped-by-water-2.jpg', P+'shaped-by-water-3.jpg', P+'shaped-by-water-4.jpg', P+'shaped-by-water-5.jpg']
     },
     'stone-chords': {
       title: 'Stone <em>Chords</em>',
@@ -788,7 +789,7 @@
       geo.computeBoundingSphere();
       const r = geo.boundingSphere.radius;
       scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf2f1ec, roughness: 0.55, metalness: 0.05 })));
-      camera.position.set(r * 1.6, r * 0.9, r * 2.4);
+      if (/building/.test(src)) camera.position.set(r * 0.9, r * 2.3, r * 1.4); else camera.position.set(r * 1.6, r * 0.9, r * 2.4);
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.6; controls.enablePan = false;
       controls.minDistance = r * 1.4; controls.maxDistance = r * 6;
