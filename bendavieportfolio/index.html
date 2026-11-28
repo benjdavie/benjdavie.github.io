@@ -86,7 +86,9 @@
     .top a { text-decoration: none; }
     .nav { display: flex; gap: 2.2em; }
     .top a:hover { color: var(--muted); }
-    .hero { align-self: end; position: relative; z-index: 2; }
+    .hero { align-self: end; pointer-events: none; }
+    /* only the words sit above the lopapeysa box (sized to the text, so they never block clicks on the pattern) */
+    .hero h1, .hero .roles { position: relative; z-index: 2; width: fit-content; pointer-events: auto; }
     h1 {
       font-family: var(--display);
       font-weight: 300;
@@ -111,6 +113,10 @@
     }
     .loom-wrap { position: absolute; inset: 0; overflow: hidden; }
     .loom-wrap video { width: 100%; height: 100%; object-fit: cover; object-position: center 46%; display: block; }
+    /* at rest the pattern is a transparent image, so there's never a visible box around it */
+    .loom-rest { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; display: none; pointer-events: none; }
+    .loom-wrap.rested .loom-rest { display: block; }
+    .loom-wrap.rested video { visibility: hidden; }
     .loom-name {
       position: absolute; left: 58%; top: 51.5%;
       font-family: var(--display); font-weight: 400; text-transform: uppercase;
@@ -458,6 +464,7 @@
     <div class="loom-slot" id="loom-slot" aria-hidden="true">
       <div class="loom-wrap" id="loom-wrap">
         <div class="loom-name" id="loom-name" aria-hidden="true"><span>Ben Davie</span><span>Des.</span></div>
+        <img class="loom-rest" id="loom-rest" src="images/lopapeysa-rest.png" alt="" aria-hidden="true">
         <video id="loom" src="images/lopapeysa-v2.mp4" poster="images/lopapeysa-poster-v2.jpg" muted playsinline preload="auto"></video>
       </div>
     </div>
@@ -891,9 +898,10 @@
     const slot = document.getElementById('loom-slot'), vid = document.getElementById('loom');
     const ROW = 9.0;                       // the row-of-stitches frame it rests on
     const rest = () => { vid.pause(); try { vid.currentTime = ROW; } catch (e) {} };
-    const settled = () => { rest(); startGrid(); };
+    const settled = () => { rest(); wrap.classList.add('rested'); startGrid(); };
     if (reduce || location.hash) {
       intro.remove();
+      wrap.classList.add('rested');
       if (vid.readyState >= 1) rest(); else vid.addEventListener('loadedmetadata', rest, { once: true });
       startGrid();
       return;
@@ -951,7 +959,7 @@
 
   /* ---------- Lopapeysa toy: click for a rainbow shockwave, click fast to make it dance ---------- */
   (() => {
-    const wrap = document.getElementById('loom-wrap'), vid = document.getElementById('loom');
+    const wrap = document.getElementById('loom-wrap'), vid = document.getElementById('loom'), restImg = document.getElementById('loom-rest');
     if (!wrap || !vid) return;
     let cv = null, g = null, raf = 0, waves = [], clicks = [], danceUntil = 0, confetti = null;
         const poster = new Image(); poster.src = 'images/lopapeysa-still.jpg';   // white-background copy of the resting frame
@@ -1067,9 +1075,9 @@
       });
       g.globalCompositeOperation = 'multiply'; g.fillStyle = '#f5f5f2'; g.fillRect(0, 0, W, H);   // white -> page off-white
       if (waves.length || dancing) raf = requestAnimationFrame(frame);
-      else { raf = 0; cv.style.display = 'none'; vid.style.visibility = ''; }
+      else { raf = 0; cv.style.display = 'none'; vid.style.visibility = ''; restImg.style.visibility = ''; }
     };
-    const run = () => { cv.style.display = 'block'; vid.style.visibility = 'hidden'; if (!raf) raf = requestAnimationFrame(frame); };
+    const run = () => { cv.style.display = 'block'; vid.style.visibility = 'hidden'; restImg.style.visibility = 'hidden'; if (!raf) raf = requestAnimationFrame(frame); };
 
     const rainConfetti = ms => {
       if (!confetti) {
