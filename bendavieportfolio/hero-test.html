@@ -896,11 +896,11 @@
     // clicked square first, then the project's other squares, then its extra photos
     const own = tiles.map((t, i) => [i, 'images/' + t[0]]).filter(([i]) => tiles[i][1] === slug);
     own.sort((a, b) => (a[0] === tileIdx ? -1 : b[0] === tileIdx ? 1 : a[0] - b[0]));
-    // a project's video and 3D model (if it has them) go to the very top
+    // clicked square stays the hero, then videos, then the first 3D model;
+    // any other 3D models stay where they were further down
     const media = projects[slug].media;
-    const lead = [media.find(isVideo), media.find(isModel)].filter(Boolean)
-      .sort((a, b) => media.indexOf(a) - media.indexOf(b));
-    return [...lead, ...own.map(o => o[1]), ...media.filter(m => !lead.includes(m))];
+    const lead = [...media.filter(isVideo), media.find(isModel)].filter(Boolean);
+    return [...own.map(o => o[1]), ...lead, ...media.filter(m => !lead.includes(m))];
   }
 
   function fill(slug, tileIdx) {
