@@ -977,22 +977,23 @@
   function scatter(fromIdx, away) {
     const c = lis[fromIdx].getBoundingClientRect();
     const cx = c.left + c.width / 2, cy = c.top + c.height / 2;
-    const push = Math.max(innerWidth, innerHeight) * 0.9;
     lis.forEach((li, i) => {
       if (i === fromIdx) return;
       const r = li.getBoundingClientRect();
-      let dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy;
-      const d = Math.hypot(dx, dy) || 1;
-      dx /= d; dy /= d;
+      const d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy);
+      const delay = Math.round(d / 7);
       li.classList.remove('pending', 'rise');
-      li.style.transition = `transform .75s var(--ease) ${Math.round(d / 9)}ms, opacity .6s ease ${Math.round(d / 9)}ms`;
       if (away) {
-        li.style.transform = `translate(${dx * push}px, ${dy * push}px) rotate(${dx * 8}deg) scale(.85)`;
-        li.style.opacity = '0';
+        // fly straight up and off the top of the screen
+        const lift = Math.max(r.bottom, 0) + 80;
+        li.style.transition = `transform .7s cubic-bezier(.55,0,.8,.3) ${delay}ms`;
+        li.style.transform = `translateY(${-lift}px)`;
       } else {
+        // drop back down into place with a small settle
+        li.style.transition = `transform .8s cubic-bezier(.2,.9,.3,1.12) ${delay}ms`;
         li.style.transform = '';
-        li.style.opacity = '';
       }
+      li.style.opacity = '';
     });
   }
 
