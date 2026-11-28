@@ -607,7 +607,7 @@
     'auxo': {
       title: 'AUXO. <em>Music Career</em>',
       tags: ['Music Production', 'Sound Design', 'Art Direction', 'Live Performance'],
-      tileZoom: 1.4,
+      hover: P+'auxo-circa-hover.mp4',
       desc: 'A representation of my music career in AUXO., the Utah electronic duo I make with singer Austin Cannon. I produce the records, play the shows, and run the visual side of the project, including album artwork, merch, music videos and every release campaign.',
       links: [
         ['Localized: AUXO · SLUG Magazine', 'https://www.slugmag.com/music/interviews/localized/localized-auxo/'],
@@ -644,6 +644,7 @@
     'shaped-by-water': {
       title: 'Shaped <em>by Water</em>',
       tags: ['Installation', 'Sound Design', 'Collaboration', 'Environment'],
+      hover: P+'shaped-by-water-hover.mp4',
       desc: 'A large-scale immersive installation exploring water as form-giver, built together with our class of SBW designers. I led the projections and sound design. After brainstorming the sounds we needed with the group, Arwyn, Olive, Victor and I went scuba diving at Neptune Divers to record underwater audio and video. In Logic Pro X I turned recordings like sand from the Great Salt Lake into eerie soundscapes, and Bluetooth speakers running off a live stream sent the sound through the room in a wave, from the top of the space down around the lake. I also helped build the lake and other parts of the exhibit. The show opened November 15 at V. Project Studio.',
       links: [
         ['Event video · YouTube', 'https://www.youtube.com/watch?v=7R25iKBQ2ek&t=27s'],
@@ -670,7 +671,7 @@
       title: 'Design <em>Clinic</em>',
       collab: ['Arwyn Wakefield'],
       tags: ['Installation', 'Wearables', 'Interaction', 'Speculative Design'],
-      tileZoom: 2.1,
+      hover: P+'design-clinic-hover.mp4',
       desc: 'An interactive clinic that diagnoses designers. Visitors are scanned, examined by doctors in hazmat suits and sent home with a signed diagnosis form and an AetherRx prescription for one of three invented conditions: Prolifexia, an anxiety about overproduction and the endless churn of consumer goods, Principum Displacement and Transitorius Complex. Each disease became a wearable piece, from a shattered mirror helmet to a dress and boots built from waste, shown in a lit display case beside the posters, a scanner wired to a live feed and the translucent Playgrounds walls.',
       media: ['yt:IXC7PCWWucU', P+'design-clinic-02.jpg', P+'design-clinic-03.jpg', P+'design-clinic-04.jpg', P+'design-clinic-05.jpg', P+'design-clinic-06.jpg', P+'design-clinic-07.jpg', P+'design-clinic-08.jpg', P+'design-clinic-09.jpg', P+'design-clinic-10.jpg', P+'design-clinic-11.jpg', P+'design-clinic-12.jpg', P+'design-clinic-13.jpg', P+'design-clinic-14.jpg', P+'design-clinic-15.jpg', P+'design-clinic-16.jpg', P+'design-clinic-17.jpg', P+'design-clinic-18.jpg']
     },
@@ -771,7 +772,7 @@
     if (tilePos[file]) li.querySelector('img').style.objectPosition = tilePos[file];
     // hover a tile to play its video right in the square
     const pj = projects[slug];
-    const vid = (pj.hero && isVideo(pj.hero)) ? pj.hero : pj.media.find(isVideo);
+    const vid = pj.hover || ((pj.hero && isVideo(pj.hero)) ? pj.hero : pj.media.find(isVideo));
     const model = !vid && pj.media.find(isModel);
     if (model && matchMedia('(hover: hover)').matches) {
       // no video: hovering reveals the spinning 3D model behind the photo
