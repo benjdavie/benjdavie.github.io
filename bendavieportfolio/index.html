@@ -977,23 +977,22 @@
   function scatter(fromIdx, away) {
     const c = lis[fromIdx].getBoundingClientRect();
     const cx = c.left + c.width / 2, cy = c.top + c.height / 2;
+    const push = Math.max(innerWidth, innerHeight) * 0.9;
     lis.forEach((li, i) => {
       if (i === fromIdx) return;
       const r = li.getBoundingClientRect();
-      const d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy);
-      const delay = Math.round(d / 7);
+      let dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy;
+      const d = Math.hypot(dx, dy) || 1;
+      dx /= d; dy /= d;
       li.classList.remove('pending', 'rise');
+      li.style.transition = `transform .75s var(--ease) ${Math.round(d / 9)}ms, opacity .6s ease ${Math.round(d / 9)}ms`;
       if (away) {
-        // fly straight up and off the top of the screen
-        const lift = Math.max(r.bottom, 0) + 80;
-        li.style.transition = `transform .7s cubic-bezier(.55,0,.8,.3) ${delay}ms`;
-        li.style.transform = `translateY(${-lift}px)`;
+        li.style.transform = `translate(${dx * push}px, ${dy * push}px) rotate(${dx * 8}deg) scale(.85)`;
+        li.style.opacity = '0';
       } else {
-        // drop back down into place with a small settle
-        li.style.transition = `transform .8s cubic-bezier(.2,.9,.3,1.12) ${delay}ms`;
         li.style.transform = '';
+        li.style.opacity = '';
       }
-      li.style.opacity = '';
     });
   }
 
@@ -1013,6 +1012,27 @@
 
   function waitImg(img) {
     return img.complete && img.naturalWidth ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; });
+  }
+
+  /* lopapeysa in the header lifts up out of the way when a project opens, drops back on close */
+  const loomSlot = document.getElementById('loom-slot');
+  let loomUp = null;
+  function loomLift(up) {
+    if (up) {
+      const r = loomSlot.getBoundingClientRect();
+      if (reduce || r.bottom <= 0) return;
+      const lift = r.bottom + 60;
+      loomSlot.style.zIndex = 60; loomSlot.style.mixBlendMode = 'multiply';
+      loomUp = loomSlot.animate([{ transform: 'none' }, { transform: `translateY(${-lift}px)` }],
+        { duration: 650, easing: 'cubic-bezier(.55,0,.8,.3)', fill: 'forwards' });
+      loomUp.lift = lift;
+    } else if (loomUp) {
+      const lift = loomUp.lift;
+      loomUp.cancel(); loomUp = null;
+      loomSlot.animate([{ transform: `translateY(${-lift}px)` }, { transform: 'none' }],
+        { duration: 800, easing: 'cubic-bezier(.2,.9,.3,1.08)' })
+        .finished.then(() => { if (!loomUp) { loomSlot.style.zIndex = ''; loomSlot.style.mixBlendMode = ''; } });
+    }
   }
 
   async function openProject(slug, tileIdx, animate) {
@@ -1041,6 +1061,7 @@
     const to = target.getBoundingClientRect();
 
     scatter(tileIdx, true);
+    loomLift(true);
     tile.style.opacity = '0';
     pane.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: 250, easing: 'ease', fill: 'forwards' });
     revealInfo(650);
@@ -1070,6 +1091,7 @@
     const fromVisible = target && target.getBoundingClientRect().bottom > 0 && !reduce;
 
     pane.querySelectorAll('.p-reveal').forEach(el => el.classList.remove('in'));
+    loomLift(false);
     let flight = Promise.resolve(null);
     if (fromVisible) {
       const from = target.getBoundingClientRect();
