@@ -83,7 +83,7 @@
     .top a { text-decoration: none; }
     .nav { display: flex; gap: 2.2em; }
     .top a:hover { color: var(--muted); }
-    .hero { align-self: end; }
+    .hero { align-self: end; position: relative; z-index: 2; }
     h1 {
       font-family: var(--display);
       font-weight: 300;
@@ -872,6 +872,19 @@
     copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     copy.querySelector('.r-side h2')?.setAttribute('aria-hidden', 'true');
     document.getElementById('resume-end').appendChild(copy);
+  })();
+
+  /* ---------- keep the lopapeysa box clear of the Ben Davie title ---------- */
+  (() => {
+    const slot = document.getElementById('loom-slot'), h1 = document.querySelector('.hero h1'), hd = h1.closest('header');
+    const fit = () => {
+      if (innerWidth <= 700) { slot.style.left = ''; return; }
+      const r = document.createRange(); r.selectNodeContents(h1);
+      const textRight = r.getBoundingClientRect().right - hd.getBoundingClientRect().left;
+      slot.style.left = Math.max(hd.clientWidth * 0.43, textRight + Math.max(24, innerWidth * 0.025)) + 'px';
+    };
+    fit(); addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   })();
 
   /* ---------- Lopapeysa intro, then it settles into the header ---------- */
