@@ -792,6 +792,12 @@
         const holder = new THREE.Group(); holder.add(obj); holder.rotation.x = -Math.PI / 2; holder.updateMatrixWorld(true);
         const box = new THREE.Box3().setFromObject(holder), c = box.getCenter(new THREE.Vector3());
         holder.position.sub(c); r = box.getBoundingSphere(new THREE.Sphere()).radius;
+        if (/lost-toy/.test(src)) {
+          const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+          scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+          scene.environmentIntensity = 0.35;
+        }
+        obj.traverse(m => { if (m.isMesh && m.material.transparent) { m.material.depthWrite = false; m.material.side = THREE.FrontSide; m.renderOrder = 2; } });
         scene.add(holder);
       } else {
         const geo = new STLLoader().parse(await (await fetch(src)).arrayBuffer());
