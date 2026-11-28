@@ -618,7 +618,7 @@
         ['Listen on Spotify', 'https://open.spotify.com/artist/0KPOZlGMffk62BFPmkTwUS'],
         ['Listen on Apple Music', 'https://music.apple.com/us/artist/auxo/1588260912']
       ],
-      media: [P+'auxo-duo.jpg', P+'auxo-listening-cafe.jpg']
+      media: ['yt:hITHfD19n6w&start=42', P+'auxo-duo.jpg', P+'auxo-listening-cafe.jpg']
     },
     'deep-map': {
       title: 'Deep Map <em>Sound Journey</em>',
@@ -672,6 +672,7 @@
       title: 'Design <em>Clinic</em>',
       collab: ['Arwyn Wakefield'],
       tags: ['Installation', 'Wearables', 'Interaction', 'Speculative Design'],
+      tileZoom: 1.9,
       desc: 'An interactive clinic that diagnoses designers. Visitors are scanned, examined by doctors in hazmat suits and sent home with a signed diagnosis form and an AetherRx prescription for one of three invented conditions: Prolifexia, an anxiety about overproduction and the endless churn of consumer goods, Principum Displacement and Transitorius Complex. Each disease became a wearable piece, from a shattered mirror helmet to a dress and boots built from waste, shown in a lit display case beside the posters, a scanner wired to a live feed and the translucent Playgrounds walls.',
       media: ['yt:IXC7PCWWucU', P+'design-clinic-02.jpg', P+'design-clinic-03.jpg', P+'design-clinic-04.jpg', P+'design-clinic-05.jpg', P+'design-clinic-06.jpg', P+'design-clinic-07.jpg', P+'design-clinic-08.jpg', P+'design-clinic-09.jpg', P+'design-clinic-10.jpg', P+'design-clinic-11.jpg', P+'design-clinic-12.jpg', P+'design-clinic-13.jpg', P+'design-clinic-14.jpg', P+'design-clinic-15.jpg', P+'design-clinic-16.jpg', P+'design-clinic-17.jpg', P+'design-clinic-18.jpg']
     },
@@ -744,13 +745,13 @@
     ['05-sticker-book.jpg',       'auxo',                'Sticker-covered AUXO. CD package on ivy leaves'],
     ['06-fog-installation.jpg',   'design-clinic',       'Figure in a white suit walking through the Design Clinic installation'],
     ['07-chain-bag.jpg',          'elevator-carryall',   'Elevator Carryall, a translucent bag with an orange top and white chain strap'],
+    ['17-speaker.jpg',            'lost-toy-speaker',    'Lost Toy speaker render with a clear case and ferrofluid window'],
+    ['14-lamp.jpg',               'desk-lamp',           'Sego Lily Lamp, a white petal-shaped lamp on a steel arm and oak base, casting a sunset glow'],
+    ['10-string-installation.jpg','shaped-by-water',     'String-and-light installation filling a warehouse'],
     ['08-handheld-device.jpg',    'pojilnir',            'Pöjilnir light cannon, a gray and blue projector holster on a clear stand'],
     ['09-cd-sculpture.jpg',       'deep-map',            'Deep Map Sound Journey, a layered acrylic sculpture with CDs and leaf prints'],
-    ['10-string-installation.jpg','shaped-by-water',     'String-and-light installation filling a warehouse'],
     ['11-backpack.jpg',           'kyote-flowstate',   'Kyote Flowstate Bag, a white paper backpack prototype'],
-    ['17-speaker.jpg',            'lost-toy-speaker',    'Lost Toy speaker render with a clear case and ferrofluid window'],
     ['13-blue-acrylic.jpg',       'dream-catcher',       'Dream Catcher, a hanging clear acrylic piece with blue painted shapes'],
-    ['14-lamp.jpg',               'desk-lamp',           'Sego Lily Lamp, a white petal-shaped lamp on a steel arm and oak base, casting a sunset glow'],
     ['15-dj-set.jpg',             'live-set',            'DJ performing outdoors at a mixer and laptop'],
     ['16-stone-chords.jpg',       'stone-chords',        'Stone Chords interface with painted rocks on screen'],
     ['12-breadboard.jpg',         'twinthesizer',        'Twinthesizer circuit: Arduino, ultrasonic sensor, four buttons and a tempo knob on a breadboard'],
@@ -791,6 +792,7 @@
         el.innerHTML = '<span></span>';
         requestAnimationFrame(() => initSTL(el, lead));
       }
+      if (pj.tileZoom) el.style.transform = `scale(${pj.tileZoom})`;
       el.classList.add('tile-media');
       el.setAttribute('aria-hidden', 'true');
       btn.classList.add('has-media');
