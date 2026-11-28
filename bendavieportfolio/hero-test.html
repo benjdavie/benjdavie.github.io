@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benjamin (Ben) Davie | Artist, Designer &amp; Product Developer</title>
+  <meta name="description" content="Portfolio of Benjamin (Ben) Davie, a Salt Lake City artist, designer and product developer studying Multi-Disciplinary Design at the University of Utah, and one half of the electronic duo AUXO., where he produces, performs shows and runs the visual side.">
+  <meta name="google-site-verification" content="-pRmUjzuUWKTvbQKbd0hVnbyNhbtW92mNv-kDFHAGdo" />
+  <meta name="google-site-verification" content="dJyVyHz6vmpuXC44iIDb6LcZ9mgs-QjyFwINOIr7cuo" />
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Benjamin Davie">
+  <link rel="canonical" href="https://auxo.love/bendavieportfolio/">
+  <meta property="og:url" content="https://auxo.love/bendavieportfolio/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Benjamin (Ben) Davie | Portfolio">
+  <meta property="og:description" content="Artist, designer and product developer. University of Utah Multi-Disciplinary Design. Producer, performer and visual lead in AUXO.">
+  <meta property="og:image" content="https://auxo.love/bendavieportfolio/images/01-mask.jpg">
+  <meta property="profile:first_name" content="Benjamin">
+  <meta property="profile:last_name" content="Davie">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Benjamin Davie",
+      "url": "https://auxo.love/bendavieportfolio/",
+      "alternateName": "Ben Davie",
+      "jobTitle": "Artist, Designer, Product Developer",
+      "email": "mailto:benjidavie@gmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Salt Lake City", "addressRegion": "UT", "addressCountry": "US" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Utah" },
+      "memberOf": { "@type": "MusicGroup", "name": "AUXO." },
+      "knowsAbout": ["Industrial design", "Brand design", "Sound design", "Music production", "Fabrication", "Interaction design"],
+      "sameAs": [
+        "https://auxo.love/portfolio",
+        "https://www.linkedin.com/in/benjamin-davie-93631b294/",
+        "https://www.instagram.com/benauxo",
+        "https://open.spotify.com/artist/0KPOZlGMffk62BFPmkTwUS",
+        "https://music.apple.com/us/artist/auxo/1588260912"
+      ]
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f5f2;
+      --ink: #0e0e0e;
+      --muted: #888888;
+      --faint: #cccccc;
+      --line: #dedcd6;
+      --gap: clamp(6px, 1.1vw, 16px);
+      --edge: clamp(14px, 2vw, 32px);
+      --display: "Neue Haas Grotesk Display Pro", "Helvetica Neue", "Cabinet Grotesk", sans-serif;
+      --mono: "DM Mono", monospace;
+      --ease: cubic-bezier(.7, 0, .25, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--mono); }
+    body.locked { overflow: hidden; }
+    a { color: inherit; }
+    em { font-style: normal; color: var(--muted); }
+    .label {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- Hero ---------- */
+    header {
+      min-height: clamp(220px, 30vw, 460px);
+      padding: var(--edge);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    .top { display: flex; justify-content: space-between; }
+    .top a { text-decoration: none; }
+    .nav { display: flex; gap: 2.2em; }
+    .top a:hover { color: var(--muted); }
+    .hero { align-self: end; }
+    h1 {
+      font-family: var(--display);
+      font-weight: 300;
+      font-size: clamp(3rem, 8.5vw, 7.7rem);
+      line-height: 0.91;
+      letter-spacing: -0.035em;
+    }
+    .roles { margin-top: 1.4rem; color: var(--muted); }
+    .scroll {
+      justify-self: end; align-self: end;
+      font-size: 0.58rem; letter-spacing: 0.15em; color: var(--faint);
+      margin-top: 1rem;
+    }
+
+
+    /* ---------- Lopapeysa intro + header slot ---------- */
+    header { position: relative; }
+    .loom-slot {
+      position: absolute; right: var(--edge); left: 43%;
+      top: calc(var(--edge) + 2.4rem); bottom: calc(var(--edge) + 1.6rem);
+      pointer-events: none;
+    }
+    .loom-wrap { position: absolute; inset: 0; overflow: hidden; mix-blend-mode: multiply; }
+    .loom-wrap video { width: 100%; height: 100%; object-fit: cover; object-position: center 46%; display: block; }
+    .loom-name {
+      position: absolute; left: 58%; top: 51.5%;
+      font-family: var(--display); font-weight: 400; text-transform: uppercase;
+      font-size: calc(var(--m, 500px) * 0.026); line-height: 1.04; letter-spacing: 0; color: var(--ink);
+    }
+    .loom-name span { display: block; visibility: hidden; }
+    .loom-name span.on { visibility: visible; }
+    .loom-wrap.flying video { position: relative; mix-blend-mode: multiply; }
+    .loom-wrap:not(.flying) .loom-name { display: none; }
+    #intro {
+      position: fixed; inset: 0; z-index: 90; background: var(--bg);
+      transition: opacity .5s ease;
+    }
+    #intro.fade { opacity: 0; pointer-events: none; }
+    #intro .skip {
+      position: absolute; right: var(--edge); bottom: var(--edge);
+      font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint);
+      background: none; border: 0; cursor: pointer;
+    }
+    .loom-wrap.flying { position: fixed; z-index: 91; inset: auto; }
+    body.intro-on { overflow: hidden; }
+    @media (max-width: 700px) {
+      header { min-height: calc(30vw + 230px); }
+      .loom-slot { left: var(--edge); top: calc(var(--edge) + 2.2rem); bottom: auto; height: 30vw; }
+    }
+
+    /* ---------- Resume at the bottom ---------- */
+    .resume-end { border-top: 1px solid var(--line); margin: 0 var(--edge); }
+    .resume-end > .eyebrow { padding-top: clamp(40px, 6vw, 90px); }
+    .resume-end .r-body { padding-left: 0; padding-right: 0; }
+
+    /* ---------- Selected works ---------- */
+    .works-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: clamp(28px, 4vw, 56px) var(--edge) clamp(12px, 1.4vw, 20px);
+      border-top: 1px solid var(--line);
+      margin: 0 var(--edge);
+      padding-left: 0; padding-right: 0;
+    }
+    .works-head h2 {
+      font-family: var(--display);
+      font-weight: 300;
+      font-size: clamp(2.6rem, 7vw, 6.4rem);
+      letter-spacing: -0.035em;
+      line-height: 0.95;
+    }
+    .works-head span { color: var(--muted); }
+
+    main { padding: var(--gap) var(--edge) var(--edge); }
+    .grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--gap);
+    }
+    .grid li { will-change: transform; }
+    .grid button {
+      display: block; width: 100%; aspect-ratio: 1 / 1;
+      border: 0; padding: 0; background: #ebebe7;
+      cursor: pointer; overflow: hidden;
+    }
+    .grid img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .6s ease;
+    }
+    .grid button:hover img,
+    .grid button:focus-visible img { transform: scale(1.04); }
+    .grid button { position: relative; text-align: left; }
+    .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding: 12px 14px 13px;
+      background: var(--bg);
+      color: var(--ink);
+      transform: translateY(101%);
+      transition: transform .45s cubic-bezier(.2,.7,.2,1);
+      pointer-events: none;
+    }
+    .cap-title {
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(0.95rem, 1.25vw, 1.25rem); letter-spacing: -0.01em; line-height: 1.1;
+    }
+    .cap-num { font-size: 0.55rem; letter-spacing: 0.2em; color: var(--muted); white-space: nowrap; }
+    .grid button:hover .cap,
+    .grid button:focus-visible .cap { transform: none; }
+    @media (hover: none) { .cap { display: none; } }
+    .grid button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    /* Float-in, in order */
+    .js .grid li.pending { opacity: 0; transform: translateY(28px); }
+    .js .grid li.rise {
+      transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ---------- About ---------- */
+    .about {
+      display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+      gap: clamp(24px, 5vw, 96px);
+      margin: clamp(56px, 8vw, 120px) var(--edge) 0;
+      padding-top: clamp(28px, 3vw, 44px);
+      border-top: 1px solid var(--line);
+    }
+    .about-photo {
+      display: block; width: 100%; max-width: 420px; margin-top: 1.2rem;
+      aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
+      background: #ebebe7;
+    }
+    .about-text {
+      font-family: var(--display); font-weight: 300;
+      font-size: clamp(1.35rem, 2.3vw, 2.15rem); line-height: 1.28; letter-spacing: -0.02em;
+    }
+    .about-text p + p { margin-top: 0.9em; }
+    .about-facts { list-style: none; margin-top: clamp(28px, 3vw, 44px); border-top: 1px solid var(--line); }
+    .about-facts li {
+      display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.4rem;
+      padding: 13px 0; border-bottom: 1px solid var(--line);
+      font-size: 0.72rem; line-height: 1.6;
+    }
+    .about-facts span { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); padding-top: .2em; }
+    @media (max-width: 860px) {
+      .about { grid-template-columns: 1fr; }
+      .about-facts li { grid-template-columns: 1fr; gap: .2rem; }
+    }
+
+    /* ---------- Contact ---------- */
+    .contact { padding: clamp(48px, 8vw, 120px) var(--edge) clamp(32px, 5vw, 64px); }
+    .eyebrow { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+    .contact h2 {
+      font-family: var(--display); font-weight: 300;
+      font-size: clamp(2.6rem, 7vw, 6.4rem);
+      line-height: 0.95; letter-spacing: -0.035em;
+      margin: 0.2em 0 0.4em;
+    }
+    .contact ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; font-size: 0.75rem; letter-spacing: 0.12em; }
+    .contact a { text-decoration: none; border-bottom: 1px solid currentColor; }
+    .contact a:hover { color: var(--muted); }
+    footer { padding: 0 var(--edge) var(--edge); font-size: 0.52rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+    /* ---------- Project landing page ---------- */
+    #project {
+      position: fixed; inset: 0; z-index: 50;
+      background: var(--bg);
+      overflow-y: auto;
+      visibility: hidden;
+      opacity: 0;
+    }
+    #project.open { visibility: visible; }
+    .p-bar {
+      position: sticky; top: 0; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px var(--edge);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .p-bar .p-name { font-family: var(--display); font-weight: 400; font-size: 1rem; letter-spacing: -0.01em; }
+    .p-bar button {
+      background: none; border: 0; cursor: pointer; color: var(--ink);
+      font-family: var(--mono);
+    }
+    .p-bar button:hover { color: var(--muted); }
+    .p-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 72px);
+      padding: clamp(24px, 3vw, 48px) var(--edge) clamp(48px, 6vw, 96px);
+    }
+    .p-gallery { display: flex; flex-direction: column; gap: 12px; }
+    .p-gallery img, .p-gallery video { width: 100%; display: block; background: #ebebe7; }
+    .p-gallery .yt { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #0e0e0e; }
+    .p-gallery img { cursor: zoom-in; }
+    .stl-view { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #ebebe7; cursor: grab; touch-action: none; }
+    .stl-view:active { cursor: grabbing; }
+    .stl-view canvas { display: block; width: 100% !important; height: 100% !important; }
+    .stl-view span {
+      position: absolute; left: 14px; bottom: 12px; pointer-events: none;
+      font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    }
+    .p-info { position: sticky; top: 90px; align-self: start; }
+    .p-num { color: var(--faint); margin-bottom: 1.2rem; }
+    .p-title {
+      font-family: var(--display); font-weight: 300;
+      font-size: clamp(2.6rem, 5.5vw, 5rem);
+      line-height: 0.95; letter-spacing: -0.035em;
+    }
+    .p-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 1.6rem 0; }
+    .p-tags span {
+      border: 1px solid var(--line); padding: 6px 9px;
+      font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+    }
+    .p-collab { font-size: 0.75rem; margin: -0.4rem 0 1.6rem; }
+    .p-credit + span { margin-top: 1rem; }
+    .p-credit a { color: #2563eb; text-decoration: none; }
+    .p-credit a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .p-collab span {
+      display: block; margin-bottom: .4rem;
+      font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    }
+    .p-desc { font-weight: 300; font-size: 0.8rem; line-height: 2; color: #555; max-width: 46ch; }
+    .p-desc a { color: var(--ink); }
+    .p-links { list-style: none; margin-top: 1.6rem; border-top: 1px solid var(--line); max-width: 46ch; }
+    .p-links li { border-bottom: 1px solid var(--line); }
+    .p-links a {
+      display: block; padding: 11px 0; text-decoration: none;
+      font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #2563eb;
+    }
+    .p-links a:hover { color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; }
+    .p-next {
+      display: inline-flex; gap: .6em; margin-top: 3rem;
+      background: none; border: 0; cursor: pointer; color: var(--muted);
+      font-family: var(--mono);
+    }
+    .p-next:hover { color: var(--ink); }
+    .p-reveal { opacity: 0; transform: translateY(14px); }
+    .p-reveal.in { opacity: 1; transform: none; transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    @media (max-width: 800px) {
+      .p-body { grid-template-columns: 1fr; }
+      .p-info { position: static; order: -1; }
+    }
+    .flyer { position: fixed; z-index: 60; object-fit: cover; pointer-events: none; margin: 0; }
+
+
+    /* ---------- Resume page ---------- */
+    #resume {
+      position: fixed; inset: 0; z-index: 55;
+      background: var(--bg); overflow-y: auto;
+      visibility: hidden; opacity: 0;
+    }
+    #resume.open { visibility: visible; }
+    .r-body {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+      gap: clamp(28px, 5vw, 96px);
+      padding: clamp(28px, 4vw, 64px) var(--edge) clamp(56px, 7vw, 110px);
+    }
+    .r-side { position: sticky; top: 100px; align-self: start; }
+    .r-side h2 {
+      font-family: var(--display); font-weight: 300;
+      font-size: clamp(2.8rem, 6vw, 5.6rem); line-height: 0.92; letter-spacing: -0.035em;
+    }
+    .r-role { margin-top: 1.4rem; color: var(--muted); line-height: 2; }
+    .r-mail { display: inline-block; margin-top: 1.2rem; font-size: 0.8rem; text-decoration: none; border-bottom: 1px solid currentColor; }
+    .r-download {
+      display: inline-flex; align-items: center; gap: .7em;
+      margin-top: 2rem; padding: 12px 16px;
+      border: 1px solid #2563eb; color: #2563eb; text-decoration: none;
+      transition: background .25s ease, color .25s ease;
+    }
+    .r-download:hover { background: #2563eb; color: #fff; }
+    .r-links { list-style: none; margin-top: 2.4rem; border-top: 1px solid var(--line); max-width: 30ch; }
+    .r-links li { border-bottom: 1px solid var(--line); }
+    .r-links a { display: block; padding: 11px 0; text-decoration: none; color: #2563eb; }
+    .r-links a:hover { color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; }
+
+    .r-sec + .r-sec { margin-top: clamp(40px, 5vw, 72px); }
+    .r-sec > h3 {
+      font-family: var(--mono); font-weight: 400;
+      font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+      padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+    .r-item {
+      display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.4rem;
+      padding: 20px 0; border-bottom: 1px solid var(--line);
+    }
+    .r-when { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-top: .45em; }
+    .r-what h4 {
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(1.1rem, 1.5vw, 1.4rem); letter-spacing: -0.015em; line-height: 1.2;
+    }
+    .r-org { margin-top: .35rem; font-size: 0.72rem; color: var(--muted); }
+    .r-what ul { list-style: none; margin-top: .7rem; }
+    .r-what li { font-weight: 300; font-size: 0.76rem; line-height: 1.85; color: #555; padding-left: 1.1em; position: relative; }
+    .r-what li::before { content: "–"; position: absolute; left: 0; color: var(--faint); }
+    .r-skill { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.4rem; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .r-skill p { font-weight: 300; font-size: 0.76rem; line-height: 1.95; color: #555; }
+    @media (max-width: 860px) {
+      .r-body { grid-template-columns: 1fr; }
+      .r-side { position: static; }
+      .r-item, .r-skill { grid-template-columns: 1fr; gap: .5rem; }
+    }
+
+    /* ---------- Click-to-enlarge viewer ---------- */
+    dialog {
+      border: 0; padding: 0; background: transparent;
+      max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh;
+    }
+    dialog::backdrop { background: rgba(14, 14, 14, .94); }
+    .viewer { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 4vh 4vw; }
+    .viewer img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .count { position: fixed; top: 0; left: 0; padding: 18px 22px; color: #fff; opacity: .6; }
+    .ctrl { position: fixed; background: none; border: 0; color: #fff; font: 300 2rem/1 var(--display); padding: 16px 20px; cursor: pointer; opacity: .7; }
+    .ctrl:hover, .ctrl:focus-visible { opacity: 1; }
+    .close { top: 0; right: 0; }
+    .prev { left: 0; top: 50%; transform: translateY(-50%); }
+    .next { right: 0; top: 50%; transform: translateY(-50%); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .grid li.pending { opacity: 1; transform: none; }
+      .p-reveal { opacity: 1; transform: none; }
+    }
+    /* ---------- TEST: video / 3D model as the tile itself ---------- */
+    .grid .tile-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border: 0; pointer-events: none; transition: transform .6s ease; }
+    .grid iframe.tile-media { width: 177.78%; left: -38.89%; }
+    .grid .stl-view.tile-media { aspect-ratio: auto; cursor: pointer; background: #ebebe7; }
+    .grid .stl-view.tile-media span { display: none; }
+    .grid button:hover .tile-media, .grid button:focus-visible .tile-media { transform: scale(1.04); }
+    .grid button:hover iframe.tile-media { transform: none; }
+    .grid .has-media > img { visibility: hidden; }
+  </style>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <header>
+    <div class="top label">
+      <span>Ben Davie</span>
+      <nav class="nav">
+        <a href="#resume" id="resume-link">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <h1>Ben <em>Davie</em></h1>
+      <p class="roles label">Artist · Designer · Product Developer</p>
+    </div>
+    <span class="scroll">Scroll ↓</span>
+    <div class="loom-slot" id="loom-slot" aria-hidden="true">
+      <div class="loom-wrap" id="loom-wrap">
+        <div class="loom-name" id="loom-name" aria-hidden="true"><span>Ben Davie</span><span>Des.</span></div>
+        <video id="loom" src="images/lopapeysa.mp4" poster="images/lopapeysa-poster.jpg" muted playsinline preload="auto"></video>
+      </div>
+    </div>
+  </header>
+  <div id="intro" aria-hidden="true"><button type="button" class="skip" id="intro-skip">Skip ›</button></div>
+
+  <main>
+    <ul class="grid" id="grid"></ul>
+  </main>
+
+  <section class="about" id="about">
+    <div class="about-side">
+      <p class="eyebrow">About</p>
+      <img class="about-photo" src="images/ben-davie.jpg" alt="Portrait of Benjamin (Ben) Davie" loading="lazy">
+    </div>
+    <div>
+      <div class="about-text">
+        <p>I’m Benjamin (Ben) Davie, a sound designer, record producer and designer based in Salt Lake City, Utah. <em>I study Multi-Disciplinary Design at the University of Utah and graduate in Spring 2027.</em></p>
+        <p>I have experience in 3D modeling, graphic design and prepress, and I love exploring ideas through different mediums, from wearables and speakers to merch and installations. <em>My design philosophy is centered on efficiency and function, thoughtfully paired with beauty.</em></p>
+        <p>I’m outgoing and always up to connect with new people. <em>I’m also one half of the electronic duo AUXO., where I produce the records, play the shows and run the visual side.</em></p>
+      </div>
+      <ul class="about-facts">
+        <li><span>Based in</span><div>Salt Lake City, Utah</div></li>
+        <li><span>Studying</span><div>Bachelor of Multi-Disciplinary Design, University of Utah, 2027</div></li>
+        <li><span>Currently</span><div>Teaching Assistant, Intro to Design Thinking · Social media &amp; outreach, U of U Pathology</div></li>
+        <li><span>Music</span><div>AUXO.: I produce, perform the shows and run the visual side · Wedding DJ &amp; host since 2022</div></li>
+        <li><span>Worked with</span><div>Grit Marketing · Calyx Containers · J.W. Marriott, Jr. Institute · <i>Plus Money</i> · 91.3 FM The Blaze</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="eyebrow">Let’s talk</p>
+    <h2>Get in <em>touch</em></h2>
+    <ul>
+      <li><a href="mailto:benjidavie@gmail.com">benjidavie@gmail.com</a></li>
+      <li><a href="https://instagram.com/benauxo" target="_blank" rel="noopener">@benauxo</a></li>
+      <li><a href="https://auxo.love" target="_blank" rel="noopener">auxo.love</a></li>
+    </ul>
+  </section>
+
+  <section class="resume-end" id="resume-end" aria-label="Resume">
+    <p class="eyebrow">Resume</p>
+  </section>
+
+  <footer>© 2026 Ben Davie. All rights reserved.</footer>
+
+  <!-- Project landing page -->
+  <div id="project" role="dialog" aria-modal="true" aria-labelledby="p-title">
+    <div class="p-bar">
+      <span class="p-name" id="p-name"></span>
+      <button type="button" class="label" id="p-close">✕&nbsp;&nbsp;Close</button>
+    </div>
+    <div class="p-body">
+      <div class="p-gallery" id="p-gallery"></div>
+      <div class="p-info">
+        <p class="p-num label p-reveal" id="p-num"></p>
+        <h2 class="p-title p-reveal" id="p-title"></h2>
+        <div class="p-tags p-reveal" id="p-tags"></div>
+        <p class="p-collab p-reveal" id="p-collab"></p>
+        <p class="p-desc p-reveal" id="p-desc"></p>
+        <ul class="p-links p-reveal" id="p-links"></ul>
+        <button type="button" class="p-next label p-reveal" id="p-next"></button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Resume page -->
+  <div id="resume" role="dialog" aria-modal="true" aria-labelledby="r-title">
+    <div class="p-bar">
+      <span class="p-name">Resume</span>
+      <button type="button" class="label" id="r-close">✕&nbsp;&nbsp;Close</button>
+    </div>
+    <div class="r-body">
+      <aside class="r-side">
+        <h2 id="r-title" class="p-reveal">Benjamin <em>Davie</em></h2>
+        <p class="r-role label p-reveal">Designer · Visual Artist · Soft Goods · Product Developer</p>
+        <a class="r-mail p-reveal" href="mailto:benjidavie@gmail.com">benjidavie@gmail.com</a><br>
+        <a class="r-download label p-reveal" href="ben-davie-resume.pdf" download="Benjamin_Davie_Resume.pdf">Download PDF&nbsp;&nbsp;↓</a>
+        <ul class="r-links label p-reveal">
+          <li><a href="https://auxo.love/portfolio" target="_blank" rel="noopener">Portfolio ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/benjamin-davie-93631b294/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://instagram.com/benauxo" target="_blank" rel="noopener">@benauxo ↗</a></li>
+        </ul>
+      </aside>
+      <div class="r-main">
+        <section class="r-sec">
+          <h3 class="p-reveal">Experience</h3>
+          <div class="r-item p-reveal"><span class="r-when">2026 – Present</span><div class="r-what"><h4>Teaching Assistant, Intro to Design Thinking 2615</h4><p class="r-org">University of Utah</p><ul><li>Mentoring students through design thinking processes</li><li>Facilitating collaborative design critiques</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2026</span><div class="r-what"><h4>Social Media Content &amp; Outreach</h4><p class="r-org">University of Utah Pathology Department</p><ul><li>Creating and curating visual content for social media</li><li>Developing branding materials aligned with department goals</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2026</span><div class="r-what"><h4>Branding &amp; Spatial Design, Hospitality Research</h4><p class="r-org">J.W. Marriott, Jr. Institute</p><ul><li>Visual branding for hospitality research initiatives</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">Jul – Sep 2026</span><div class="r-what"><h4>Packaging Design &amp; Prepress Intern</h4><p class="r-org">Calyx Containers</p><ul><li>Designed packaging graphics and prepared print-ready files in prepress</li><li>Consulted with clients to tailor designs to their brand and print requirements</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2022 – 2026</span><div class="r-what"><h4>Wedding DJ &amp; Host (Part-Time)</h4><p class="r-org">Freelance</p><ul><li>DJed and hosted wedding receptions</li><li>Led setup and teardown of technical audio equipment</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2025</span><div class="r-what"><h4>Visual Branding, Merchandise &amp; Campaign Design Intern</h4><p class="r-org">Grit Marketing</p><ul><li>Designed merchandise and marketing campaign materials</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2023 – 2025</span><div class="r-what"><h4>Stage Management &amp; Livestream Production</h4><p class="r-org">Libby Gardner Hall, University of Utah</p><ul><li>Managed live events and production teams</li><li>Executed professional livestream productions</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">Jan – Aug 2022</span><div class="r-what"><h4>Radio Host</h4><p class="r-org">91.3 FM The Blaze, Utah Tech University, St. George, Utah</p><ul><li>Hosted a weekly Thursday morning show</li><li>Mixed live audio</li><li>Announced local news</li></ul></div></div>
+        </section>
+        <section class="r-sec">
+          <h3 class="p-reveal">Education</h3>
+          <div class="r-item p-reveal"><span class="r-when">2023 – Spring 2027</span><div class="r-what"><h4>Bachelor of Multi-Disciplinary Design</h4><p class="r-org">University of Utah · Graduating Spring 2027</p></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2022</span><div class="r-what"><h4>Associate of Science</h4><p class="r-org">Success Academy</p></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2022</span><div class="r-what"><h4>High School Diploma</h4><p class="r-org">Snow Canyon High School</p></div></div>
+        </section>
+        <section class="r-sec">
+          <h3 class="p-reveal">Awards &amp; Honors</h3>
+          <div class="r-item p-reveal"><span class="r-when">2026</span><div class="r-what"><h4>Best in Show</h4><p class="r-org">J.W. Marriott, Jr. Institute Hospitality+ Junior Studio Course</p></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2025</span><div class="r-what"><h4>Fall 2025 Studio Award</h4><p class="r-org">University of Utah</p></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2023</span><div class="r-what"><h4>Fall 2023 Design Studio Award</h4><p class="r-org">University of Utah</p></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2022</span><div class="r-what"><h4>Sterling Scholar Award</h4><p class="r-org">Success Academy</p></div></div>
+        </section>
+        <section class="r-sec">
+          <h3 class="p-reveal">Skills &amp; Software</h3>
+          <div class="r-skill p-reveal"><span class="r-when">Design</span><p>Brand &amp; merchandise design, Visual identity systems, Social media content creation, Poster &amp; print design, Pre-press production, Design research, Interaction design</p></div>
+          <div class="r-skill p-reveal"><span class="r-when">Technical</span><p>Screen printing, Printmaking, Laser cutting, Acrylic fabrication, Vinyl cutting, Sculpture welding, Woodshop tools</p></div>
+          <div class="r-skill p-reveal"><span class="r-when">Software</span><p>Adobe Suite (Illustrator, InDesign, Photoshop, Premiere Pro), Blender, Godot, Rhino 7, Unity, Logic Pro X, Ableton, Audacity, Figma, OBS, Final Cut Pro</p></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="viewer" aria-label="Image viewer">
+    <div class="viewer"><img id="viewer-img" alt=""></div>
+    <span class="count label" id="count"></span>
+    <button class="ctrl close" type="button" aria-label="Close">×</button>
+    <button class="ctrl prev" type="button" aria-label="Previous image">‹</button>
+    <button class="ctrl next" type="button" aria-label="Next image">›</button>
+  </dialog>
+
+  <script>
+  /* =========================================================
+     PROJECTS: edit titles, tags, descriptions and photos here.
+     title: first word black, <em>second part</em> gray.
+     media: photos/videos shown on the project page.
+     ========================================================= */
+  const P = 'images/projects/';
+  const isVideo = s => s.startsWith('yt:') || s.endsWith('.mp4');
+  const isModel = s => /\.(stl|glb)$/.test(s);
+  const projects = {
+    'angel-tech': {
+      title: 'Angel <em>Tech</em>',
+      credits: [['Collaborator', 'Mikey Faubert'], ['Model', 'Cooper Johnson', 'https://www.instagram.com/coopdiggitydawg13/']],
+      tags: ['Game Design', 'Wearables', 'Fabrication', 'Narrative'],
+      desc: 'A wearable world built with Mikey Faubert by merging the stories from our last projects. Gabriel, the angel from my Elevator Carryall, rides an elevator shaft watched over by E.O. down into an Underworld of living light to retrieve light orbs, the cure for the Corruptor that has consumed Mikey’s pixelated Overworld. The helmet is the game controller, housing an Arduino, a joystick and swappable visors, and the game on the monitor can only be seen through the polarized green visor. The wings are laser cut acrylic engraved with the story and attach with magnets, the containment heart holds the core light, and the reflective suit gives Gabriel a glowing aura. Everything was modeled in Rhino 3D, then 3D printed, laser cut, heat molded, cut on the bandsaw and sewn.',
+      links: [['Helmet 3D model (.stl)', P+'angel-tech-helmet.stl']],
+      media: [P+'angel-tech-poster.jpg', P+'angel-tech-board.jpg', P+'angel-tech.jpg', P+'angel-tech-game.mp4', P+'angel-tech-artboard-1.jpg', P+'angel-tech-artboard-2.jpg', P+'angel-tech-story.jpg', P+'angel-tech-wearables.glb', P+'angel-tech-helmet.stl', P+'angel-tech-models.jpg', P+'angel-tech-helmet-renders.jpg', P+'angel-tech-cardboard.jpg', P+'angel-tech-heart-cap.jpg', P+'angel-tech-3.jpg', P+'angel-tech-4.jpg', P+'angel-tech-5.jpg', P+'angel-tech-6.jpg']
+    },
+    'the-grit': {
+      title: 'The Grit <em>Social &amp; Brand</em>',
+      tags: ['Social Media', 'Marketing', 'Fashion', 'Brand Identity'],
+      desc: 'Social media and creative work for The Grit, thriving within a team of designers across content strategy, campaign visuals, and an in-house clothing line. Learning to hold a strong creative voice inside a collaborative process.',
+      media: [P+'grit-bus.jpg', P+'grit.mp4', P+'grit-social-3.jpg', P+'grit-social-4.jpg', P+'grit-social-5.jpg']
+    },
+    'plus-money': {
+      title: 'Plus <em>Money</em>',
+      collab: ['Sam Linsei'],
+      tags: ['Apparel Design', 'Film', 'Merch'],
+      links: [['Plus Money · Official film site', 'https://plusmoneyfilm.com/']],
+      desc: 'Baseball jersey design for the indie film <i>Plus Money</i>, from the moodboard and early sketches to the Gold Rush script logo and the finished uniforms.',
+      media: [P+'plus-money-1.jpg', P+'plus-money-2.jpg', P+'plus-money-3.jpg', P+'plus-money-logo.jpg', P+'plus-money-sketch.jpg', P+'plus-money-moodboard.jpg']
+    },
+    'auxo': {
+      title: 'AUXO. <em>Music Career</em>',
+      tags: ['Music Production', 'Sound Design', 'Art Direction', 'Live Performance'],
+      desc: 'A representation of my music career in AUXO., the Utah electronic duo I make with singer Austin Cannon. I produce the records, play the shows, and run the visual side of the project, including album artwork, merch, music videos and every release campaign.',
+      links: [
+        ['Localized: AUXO · SLUG Magazine', 'https://www.slugmag.com/music/interviews/localized/localized-auxo/'],
+        ['Utah Electronic Artists You Need to Know · Provo Music Mag', 'https://provomusicmagazine.com/2024/07/25/electronic-week-10-utah-electronic-artists-you-need-to-know/'],
+        ['AUXO: A Tale of Two Cities · K-UTE Radio', 'https://kuteradio.org/kuteblog/auxo-a-tale-of-two-cities'],
+        ['Listen on Spotify', 'https://open.spotify.com/artist/0KPOZlGMffk62BFPmkTwUS'],
+        ['Listen on Apple Music', 'https://music.apple.com/us/artist/auxo/1588260912']
+      ],
+      media: [P+'auxo-duo.jpg', P+'auxo-listening-cafe.jpg']
+    },
+    'deep-map': {
+      title: 'Deep Map <em>Sound Journey</em>',
+      tags: ['Sound Design', 'Acrylic', 'Laser Cutting', 'Mapping'],
+      desc: 'A deep map of my bike ride to school, from the Avenues to the U. Each acrylic layer represents a concept along the route: photography marking key points on the journey, areas showing the ins and outs of the school zone, religious symbols found on the road, and leaves and flowers I picked on my path. The first iterations used cardboard and trace paper, and the final piece is cut entirely from acrylic on the laser cutter and table saw. What makes it special is the sound. Recordings from my ride are woven into music I composed to create a symphony of biking that carries the feeling I get nearly every time I bike to class.',
+      media: [P+'deep-map-1.jpg', P+'deep-map-2.jpg', P+'deep-map-3.jpg', P+'deep-map-process-1.jpg', P+'deep-map-laser-2.jpg', P+'deep-map-laser-1.jpg', P+'deep-map-process-2.jpg', P+'deep-map-logic.jpg']
+    },
+    'lost-toy-speaker': {
+      title: 'Lost Toy <em>Speaker</em>',
+      tags: ['Industrial Design', 'Manufacturing Methods', 'Audio', 'CMF'],
+      desc: 'When I was about six, I dropped a small toy into an open speaker in my dad’s office, and from then on it rattled every time music played. Lost Toy turns that memory into a playful, practical speaker: the lost toy bouncing around inside is replaced with audio-reactive ferrofluid, driven by an electromagnet and LEDs behind treated glass, in a clear plastic case with a left-to-right volume control.',
+      links: [
+        ['Full presentation (PDF)', P+'lost-toy-speaker.pdf'],
+        ['Watch the video on YouTube', 'https://youtu.be/tg0vCeG22CM']
+      ],
+      media: [P+'lost-toy-speaker.glb', P+'lost-toy-speaker.mp4', P+'lost-toy-1.jpg', P+'lost-toy-2.jpg', P+'lost-toy-3.jpg', P+'lost-toy-4.jpg', P+'lost-toy-5.jpg', P+'lost-toy-6.jpg', P+'lost-toy-7.jpg']
+    },
+    'keyboard-redesign': {
+      title: 'Keyboard <em>Redesign</em>',
+      tags: ['Industrial Design', 'Hardware', 'Accessibility', 'DES 3515'],
+      desc: 'A teardown and redesign of a no-name compact electric keyboard, the kind you find in every thrift store. I took it apart down to the carbon membrane, mapped every component, and listed what held it back: a button layout that leaves blind users lost, membrane buttons you have to press two or three times, six AA batteries, keys too short to really play, a flimsy rattling case and a mic input that barely picks anything up. My redesign is built around the Slider Selectah, a spinning dial with pictographs that lets anyone feel their way to a sound, even without reading English. I added a built-in mic for field recordings, a dedicated drum pad for samples, USB charging, MIDI out to control anything on a laptop, spring-loaded key actions, longer keys and better materials. Drag the models below to see the redesign and the exploded teardown.',
+      links: [['Disassemble and Reassemble write-up (PDF)', P+'keyboard-redesign.pdf'], ['Redesign 3D model (.stl)', P+'keyboard-redesign.stl'], ['Exploded teardown model (.stl)', P+'keyboard-exploded.stl']],
+      media: [P+'keyboard-redesign-render.jpg', P+'keyboard-redesign.glb', P+'keyboard-redesign-exploded.jpg', P+'keyboard-exploded.stl', P+'keyboard-redesign-spec.jpg', P+'keyboard-redesign-2.jpg', P+'keyboard-redesign-3.jpg', P+'keyboard-redesign-4.jpg', P+'keyboard-redesign-5.jpg', P+'keyboard-redesign-6.jpg', P+'keyboard-redesign-7.jpg']
+    },
+    'shaped-by-water': {
+      title: 'Shaped <em>by Water</em>',
+      tags: ['Installation', 'Sound Design', 'Collaboration', 'Environment'],
+      desc: 'A large-scale immersive installation exploring water as form-giver, built together with our class of SBW designers. I led the projections and sound design. After brainstorming the sounds we needed with the group, Arwyn, Olive, Victor and I went scuba diving at Neptune Divers to record underwater audio and video. In Logic Pro X I turned recordings like sand from the Great Salt Lake into eerie soundscapes, and Bluetooth speakers running off a live stream sent the sound through the room in a wave, from the top of the space down around the lake. I also helped build the lake and other parts of the exhibit. The show opened November 15 at V. Project Studio.',
+      links: [
+        ['Event video · YouTube', 'https://www.youtube.com/watch?v=7R25iKBQ2ek&t=27s'],
+        ['Article · CAP Utah', 'https://www.cap.utah.edu/mdd/shaped-by-water-a-salt-lake-immersive-'],
+        ['Building model (.stl)', 'images/projects/shaped-by-water-building.stl']
+      ],
+      media: [P+'shaped-by-water-poster.jpg', P+'shaped-by-water.jpg', P+'shaped-by-water-building.stl', P+'shaped-by-water-scuba.mp4', P+'shaped-by-water-crew.jpg', P+'shaped-by-water-clip.mp4', P+'shaped-by-water-reflection-1.jpg', P+'shaped-by-water-reflection-2.jpg', P+'shaped-by-water-reflection-3.jpg', P+'shaped-by-water-2.jpg', P+'shaped-by-water-3.jpg', P+'shaped-by-water-4.jpg', P+'shaped-by-water-5.jpg']
+    },
+    'stone-chords': {
+      title: 'Stone <em>Chords</em>',
+      tags: ['Sound Design', 'Interaction', 'Creative Coding'],
+      desc: 'A chord synth played with painted stones. Each rock stands for a chord, and a camera tracks the order they are placed in to play the progression back: slow, wind-like and calm, like stones at the edge of a lake.',
+      media: []
+    },
+    'airbnb-redesign': {
+      title: 'Airbnb <em>Redesign</em>',
+      tags: ['UI/UX', 'Product Design', 'Adobe'],
+      desc: 'A redesign of the Airbnb app experience page, presented at Adobe. Expanded on existing functionality by adding keyword search, refined filtering, and other features to make discovery more intuitive.',
+      links: [['Article · CAP Utah', 'https://www.cap.utah.edu/mdd/where-academia-meets-industry-digital-design-students-present-at-adobe/']],
+      media: []
+    },
+    /* Working titles: rename these and add tags/descriptions */
+    'design-clinic': {
+      title: 'Design <em>Clinic</em>',
+      collab: ['Arwyn Wakefield'],
+      tags: ['Installation', 'Wearables', 'Interaction', 'Speculative Design'],
+      desc: 'An interactive clinic that diagnoses designers. Visitors are scanned, examined by doctors in hazmat suits and sent home with a signed diagnosis form and an AetherRx prescription for one of three invented conditions: Prolifexia, an anxiety about overproduction and the endless churn of consumer goods, Principum Displacement and Transitorius Complex. Each disease became a wearable piece, from a shattered mirror helmet to a dress and boots built from waste, shown in a lit display case beside the posters, a scanner wired to a live feed and the translucent Playgrounds walls.',
+      media: ['yt:IXC7PCWWucU', P+'design-clinic-02.jpg', P+'design-clinic-03.jpg', P+'design-clinic-04.jpg', P+'design-clinic-05.jpg', P+'design-clinic-06.jpg', P+'design-clinic-07.jpg', P+'design-clinic-08.jpg', P+'design-clinic-09.jpg', P+'design-clinic-10.jpg', P+'design-clinic-11.jpg', P+'design-clinic-12.jpg', P+'design-clinic-13.jpg', P+'design-clinic-14.jpg', P+'design-clinic-15.jpg', P+'design-clinic-16.jpg', P+'design-clinic-17.jpg', P+'design-clinic-18.jpg']
+    },
+    'elevator-carryall': {
+      title: 'Elevator <em>Carryall</em>',
+      tags: ['Soft Goods', 'Bag Design', 'Prototyping'],
+      desc: 'A carryall inspired by elevators, also known as Gabe’s bag, and the start of Gabriel’s story that continues in Angel Tech. It started as an original design and went through a paper model, a cardboard version and a fabric version with a zipper before the final materials, clips, pockets and white chain strap came together. The final shoot follows the bag in and out of an elevator.',
+      media: [P+'elevator-carryall-elevator-1.jpg', P+'elevator-carryall.mp4', P+'elevator-carryall-elevator-2.jpg', P+'elevator-carryall-render.jpg', P+'elevator-carryall-1.jpg', P+'elevator-carryall-2.jpg', P+'elevator-carryall-sewing.jpg', P+'elevator-carryall-3.jpg', P+'elevator-carryall-4.jpg']
+    },
+    'pojilnir': {
+      title: 'Pöjilnir <em>Light Cannon</em>',
+      tags: ['Product Design', 'Wearables', '3D Modeling', 'Print Series'],
+      desc: 'A projector holster carried at the hip like a sacred relic, a shard of divine technology. Sharp planes taper into soft curves, and the casing catches and bends light the way a prism does. Add the filter of your choice, load the projector into the holster, and carry it by the wing under your arm. Less like hardware and more like a vessel of light: a balance of structure and illumination, form and spirit.',
+      links: [['Print series (PDF)', P+'pojilnir-prints.pdf']],
+      media: [P+'pojilnir-1.jpg', P+'pojilnir-2.jpg', P+'pojilnir-3.jpg', P+'pojilnir-4.jpg', P+'pojilnir-5.jpg', P+'pojilnir-7.jpg', P+'pojilnir-8.jpg', P+'pojilnir-9.jpg']
+    },
+    'kyote-flowstate': {
+      title: 'Kyote <em>Flowstate Bag</em>',
+      tags: ['Soft Goods', 'Bag Design', 'Tech Pack', 'Brand Identity'],
+      desc: 'A backpack for the athletic creative, developed into a full tech pack in my Spring 2026 soft goods class. Its shape is built for back cushioning and gear stability, so everything stays steady whether you are walking, running or biking. Pockets sit exactly where you need them for quick access, sewn-in magnets let the front flap open and close in one motion with an insurance clip for extra security, and dual expanding water bottle pockets sit alongside an interior tailored for electronics, with a laptop sleeve and a zip pocket that works like a junk drawer. I also designed the Kyote logo, from first sketches to the final mark.',
+      links: [['Kyote Flowstate tech pack (PDF)', P+'kyote-flowstate-tech-pack.pdf']],
+      media: [P+'kyote-moodboard.jpg', P+'kyote-01.jpg', P+'kyote-02.jpg', P+'kyote-03.jpg', P+'kyote-04.jpg', P+'kyote-05.jpg', P+'kyote-06.jpg', P+'kyote-07.jpg', P+'kyote-08.jpg', P+'kyote-09.jpg', P+'kyote-10.jpg', P+'kyote-logo-exploration.jpg']
+    },
+    'twinthesizer': {
+      title: 'Twin<em>thesizer</em>',
+      tags: ['Consumer Electronics', 'Sound Art', 'Interaction', 'Senior Studio'],
+      desc: 'A synthesizer made for two, built around one question: could spontaneous musical collaboration be a catalyst for meaningful first impressions? What if your first interaction with a person was adding a melody to their drumline in place of hello? Player one plays the four buttons and a knob for main lead, high lead, drums, noise and BPM or delay, with combinations that unlock arpeggios. Player two conducts with an ultrasonic depth sensor, so their distance from 2 to 400 cm decides how player one’s sound is modulated. It grew out of my senior studio research into sound art, play, nonverbal communication and public space, which I also mapped into Sound Playground, a playable 3D study model of my research.',
+      links: [
+        ['Play Sound Playground (study model)', 'sound-playground.html'],
+        ['Midterm READ ME (PDF)', P+'twinthesizer-midterm-readme.pdf'],
+        ['Arduino code (.ino)', P+'Twinthesizer.ino']
+      ],
+      media: [P+'twinthesizer-1.jpg', P+'twinthesizer-pinup.jpg', P+'twinthesizer-systems.jpg', P+'twinthesizer-study-model-1.jpg', P+'twinthesizer-study-model-2.jpg']
+    },
+    'dream-catcher': {
+      title: 'Dream <em>Catcher</em>',
+      tags: ['Acrylic', 'Fabrication', 'Sound', '3D Modeling'],
+      desc: 'A hanging acrylic chime that grew out of the Design Clinic studio. It started with a real wind chime, tuned to the Westminster notes, and a set of 3D modeled chime studies. That led to the face chime, cut from acrylic and chipboard and paired with swappable fits made from scans of leaves, metal and wind. The final piece hangs in the window with blue painted shapes catching the light.',
+      media: [P+'acrylic-leaf.jpg', P+'dream-catcher-ortho.jpg', P+'dream-catcher-wind.jpg', P+'dream-catcher-side.jpg', P+'dream-catcher-spread.jpg', P+'dream-catcher-01.jpg', P+'dream-catcher-02.jpg', P+'dream-catcher-03.jpg', P+'dream-catcher-04.jpg', P+'dream-catcher-05.jpg', P+'dream-catcher-06.jpg', P+'dream-catcher-07.jpg', P+'dream-catcher-08.jpg', P+'dream-catcher-09.jpg', P+'dream-catcher-10.jpg', P+'dream-catcher-11.jpg', P+'dream-catcher-12.jpg']
+    },
+    'desk-lamp': {
+      title: 'Sego Lily <em>Lamp</em>',
+      tags: ['Lighting', 'Product Design', 'Dark Sky', 'Class Study'],
+      desc: 'A lighting study we did for a class trip to Bluff, Utah. Bluff is a dark sky zone, so every light we designed had to face only downward and have a covered top so no light spills up into the night sky. My lamp is based on the sego lily, the Utah state flower, with its petals forming the shade that cups the bulb and sends the glow down.',
+      links: [['Lamp 3D model (.stl)', P+'sego-lily-lamp.stl']],
+      media: [P+'sego-lily-lamp.stl']
+    },
+    'live-set':             { title: 'Live <em>Set</em>',              tags: ['Music', 'DJ', 'Performance'], desc: '', media: [P+'live-set-2.jpg'] },
+    'capital-story': {
+      title: 'Capital <em>Story</em>',
+      tags: ['Illustration', 'Storytelling', 'Editorial'],
+      desc: 'Visiting An Old Friend: an illustrated story about Barbra, who explores the Utah State Capitol to honor her late husband, a passionate advocate for historical preservation. Each ink drawing follows her through the building, from the approach and the grand staircase to the summit where she rests, carrying his memory with every step.',
+      media: [P+'capitol-story-1.jpg', P+'capitol-story-2.jpg']
+    },
+    'barriers': {
+      title: 'Barriers',
+      tags: ['Game', 'Physical Computing', 'Sound Design', 'Team Project'],
+      desc: 'Barriers is a team project I made with Mia Bookstaber, Grace Miley and Chai Lin, a Games major, in Leah Wolfman\u2019s class. It is a game set across five planets, Nova, Caputos, Zinc City, Tentris and Tartara, played with folded planet pieces as the controllers, with its story carried into a real cave through projections, the Bialy Gallery brochure and the EBA field journal. To be clear, I did not design these pieces. The visual design, the planet controllers and the printed matter are Mia and Grace\u2019s work. My part was the audio for the game and the internals: wiring the Arduino and IMU motion sensor inside the controllers so the game in Unity could read how each piece was being held. The idea is that you orient the controller the right way to unlock things and move forward in the game.',
+      credits: [['Collaborator', 'Mia Bookstaber'], ['Collaborator', 'Grace Miley'], ['Game developer', 'Chai Lin, Games major'], ['Professor', 'Leah Wolfman'], ['My role', 'Game audio, Arduino and internals']],
+      media: [P+'barriers-cave.jpg', P+'barriers-planets-labeled.jpg', P+'barriers-planets.jpg', P+'barriers-cave-projections.jpg', P+'barriers-playtest.jpg', P+'barriers-arduino.jpg', P+'barriers-imu.jpg', P+'barriers-brochure.jpg', P+'barriers-field-journal.jpg']
+    }
+  };
+
+  /* The grid, in order. Each square opens its project. */
+  const tiles = [
+    ['01-mask.jpg',               'angel-tech',          'White sculpted helmet with an iridescent visor'],
+    ['02-duffel-bag.jpg',         'the-grit',            'Black Grit duffel bag with merch and patches'],
+    ['03-baseball-team.jpg',      'plus-money',          'Baseball team wearing the Gold Rush jerseys designed for Plus Money'],
+    ['04-controller.jpg',         'keyboard-redesign',   'Black keyboard with green pads and a thumbwheel'],
+    ['05-sticker-book.jpg',       'auxo',                'Sticker-covered AUXO. CD package on ivy leaves'],
+    ['06-fog-installation.jpg',   'design-clinic',       'Figure in a white suit walking through the Design Clinic installation'],
+    ['07-chain-bag.jpg',          'elevator-carryall',   'Elevator Carryall, a translucent bag with an orange top and white chain strap'],
+    ['08-handheld-device.jpg',    'pojilnir',            'Pöjilnir light cannon, a gray and blue projector holster on a clear stand'],
+    ['09-cd-sculpture.jpg',       'deep-map',            'Deep Map Sound Journey, a layered acrylic sculpture with CDs and leaf prints'],
+    ['10-string-installation.jpg','shaped-by-water',     'String-and-light installation filling a warehouse'],
+    ['11-backpack.jpg',           'kyote-flowstate',   'Kyote Flowstate Bag, a white paper backpack prototype'],
+    ['17-speaker.jpg',            'lost-toy-speaker',    'Lost Toy speaker render with a clear case and ferrofluid window'],
+    ['13-blue-acrylic.jpg',       'dream-catcher',       'Dream Catcher, a hanging clear acrylic piece with blue painted shapes'],
+    ['14-lamp.jpg',               'desk-lamp',           'Sego Lily Lamp, a white petal-shaped lamp on a steel arm and oak base, casting a sunset glow'],
+    ['15-dj-set.jpg',             'live-set',            'DJ performing outdoors at a mixer and laptop'],
+    ['16-stone-chords.jpg',       'stone-chords',        'Stone Chords interface with painted rocks on screen'],
+    ['12-breadboard.jpg',         'twinthesizer',        'Twinthesizer circuit: Arduino, ultrasonic sensor, four buttons and a tempo knob on a breadboard'],
+    ['18-app-screens.jpg',        'airbnb-redesign',     'Three redesigned Airbnb app screens'],
+    ['19-stairway-sketch.jpg',    'capital-story',       'Ink sketch of the Utah State Capitol staircase'],
+    ['20-cave-masks.jpg',         'barriers',            'Barriers, colorful folded masks held up in a cave']
+  ];
+  const tilePos = { '15-dj-set.jpg': '75% center', '16-stone-chords.jpg': '10% 25%', '20-cave-masks.jpg': '80% center' };
+
+  /* ---------- Build the grid ---------- */
+  const grid = document.getElementById('grid');
+  const order = [...new Set(tiles.map(t => t[1]))];          // project order = first appearance
+
+  tiles.forEach(([file, slug, alt], n) => {
+    const li = document.createElement('li');
+    li.className = 'pending';
+    const num = String(order.indexOf(slug) + 1).padStart(2, '0');
+    li.innerHTML = `<button type="button" aria-label="Open ${projects[slug].title.replace(/<[^>]+>/g, '')}"><img src="images/${file}" alt="${alt}"><span class="cap" aria-hidden="true"><span class="cap-title">${projects[slug].title}</span><span class="cap-num">${num}</span></span></button>`;
+    if (tilePos[file]) li.querySelector('img').style.objectPosition = tilePos[file];
+    // TEST: the project's first video or 3D model plays right in the tile
+    const lead = projects[slug].media.find(m => isVideo(m) || isModel(m));
+    if (lead) {
+      const btn = li.querySelector('button');
+      let el;
+      if (lead.startsWith('yt:')) {
+        const id = lead.slice(3);
+        el = document.createElement('iframe');
+        el.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&rel=0`;
+        el.allow = 'autoplay; encrypted-media'; el.tabIndex = -1; el.title = '';
+      } else if (lead.endsWith('.mp4')) {
+        el = document.createElement('video');
+        Object.assign(el, { src: lead, muted: true, autoplay: true, loop: true, playsInline: true, poster: 'images/' + file });
+        el.setAttribute('muted', '');
+      } else {
+        el = document.createElement('div');
+        el.className = 'stl-view';
+        el.innerHTML = '<span></span>';
+        requestAnimationFrame(() => initSTL(el, lead));
+      }
+      el.classList.add('tile-media');
+      el.setAttribute('aria-hidden', 'true');
+      btn.classList.add('has-media');
+      btn.insertBefore(el, btn.querySelector('.cap'));
+    }
+    li.querySelector('button').addEventListener('click', () => openProject(slug, n, true));
+    grid.appendChild(li);
+  });
+  const lis = [...grid.children];
+
+  /* ---------- Float-in, in order ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting)
+      .sort((a, b) => lis.indexOf(a.target) - lis.indexOf(b.target))
+      .forEach((e, k) => {
+        const li = e.target;
+        io.unobserve(li);
+        li.classList.add('rise');
+        li.style.transitionDelay = (k * 90) + 'ms';
+        requestAnimationFrame(() => li.classList.remove('pending'));
+        setTimeout(() => { li.classList.remove('rise'); li.style.transitionDelay = ''; }, 1000 + k * 90);
+      });
+  }, { threshold: 0.12 });
+  let gridStarted = false;
+  const startGrid = () => { if (gridStarted) return; gridStarted = true; lis.forEach(li => io.observe(li)); };
+
+  /* ---------- Resume copy at the bottom of the page ---------- */
+  (() => {
+    const src = document.querySelector('#resume .r-body');
+    if (!src) return;
+    const copy = src.cloneNode(true);
+    copy.querySelectorAll('.p-reveal').forEach(el => el.classList.remove('p-reveal'));
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    copy.querySelector('.r-side h2')?.setAttribute('aria-hidden', 'true');
+    document.getElementById('resume-end').appendChild(copy);
+  })();
+
+  /* ---------- Lopapeysa intro, then it settles into the header ---------- */
+  (() => {
+    const intro = document.getElementById('intro'), wrap = document.getElementById('loom-wrap');
+    const slot = document.getElementById('loom-slot'), vid = document.getElementById('loom');
+    const ROW = 9.0;                       // the row-of-stitches frame it rests on
+    const rest = () => { vid.pause(); try { vid.currentTime = ROW; } catch (e) {} };
+    const settled = () => { rest(); startGrid(); };
+    if (reduce || location.hash) {
+      intro.remove();
+      if (vid.readyState >= 1) rest(); else vid.addEventListener('loadedmetadata', rest, { once: true });
+      startGrid();
+      return;
+    }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    document.body.classList.add('intro-on'); scrollTo(0, 0);
+    const box = () => { const m = Math.min(innerWidth, innerHeight) * 0.72; return { left: (innerWidth - m) / 2, top: (innerHeight - m) / 2, width: m, height: m }; };
+    const put = r => { Object.assign(wrap.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); wrap.style.setProperty('--m', r.width + 'px'); };
+    wrap.classList.add('flying'); put(box());
+    const onResize = () => put(box()); addEventListener('resize', onResize);
+    vid.playbackRate = 2;
+    vid.play().catch(() => finish());
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      rest(); showName(99);
+      removeEventListener('resize', onResize);
+      ['click', 'keydown', 'wheel', 'touchstart'].forEach(t => removeEventListener(t, finish));
+      const from = wrap.getBoundingClientRect(), to = slot.getBoundingClientRect();
+      intro.classList.add('fade');
+      const anim = wrap.animate([
+        { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px' },
+        { left: to.left + 'px', top: to.top + 'px', width: to.width + 'px', height: to.height + 'px' }
+      ], { duration: 850, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+      anim.onfinish = () => {
+        wrap.classList.remove('flying'); wrap.removeAttribute('style'); anim.cancel();
+        document.body.classList.remove('intro-on'); intro.remove(); settled();
+      };
+    };
+    // watch every frame so it stops right on the row instead of overshooting
+    // name flashes in beside the first stitch like the GIF, then the stitch fills in over it
+    const [nBen, nDes] = document.querySelectorAll('#loom-name span');
+    const set = (b, d) => { nBen.classList.toggle('on', !!b); nDes.classList.toggle('on', !!d); };
+    const FLASH = [[0, 1, 0], [110, 0, 1], [220, 1, 1], [330, 0, 0], [440, 1, 1]];   // ms, BEN DAVIE, DES.
+    let flashed = false, hidden = false;
+    const showName = t => {
+      if (t >= 4.6) { if (!hidden) { hidden = true; set(0, 0); } return; }
+      if (t >= 1.6 && !flashed) { flashed = true; FLASH.forEach(([ms, b, d]) => setTimeout(() => { if (!hidden) set(b, d); }, ms)); }
+    };
+    const watch = () => {
+      if (done) return;
+      showName(vid.currentTime);
+      if (vid.currentTime >= ROW - 0.03) { finish(); return; }
+      if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(watch); else requestAnimationFrame(watch);
+    };
+    watch();
+    setTimeout(finish, 9000);
+    setTimeout(() => ['click', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, finish, { passive: true })), 300);
+  })();
+
+  /* ---------- Project landing pages ---------- */
+  const pane = document.getElementById('project');
+  const gal = document.getElementById('p-gallery');
+  let current = null;       // { slug, tile }
+  let busy = false;
+
+  const plain = s => projects[s].title.replace(/<[^>]+>/g, '').replace('&amp;', '&');
+
+  function mediaFor(slug, tileIdx) {
+    // clicked square first, then the project's other squares, then its extra photos
+    const own = tiles.map((t, i) => [i, 'images/' + t[0]]).filter(([i]) => tiles[i][1] === slug);
+    own.sort((a, b) => (a[0] === tileIdx ? -1 : b[0] === tileIdx ? 1 : a[0] - b[0]));
+    // a project's video and 3D model (if it has them) go to the very top
+    const media = projects[slug].media;
+    const lead = [media.find(isVideo), media.find(isModel)].filter(Boolean)
+      .sort((a, b) => media.indexOf(a) - media.indexOf(b));
+    return [...lead, ...own.map(o => o[1]), ...media.filter(m => !lead.includes(m))];
+  }
+
+  function fill(slug, tileIdx) {
+    const p = projects[slug];
+    const idx = order.indexOf(slug);
+    document.getElementById('p-name').textContent = plain(slug);
+    document.getElementById('p-num').textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0');
+    document.getElementById('p-title').innerHTML = p.title.replace(' <em>', '<br><em>');
+    document.getElementById('p-tags').innerHTML = p.tags.map(t => `<span>${t}</span>`).join('');
+    document.getElementById('p-tags').style.display = p.tags.length ? '' : 'none';
+    const collab = document.getElementById('p-collab');
+    const credits = p.credits || (p.collab || []).map(n => ['Collaborator', n]);
+    collab.innerHTML = credits.map(([role, name, url]) =>
+      `<span>${role}</span><div class="p-credit">${url ? `<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>` : name}</div>`).join('');
+    collab.style.display = credits.length ? '' : 'none';
+    document.getElementById('p-desc').innerHTML = p.desc;
+    const links = document.getElementById('p-links');
+    links.innerHTML = (p.links || []).map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t} ↗</a></li>`).join('');
+    links.style.display = (p.links || []).length ? '' : 'none';
+    const nextSlug = order[(idx + 1) % order.length];
+    const nb = document.getElementById('p-next');
+    nb.textContent = 'Next project: ' + plain(nextSlug) + '  →';
+    nb.onclick = () => switchProject(nextSlug);
+
+    gal.innerHTML = '';
+    const list = mediaFor(slug, tileIdx);
+    const photos = list.filter(src => !/\.(mp4|stl|glb)$/.test(src) && !src.startsWith('yt:'));
+    list.forEach(src => {
+      let el;
+      if (src.startsWith('yt:')) {
+        el = document.createElement('iframe');
+        el.className = 'yt';
+        el.src = 'https://www.youtube-nocookie.com/embed/' + src.slice(3) + '?rel=0';
+        el.title = plain(slug) + ' video';
+        el.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        el.allowFullscreen = true; el.loading = 'lazy';
+      } else if (/\.(stl|glb)$/.test(src)) {
+        el = document.createElement('div');
+        el.className = 'stl-view';
+        el.innerHTML = '<span>3D model · drag to rotate</span>';
+        initSTL(el, src);
+      } else if (src.endsWith('.mp4')) {
+        el = document.createElement('video');
+        Object.assign(el, { src, autoplay: true, muted: true, loop: true, playsInline: true, controls: true });
+      } else {
+        el = document.createElement('img');
+        el.src = src; el.alt = plain(slug);
+        el.addEventListener('click', () => openViewer(photos, photos.indexOf(src)));
+      }
+      gal.appendChild(el);
+    });
+    pane.scrollTop = 0;
+  }
+
+  async function initSTL(el, src) {
+    try {
+      const THREE = await import('three');
+      const { STLLoader } = await import('three/addons/loaders/STLLoader.js');
+      const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      el.prepend(renderer.domElement);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, 4 / 3, 0.1, 1000);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xbdbdb8, 2.2));
+      const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 5); scene.add(key);
+      const rim = new THREE.DirectionalLight(0xffffff, 0.8); rim.position.set(-4, 2, -3); scene.add(rim);
+      let r;
+      if (src.endsWith('.glb')) {
+        const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+        const obj = (await new GLTFLoader().loadAsync(src + '?v=1128b')).scene;
+        const holder = new THREE.Group(); holder.add(obj); holder.rotation.x = -Math.PI / 2; holder.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(holder), c = box.getCenter(new THREE.Vector3());
+        holder.position.sub(c); r = box.getBoundingSphere(new THREE.Sphere()).radius;
+        if (/lost-toy/.test(src)) {
+          const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+          scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+          scene.environmentIntensity = 0.35;
+        }
+        obj.traverse(m => {
+          if (m.isMesh && m.material.transparent) { m.material.depthWrite = false; m.material.side = THREE.FrontSide; m.renderOrder = 2; }
+          if (m.isLine) { m.material = new THREE.LineBasicMaterial({ color: 0x9a9a9a, transparent: true, opacity: 0.55, depthWrite: false }); m.renderOrder = 3; }
+        });
+        scene.add(holder);
+      } else {
+        const geo = new STLLoader().parse(await (await fetch(src)).arrayBuffer());
+        geo.computeVertexNormals(); geo.center(); geo.rotateX(-Math.PI / 2);
+        geo.computeBoundingSphere();
+        r = geo.boundingSphere.radius;
+        scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf2f1ec, roughness: 0.55, metalness: 0.05 })));
+      }
+      if (/building/.test(src)) camera.position.set(r * 0.9, r * 2.3, r * 1.4); else if (/keyboard-redesign|lost-toy/.test(src)) camera.position.set(r * 1.45, r * 1.25, r * 2.1); else camera.position.set(r * 1.6, r * 0.9, r * 2.4);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.6; controls.enablePan = false;
+      controls.minDistance = r * 1.4; controls.maxDistance = r * 6;
+      const size = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+      size(); addEventListener('resize', size);
+      (function loop() {
+        if (!el.isConnected) { renderer.dispose(); removeEventListener('resize', size); return; }
+        controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop);
+      })();
+    } catch (err) {
+      el.querySelector('span').textContent = '3D model could not load';
+    }
+  }
+
+  function revealInfo(delay) {
+    pane.querySelectorAll('.p-reveal').forEach((el, k) => {
+      el.classList.remove('in');
+      setTimeout(() => el.classList.add('in'), delay + k * 70);
+    });
+  }
+
+  function scatter(fromIdx, away) {
+    const c = lis[fromIdx].getBoundingClientRect();
+    const cx = c.left + c.width / 2, cy = c.top + c.height / 2;
+    const push = Math.max(innerWidth, innerHeight) * 0.9;
+    lis.forEach((li, i) => {
+      if (i === fromIdx) return;
+      const r = li.getBoundingClientRect();
+      let dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy;
+      const d = Math.hypot(dx, dy) || 1;
+      dx /= d; dy /= d;
+      li.classList.remove('pending', 'rise');
+      li.style.transition = `transform .75s var(--ease) ${Math.round(d / 9)}ms, opacity .6s ease ${Math.round(d / 9)}ms`;
+      if (away) {
+        li.style.transform = `translate(${dx * push}px, ${dy * push}px) rotate(${dx * 8}deg) scale(.85)`;
+        li.style.opacity = '0';
+      } else {
+        li.style.transform = '';
+        li.style.opacity = '';
+      }
+    });
+  }
+
+  function fly(fromRect, toRect, src, pos, duration) {
+    const img = document.createElement('img');
+    img.className = 'flyer';
+    img.src = src;
+    if (pos) img.style.objectPosition = pos;
+    Object.assign(img.style, { left: fromRect.left + 'px', top: fromRect.top + 'px', width: fromRect.width + 'px', height: fromRect.height + 'px' });
+    document.body.appendChild(img);
+    const a = img.animate([
+      { left: fromRect.left + 'px', top: fromRect.top + 'px', width: fromRect.width + 'px', height: fromRect.height + 'px' },
+      { left: toRect.left + 'px',   top: toRect.top + 'px',   width: toRect.width + 'px',   height: toRect.height + 'px' }
+    ], { duration, easing: 'cubic-bezier(.7,0,.25,1)', fill: 'forwards' });
+    return a.finished.then(() => img);
+  }
+
+  function waitImg(img) {
+    if (img.tagName !== 'IMG') return new Promise(r => requestAnimationFrame(() => r()));
+    return img.complete && img.naturalWidth ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; });
+  }
+
+  /* lopapeysa in the header lifts up out of the way when a project opens, drops back on close */
+  const loomSlot = document.getElementById('loom-slot');
+  let loomUp = null;
+  function loomLift(up) {
+    if (up) {
+      const r = loomSlot.getBoundingClientRect();
+      if (reduce || r.bottom <= 0) return;
+      const lift = r.bottom + 60;
+      loomSlot.style.zIndex = 60; loomSlot.style.mixBlendMode = 'multiply';
+      loomUp = loomSlot.animate([{ transform: 'none' }, { transform: `translateY(${-lift}px)` }],
+        { duration: 650, easing: 'cubic-bezier(.55,0,.8,.3)', fill: 'forwards' });
+      loomUp.lift = lift;
+    } else if (loomUp) {
+      const lift = loomUp.lift;
+      loomUp.cancel(); loomUp = null;
+      loomSlot.animate([{ transform: `translateY(${-lift}px)` }, { transform: 'none' }],
+        { duration: 800, easing: 'cubic-bezier(.2,.9,.3,1.08)' })
+        .finished.then(() => { if (!loomUp) { loomSlot.style.zIndex = ''; loomSlot.style.mixBlendMode = ''; } });
+    }
+  }
+
+  async function openProject(slug, tileIdx, animate) {
+    if (busy || current) return;
+    busy = true;
+    if (tileIdx == null) tileIdx = tiles.findIndex(t => t[1] === slug);
+    current = { slug, tile: tileIdx };
+    if (animate) history.pushState({ slug }, '', '#' + slug);
+    document.body.classList.add('locked');
+    fill(slug, tileIdx);
+    pane.classList.add('open');
+
+    if (!animate || reduce) {
+      pane.style.opacity = '1';
+      lis.forEach((li, i) => li.style.opacity = '0');
+      revealInfo(0);
+      busy = false;
+      return;
+    }
+
+    const tile = lis[tileIdx];
+    const from = tile.getBoundingClientRect();
+    const target = gal.firstElementChild;
+    target.style.visibility = 'hidden';
+    await waitImg(target);
+    const to = target.getBoundingClientRect();
+
+    scatter(tileIdx, true);
+    loomLift(true);
+    tile.style.opacity = '0';
+    pane.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: 250, easing: 'ease', fill: 'forwards' });
+    revealInfo(650);
+    const flyer = await fly(from, to, tiles[tileIdx] && 'images/' + tiles[tileIdx][0], tilePos[tiles[tileIdx][0]], 850);
+    target.style.visibility = '';
+    flyer.remove();
+    pane.style.opacity = '1';
+    pane.getAnimations().forEach(a => a.cancel());
+    busy = false;
+  }
+
+  async function closeProject(fromHistory) {
+    if (busy || !current) return;
+    busy = true;
+    const { tile: tileIdx } = current;
+    current = null;
+    if (!fromHistory && location.hash) history.pushState({}, '', location.pathname + location.search);
+
+    const target = gal.firstElementChild;
+    const tile = lis[tileIdx];
+    // put this project's square back in its slot (hidden) so we can fly to it
+    tile.style.transition = 'none';
+    tile.style.transform = '';
+    tile.style.opacity = '0';
+    void tile.offsetWidth;
+    const to = tile.getBoundingClientRect();
+    const fromVisible = target && target.getBoundingClientRect().bottom > 0 && !reduce;
+
+    pane.querySelectorAll('.p-reveal').forEach(el => el.classList.remove('in'));
+    loomLift(false);
+    let flight = Promise.resolve(null);
+    if (fromVisible) {
+      const from = target.getBoundingClientRect();
+      target.style.visibility = 'hidden';
+      flight = fly(from, to, (target.tagName === 'IMG' && target.src) || 'images/' + tiles[tileIdx][0], target.tagName === 'IMG' ? null : tilePos[tiles[tileIdx][0]], 750);
+    }
+    await pane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: 'ease', fill: 'forwards' }).finished;
+    pane.classList.remove('open');
+    pane.style.opacity = '0';
+    pane.getAnimations().forEach(a => a.cancel());
+    document.body.classList.remove('locked');
+
+    // bring the other squares back
+    scatter(tileIdx, false);
+    const flyer = await flight;
+    if (!fromVisible) tile.style.transition = 'opacity .5s ease';
+    tile.style.opacity = '';
+    if (flyer) flyer.remove();
+    lis.forEach(li => { if (!li.style.transform) li.style.opacity = ''; });
+    setTimeout(() => lis.forEach(li => { li.style.transition = ''; }), 1600);
+    busy = false;
+  }
+
+  function switchProject(slug) {
+    if (!current) return;
+    const tileIdx = tiles.findIndex(t => t[1] === slug);
+    current = { slug, tile: tileIdx };
+    history.replaceState({ slug }, '', '#' + slug);
+    gal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished.then(() => {
+      fill(slug, tileIdx);
+      gal.getAnimations().forEach(a => a.cancel());
+      gal.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease' });
+      revealInfo(0);
+    });
+  }
+
+  document.getElementById('p-close').addEventListener('click', () => closeProject(false));
+  addEventListener('popstate', () => {
+    const slug = location.hash.slice(1);
+    if (projects[slug]) {
+      if (current) switchProject(slug); else openProject(slug, null, false);
+    } else if (current) closeProject(true);
+  });
+  if (projects[location.hash.slice(1)]) openProject(location.hash.slice(1), null, false);
+
+
+  /* ---------- Resume page ---------- */
+  const rPane = document.getElementById('resume');
+  let resumeOpen = false;
+  function openResume(push) {
+    if (resumeOpen) return;
+    resumeOpen = true;
+    if (push) history.pushState({ resume: true }, '', '#resume');
+    document.body.classList.add('locked');
+    rPane.scrollTop = 0;
+    rPane.classList.add('open');
+    rPane.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 0 : 450, easing: 'ease', fill: 'forwards' });
+    rPane.querySelectorAll('.p-reveal').forEach((el, k) => {
+      el.classList.remove('in');
+      setTimeout(() => el.classList.add('in'), reduce ? 0 : 150 + Math.min(k, 16) * 45);
+    });
+  }
+  async function closeResume(fromHistory) {
+    if (!resumeOpen) return;
+    resumeOpen = false;
+    if (!fromHistory && location.hash) history.pushState({}, '', location.pathname + location.search);
+    await rPane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 0 : 350, easing: 'ease', fill: 'forwards' }).finished;
+    rPane.classList.remove('open');
+    rPane.getAnimations().forEach(a => a.cancel());
+    if (!current) document.body.classList.remove('locked');
+  }
+  document.getElementById('resume-link').addEventListener('click', e => { e.preventDefault(); openResume(true); });
+  document.getElementById('r-close').addEventListener('click', () => closeResume(false));
+  addEventListener('popstate', () => {
+    if (location.hash === '#resume') openResume(false); else if (resumeOpen) closeResume(true);
+  });
+  if (location.hash === '#resume') openResume(false);
+
+  /* ---------- Click-to-enlarge viewer ---------- */
+  const dlg = document.getElementById('viewer');
+  const big = document.getElementById('viewer-img');
+  const count = document.getElementById('count');
+  let vList = [], vi = 0;
+  const pad = n => String(n).padStart(2, '0');
+  function show(n) {
+    vi = (n + vList.length) % vList.length;
+    big.src = vList[vi];
+    count.textContent = pad(vi + 1) + ' / ' + pad(vList.length);
+  }
+  function openViewer(list, n) { vList = list; show(n); dlg.showModal(); }
+  dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+  dlg.querySelector('.prev').addEventListener('click', () => show(vi - 1));
+  dlg.querySelector('.next').addEventListener('click', () => show(vi + 1));
+  dlg.addEventListener('click', e => { if (e.target.classList.contains('viewer')) dlg.close(); });
+  document.addEventListener('keydown', e => {
+    if (dlg.open) {
+      if (e.key === 'ArrowLeft') show(vi - 1);
+      if (e.key === 'ArrowRight') show(vi + 1);
+    } else if (resumeOpen && e.key === 'Escape') closeResume(false);
+    else if (current && e.key === 'Escape') closeProject(false);
+  });
+  </script>
+</body>
+</html>
