@@ -927,8 +927,7 @@
     const wrap = document.getElementById('loom-wrap'), vid = document.getElementById('loom');
     if (!wrap || !vid) return;
     let cv = null, g = null, raf = 0, waves = [], clicks = [], danceUntil = 0, confetti = null;
-    const N = 96;                                       // vertical slices
-    const poster = new Image(); poster.src = vid.poster;
+        const poster = new Image(); poster.src = vid.poster;
     // draw whatever is on screen: the resting video frame, or the poster if the video hasn't been seeked to it
     const pic = () => (vid.currentTime > 1 && vid.readyState >= 2) ? [vid, vid.videoWidth, vid.videoHeight] : [poster, poster.naturalWidth, poster.naturalHeight];
     const setup = () => {
@@ -943,37 +942,40 @@
       const sw = cv.width / s, sh = cv.height / s;
       return { img, sx: (vw - sw) / 2, sy: (vh - sh) * 0.46, sw, sh };
     };
+    // find the separate pieces: runs of columns that contain dark pixels
+    let pieces = [], piecesKey = '';
+    const findPieces = (img, sx, sy, sw, sh) => {
+      const W = cv.width, H = cv.height, key = W + 'x' + H;
+      if (key === piecesKey) return; piecesKey = key;
+      const t = document.createElement('canvas'); t.width = W; t.height = H; const tg = t.getContext('2d');
+      tg.fillStyle = '#fff'; tg.fillRect(0, 0, W, H); tg.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+      const d = tg.getImageData(0, 0, W, H).data; pieces = []; let start = -1;
+      for (let x = 0; x <= W; x++) {
+        let dark = 0; if (x < W) for (let y = 0; y < H; y += 2) if (d[(y * W + x) * 4] < 215) dark++;
+        if (dark > 2 && start < 0) start = x;
+        if (dark <= 2 && start >= 0) { if (x - start > 4) pieces.push([Math.max(0, start - 1), Math.min(W, x + 1)]); start = -1; }
+      }
+    };
     const frame = now => {
       const W = cv.width, H = cv.height, { img, sx, sy, sw, sh } = src();
+      findPieces(img, sx, sy, sw, sh);
       const dancing = now < danceUntil;
-      waves = waves.filter(w => now - w.t0 < 1800);
+      waves = waves.filter(w => now - w.t0 < 400 + pieces.length * 90);
       g.globalCompositeOperation = 'source-over'; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-      const cw = W / N, scw = sw / N;
-      for (let i = 0; i < N; i++) {
-        const cx = (i + 0.5) * cw; let dy = 0;
-        for (const w of waves) {
-          const t = (now - w.t0) / 1000, front = t * W * 1.3, sig = W * 0.055;
-          const d = Math.abs(cx - w.x) - front;
-          dy -= H * 0.16 * Math.exp(-(d * d) / (2 * sig * sig)) * Math.exp(-t * 2.2);
+      g.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+      const kx = sw / W;
+      pieces.forEach(([x0, x1], i) => {
+        let dy = 0, hue = null, a = 0;
+        for (const w of waves) {                       // one piece at a time, outward from the click
+          const p = (now - w.t0 - w.order[i] * 90) / 380;
+          if (p > 0 && p < 1) { const b = Math.sin(Math.PI * p); dy = Math.min(dy, -H * 0.12 * b); hue = w.order[i] * 36 % 360; a = Math.max(a, b); }
         }
-        if (dancing) dy -= Math.abs(Math.sin(now / 160 + i * 0.22)) * H * 0.09 + Math.sin(now / 90 + i * 0.6) * H * 0.015;
-        g.drawImage(img, sx + i * scw, sy, scw, sh, i * cw, dy, cw + 1, H);
-      }
-      // rainbow only shows up on the dark shapes ('lighter' leaves the white alone)
-      g.globalCompositeOperation = 'lighter';
-      for (const w of waves) {
-        const t = (now - w.t0) / 1000, front = t * W * 1.3, a = Math.exp(-t * 1.6), band = W * 0.16;
-        [w.x + front, w.x - front].forEach((x, k) => {
-          const gr = g.createLinearGradient(x - band, 0, x + band, 0);
-          for (let j = 0; j <= 6; j++) gr.addColorStop(j / 6, `hsla(${(k ? 360 - j * 60 : j * 60)},100%,55%,${(j === 0 || j === 6 ? 0 : a)})`);
-          g.fillStyle = gr; g.fillRect(x - band, 0, band * 2, H);
-        });
-      }
-      if (dancing) {
-        const gr = g.createLinearGradient(0, 0, W, 0), sh0 = (now / 6) % 360;
-        for (let j = 0; j <= 8; j++) gr.addColorStop(j / 8, `hsla(${(sh0 + j * 45) % 360},100%,55%,0.95)`);
-        g.fillStyle = gr; g.fillRect(0, 0, W, H);
-      }
+        if (dancing) { const b = Math.abs(Math.sin(now / 170 + i * 0.7)); dy = -H * 0.1 * b; hue = (now / 4 + i * 36) % 360; a = 1; }
+        if (!dy && !a) return;
+        g.globalCompositeOperation = 'source-over'; g.fillStyle = '#fff'; g.fillRect(x0, 0, x1 - x0, H);
+        g.drawImage(img, sx + x0 * kx, sy, (x1 - x0) * kx, sh, x0, dy, x1 - x0, H);
+        if (hue !== null) { g.globalCompositeOperation = 'lighter'; g.fillStyle = `hsla(${hue},100%,52%,${Math.min(1, a * 1.4)})`; g.fillRect(x0, 0, x1 - x0, H); }
+      });
       if (waves.length || dancing) raf = requestAnimationFrame(frame);
       else { raf = 0; cv.style.display = 'none'; vid.style.visibility = ''; }
     };
@@ -1009,7 +1011,11 @@
       if (!cv) setup();
       size();
       const r = wrap.getBoundingClientRect(), now = performance.now();
-      waves.push({ x: (e.clientX - r.left) / r.width * cv.width, t0: now });
+      const { img, sx, sy, sw, sh } = src(); findPieces(img, sx, sy, sw, sh);
+      const x = (e.clientX - r.left) / r.width * cv.width;
+      const byDist = pieces.map((pc, i) => [Math.abs((pc[0] + pc[1]) / 2 - x), i]).sort((a, b) => a[0] - b[0]);
+      const order = []; byDist.forEach(([, i], k) => order[i] = k);
+      waves.push({ t0: now, order });
       clicks = clicks.filter(t => now - t < 1600); clicks.push(now);
       if (clicks.length >= 4 && now > danceUntil) { danceUntil = now + 10000; clicks = []; rainConfetti(10000); }
       run();
