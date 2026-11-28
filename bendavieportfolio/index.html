@@ -831,11 +831,11 @@
     // name flashes in beside the first stitch like the GIF, then the stitch fills in over it
     const [nBen, nDes] = document.querySelectorAll('#loom-name span');
     const set = (b, d) => { nBen.classList.toggle('on', !!b); nDes.classList.toggle('on', !!d); };
-    const FLASH = [[0, 0, 1], [110, 1, 0], [220, 1, 1], [330, 0, 0], [440, 1, 1]];   // ms, BEN DAVIE, DES.
+    const FLASH = [[0, 1, 0], [110, 0, 1], [220, 1, 1], [330, 0, 0], [440, 1, 1]];   // ms, BEN DAVIE, DES.
     let flashed = false, hidden = false;
     const showName = t => {
       if (t >= 4.6) { if (!hidden) { hidden = true; set(0, 0); } return; }
-      if (t >= 2.15 && !flashed) { flashed = true; FLASH.forEach(([ms, b, d]) => setTimeout(() => { if (!hidden) set(b, d); }, ms)); }
+      if (t >= 1.6 && !flashed) { flashed = true; FLASH.forEach(([ms, b, d]) => setTimeout(() => { if (!hidden) set(b, d); }, ms)); }
     };
     const watch = () => {
       if (done) return;
