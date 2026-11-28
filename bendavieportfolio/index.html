@@ -798,7 +798,7 @@
     const put = r => Object.assign(wrap.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
     wrap.classList.add('flying'); put(box());
     const onResize = () => put(box()); addEventListener('resize', onResize);
-    vid.playbackRate = 2.5;
+    vid.playbackRate = 2;
     vid.play().catch(() => finish());
     let done = false;
     const finish = () => {
@@ -817,8 +817,14 @@
         document.body.classList.remove('intro-on'); intro.remove(); settled();
       };
     };
-    vid.addEventListener('timeupdate', function t() { if (vid.currentTime >= ROW) { vid.removeEventListener('timeupdate', t); finish(); } });
-    setTimeout(finish, 8000);
+    // watch every frame so it stops right on the row instead of overshooting
+    const watch = () => {
+      if (done) return;
+      if (vid.currentTime >= ROW - 0.03) { finish(); return; }
+      if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(watch); else requestAnimationFrame(watch);
+    };
+    watch();
+    setTimeout(finish, 9000);
     setTimeout(() => ['click', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, finish, { passive: true })), 300);
   })();
 
