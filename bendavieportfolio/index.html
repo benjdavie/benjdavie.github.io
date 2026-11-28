@@ -869,7 +869,7 @@
     // any other 3D models stay where they were further down
     // a project can set its own hero, which goes above everything
     const hero = projects[slug].hero ? [projects[slug].hero] : [];
-    const media = projects[slug].media;
+    const media = projects[slug].media.filter(m => !hero.includes(m));
     const lead = [...media.filter(isVideo), media.find(isModel)].filter(Boolean);
     return [...hero, ...own.map(o => o[1]), ...lead, ...media.filter(m => !lead.includes(m))];
   }

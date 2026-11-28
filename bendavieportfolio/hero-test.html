@@ -602,6 +602,7 @@
       title: 'Plus <em>Money</em>',
       collab: ['Sam Linsei'],
       tags: ['Apparel Design', 'Film', 'Merch'],
+      tileStatic: true,
       hero: P+'plus-money-goldrush.mp4', heroPoster: P+'plus-money-goldrush-poster.jpg',
       links: [['Plus Money · Official film site', 'https://plusmoneyfilm.com/']],
       desc: 'Baseball jersey design for the indie film <i>Plus Money</i>, from the moodboard and early sketches to the Gold Rush script logo and the finished uniforms.',
@@ -630,6 +631,7 @@
     'lost-toy-speaker': {
       title: 'Lost Toy <em>Speaker</em>',
       tags: ['Industrial Design', 'Manufacturing Methods', 'Audio', 'CMF'],
+      hero: P+'lost-toy-speaker.mp4',
       desc: 'When I was about six, I dropped a small toy into an open speaker in my dad’s office, and from then on it rattled every time music played. Lost Toy turns that memory into a playful, practical speaker: the lost toy bouncing around inside is replaced with audio-reactive ferrofluid, driven by an electromagnet and LEDs behind treated glass, in a clear plastic case with a left-to-right volume control.',
       links: [
         ['Full presentation (PDF)', P+'lost-toy-speaker.pdf'],
@@ -739,16 +741,16 @@
 
   /* The grid, in order. Each square opens its project. */
   const tiles = [
-    ['01-mask.jpg',               'angel-tech',          'White sculpted helmet with an iridescent visor'],
+    ['07-chain-bag.jpg',          'elevator-carryall',   'Elevator Carryall, a translucent bag with an orange top and white chain strap'],
     ['02-duffel-bag.jpg',         'the-grit',            'Black Grit duffel bag with merch and patches'],
-    ['03-baseball-team.jpg',      'plus-money',          'Baseball team wearing the Gold Rush jerseys designed for Plus Money'],
-    ['04-controller.jpg',         'keyboard-redesign',   'Black keyboard with green pads and a thumbwheel'],
+    ['01-mask.jpg',               'angel-tech',          'White sculpted helmet with an iridescent visor'],
+    ['10-string-installation.jpg','shaped-by-water',     'String-and-light installation filling a warehouse'],
     ['05-sticker-book.jpg',       'auxo',                'Sticker-covered AUXO. CD package on ivy leaves'],
     ['06-fog-installation.jpg',   'design-clinic',       'Figure in a white suit walking through the Design Clinic installation'],
-    ['07-chain-bag.jpg',          'elevator-carryall',   'Elevator Carryall, a translucent bag with an orange top and white chain strap'],
+    ['03-baseball-team.jpg',      'plus-money',          'Baseball team wearing the Gold Rush jerseys designed for Plus Money'],
     ['17-speaker.jpg',            'lost-toy-speaker',    'Lost Toy speaker render with a clear case and ferrofluid window'],
     ['14-lamp.jpg',               'desk-lamp',           'Sego Lily Lamp, a white petal-shaped lamp on a steel arm and oak base, casting a sunset glow'],
-    ['10-string-installation.jpg','shaped-by-water',     'String-and-light installation filling a warehouse'],
+    ['04-controller.jpg',         'keyboard-redesign',   'Black keyboard with green pads and a thumbwheel'],
     ['08-handheld-device.jpg',    'pojilnir',            'Pöjilnir light cannon, a gray and blue projector holster on a clear stand'],
     ['09-cd-sculpture.jpg',       'deep-map',            'Deep Map Sound Journey, a layered acrylic sculpture with CDs and leaf prints'],
     ['11-backpack.jpg',           'kyote-flowstate',   'Kyote Flowstate Bag, a white paper backpack prototype'],
@@ -774,7 +776,7 @@
     if (tilePos[file]) li.querySelector('img').style.objectPosition = tilePos[file];
     // TEST: the project's first video or 3D model plays right in the tile
     const pj = projects[slug];
-    const lead = (pj.hero && isVideo(pj.hero)) ? pj.hero : pj.media.find(m => isVideo(m) || isModel(m));
+    const lead = pj.tileStatic ? null : (pj.hero && isVideo(pj.hero)) ? pj.hero : pj.media.find(m => isVideo(m) || isModel(m));
     if (lead) {
       const btn = li.querySelector('button');
       let el;
@@ -907,7 +909,7 @@
     // any other 3D models stay where they were further down
     // a project can set its own hero, which goes above everything
     const hero = projects[slug].hero ? [projects[slug].hero] : [];
-    const media = projects[slug].media;
+    const media = projects[slug].media.filter(m => !hero.includes(m));
     const lead = [...media.filter(isVideo), media.find(isModel)].filter(Boolean);
     return [...hero, ...own.map(o => o[1]), ...lead, ...media.filter(m => !lead.includes(m))];
   }
