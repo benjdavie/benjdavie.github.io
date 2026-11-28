@@ -640,7 +640,7 @@
         ['Article · CAP Utah', 'https://www.cap.utah.edu/mdd/shaped-by-water-a-salt-lake-immersive-'],
         ['Building model (.stl)', 'images/projects/shaped-by-water-building.stl']
       ],
-      media: [P+'shaped-by-water-poster.jpg', P+'shaped-by-water.jpg', P+'shaped-by-water-building.stl', P+'shaped-by-water-scuba.mp4', P+'shaped-by-water-crew.jpg', P+'shaped-by-water-clip.mp4', P+'shaped-by-water-reflection-1.jpg', P+'shaped-by-water-reflection-2.jpg', P+'shaped-by-water-reflection-3.jpg', P+'shaped-by-water-2.jpg', P+'shaped-by-water-3.jpg', P+'shaped-by-water-4.jpg', P+'shaped-by-water-5.jpg']
+      media: ['yt:7R25iKBQ2ek&start=27', P+'shaped-by-water-poster.jpg', P+'shaped-by-water.jpg', P+'shaped-by-water-building.stl', P+'shaped-by-water-scuba.mp4', P+'shaped-by-water-crew.jpg', P+'shaped-by-water-clip.mp4', P+'shaped-by-water-reflection-1.jpg', P+'shaped-by-water-reflection-2.jpg', P+'shaped-by-water-reflection-3.jpg', P+'shaped-by-water-2.jpg', P+'shaped-by-water-3.jpg', P+'shaped-by-water-4.jpg', P+'shaped-by-water-5.jpg']
     },
     'stone-chords': {
       title: 'Stone <em>Chords</em>',
@@ -899,7 +899,8 @@
       if (src.startsWith('yt:')) {
         el = document.createElement('iframe');
         el.className = 'yt';
-        el.src = 'https://www.youtube-nocookie.com/embed/' + src.slice(3) + '?rel=0';
+        const [ytId, ...ytOpts] = src.slice(3).split('&');
+        el.src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0' + ytOpts.map(o => '&' + o).join('');
         el.title = plain(slug) + ' video';
         el.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
         el.allowFullscreen = true; el.loading = 'lazy';
