@@ -966,6 +966,97 @@
     pane.scrollTop = 0;
   }
 
+  /* Sego Lily Lamp: the shade model + oak board, base, steel arm and the sunset light it throws */
+  async function buildLamp(THREE, scene, renderer, src, STLLoader) {
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    scene.traverse(o => { if (o.isLight) o.intensity *= 0.85; });
+    const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+    const lamp = new THREE.Group();
+
+    // oak board
+    const oak = tex(1024, 512, (g, w, h) => {
+      g.fillStyle = '#cda57d'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 160; i++) {
+        const y = Math.random() * h, a = Math.random() * 0.16 + 0.04, amp = Math.random() * 5, f = Math.random() * 0.01 + 0.002, ph = Math.random() * 6;
+        g.strokeStyle = Math.random() < 0.7 ? `rgba(125,82,45,${a})` : `rgba(255,236,208,${a})`;
+        g.lineWidth = Math.random() * 2 + 0.5; g.beginPath();
+        for (let x = 0; x <= w; x += 8) { const yy = y + Math.sin(x * f + ph) * amp; x ? g.lineTo(x, yy) : g.moveTo(x, yy); }
+        g.stroke();
+      }
+    });
+    const BW = 660, BD = 320, BT = 30;
+    const board = new THREE.Mesh(new THREE.BoxGeometry(BW, BT, BD), new THREE.MeshStandardMaterial({ map: oak, roughness: 0.7 }));
+    board.position.y = -BT / 2; board.castShadow = board.receiveShadow = true; lamp.add(board);
+
+    // white printed base block (square front, rounded back corner) with stepped collar
+    const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
+    const bw = 230, bd = 190, bh = 139, R = 95, BX = 165, BZ = -50;
+    const sh = new THREE.Shape();
+    sh.moveTo(-bw / 2, -bd / 2); sh.lineTo(bw / 2 - R, -bd / 2); sh.quadraticCurveTo(bw / 2, -bd / 2, bw / 2, -bd / 2 + R);
+    sh.lineTo(bw / 2, bd / 2); sh.lineTo(-bw / 2, bd / 2); sh.closePath();
+    const block = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: bh, bevelEnabled: true, bevelSize: 2, bevelThickness: 2, bevelSegments: 2, curveSegments: 32 }), white);
+    block.rotation.x = -Math.PI / 2; block.position.set(BX, 0, BZ); block.castShadow = block.receiveShadow = true; lamp.add(block);
+    const RX = BX + 25, RZ = BZ - 10;
+    [[58, 12, bh + 6], [38, 12, bh + 18]].forEach(([rad, h, y]) => {
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, h, 48), white);
+      c.position.set(RX, y, RZ); c.castShadow = c.receiveShadow = true; lamp.add(c);
+    });
+
+    // shade
+    const geo = new STLLoader().parse(await (await fetch(src)).arrayBuffer());
+    geo.rotateX(-Math.PI / 2); geo.computeBoundingBox();
+    const pos = geo.attributes.position, top = geo.boundingBox.max.y;
+    let hx = 0, hz = 0, n = 0;
+    for (let i = 0; i < pos.count; i++) if (pos.getY(i) > top - 6) { hx += pos.getX(i); hz += pos.getZ(i); n++; }
+    hx /= n; hz /= n;
+    const SX = -102, SZ = RZ + 10, LIFT = 22 - geo.boundingBox.min.y;
+    geo.translate(SX - hx, LIFT, SZ - hz); geo.computeVertexNormals();
+    const shadeTop = top + LIFT;
+    const shade = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf7f5f0, roughness: 0.8, side: THREE.DoubleSide, emissive: 0xffe6cc, emissiveIntensity: 0.14 }));
+    shade.castShadow = true; shade.receiveShadow = true; lamp.add(shade);
+
+    // bent rod: up out of the collar, across, and down into the shade
+    const RT = 462, k = 18, P = (x, y, z) => new THREE.Vector3(x, y, z);
+    const path = new THREE.CurvePath();
+    path.add(new THREE.LineCurve3(P(RX, bh + 20, RZ), P(RX, RT - k, RZ)));
+    path.add(new THREE.QuadraticBezierCurve3(P(RX, RT - k, RZ), P(RX, RT, RZ), P(RX - k, RT, RZ)));
+    path.add(new THREE.LineCurve3(P(RX - k, RT, RZ), P(SX + k, RT, SZ)));
+    path.add(new THREE.QuadraticBezierCurve3(P(SX + k, RT, SZ), P(SX, RT, SZ), P(SX, RT - k, SZ)));
+    path.add(new THREE.LineCurve3(P(SX, RT - k, SZ), P(SX, shadeTop - 4, SZ)));
+    const rod = new THREE.Mesh(new THREE.TubeGeometry(path, 240, 6.5, 16), white);
+    rod.castShadow = true; lamp.add(rod);
+
+    // clear acrylic diffuser + bulb glow inside the shade
+    const acr = new THREE.Mesh(new THREE.CylinderGeometry(46, 46, 70, 48, 1, true),
+      new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, roughness: 0.1, side: THREE.DoubleSide, depthWrite: false }));
+    acr.position.set(SX, 105, SZ); lamp.add(acr);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(14, 24, 16), new THREE.MeshBasicMaterial({ color: 0xfff3dd }));
+    bulb.position.set(SX, 150, SZ); lamp.add(bulb);
+    const glow = new THREE.PointLight(0xffd9b0, 1.6, 300, 0); glow.position.copy(bulb.position); lamp.add(glow);
+
+    // sunset light pool, projected down through the petals so they cast real shadows
+    const sunset = tex(512, 512, (g, w) => {
+      const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
+      gr.addColorStop(0, '#ff3fa8'); gr.addColorStop(0.3, '#ff7d8c'); gr.addColorStop(0.52, '#ffe14d');
+      gr.addColorStop(0.78, '#c8f5d8'); gr.addColorStop(0.92, '#7fd3ff'); gr.addColorStop(1, '#000');
+      g.fillStyle = gr; g.fillRect(0, 0, w, w);
+    });
+    const spot = new THREE.SpotLight(0xffffff, 7, 0, Math.PI / 2.9, 0.3, 0);
+    spot.map = sunset; spot.position.set(SX, 158, SZ); spot.target.position.set(SX - 10, 0, SZ + 110);
+    spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.camera.near = 10; spot.shadow.camera.far = 900; spot.shadow.bias = -0.0006;
+    lamp.add(spot, spot.target);
+
+    // frame the lamp, then add a soft floor under it so the light spills past the board
+    const box = new THREE.Box3().setFromObject(lamp), c = box.getCenter(new THREE.Vector3());
+    const r = box.getBoundingSphere(new THREE.Sphere()).radius;
+    const fade = tex(256, 256, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, '#fff'); gr.addColorStop(0.55, '#fff'); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
+    fade.colorSpace = THREE.NoColorSpace;
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(900, 64), new THREE.MeshStandardMaterial({ color: 0xebeae5, roughness: 1, transparent: true, alphaMap: fade, depthWrite: false }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -BT - 0.5; floor.receiveShadow = true; lamp.add(floor);
+    lamp.position.sub(c); lamp.position.y += r * 0.08; scene.add(lamp);
+    return r;
+  }
+
   async function initSTL(el, src) {
     try {
       const THREE = await import('three');
@@ -996,6 +1087,9 @@
           if (m.isLine) { m.material = new THREE.LineBasicMaterial({ color: 0x9a9a9a, transparent: true, opacity: 0.55, depthWrite: false }); m.renderOrder = 3; }
         });
         scene.add(holder);
+      } else if (/sego-lily/.test(src)) {
+        r = await buildLamp(THREE, scene, renderer, src, STLLoader);
+        camera.far = r * 12; camera.near = r * 0.02;
       } else {
         const geo = new STLLoader().parse(await (await fetch(src)).arrayBuffer());
         geo.computeVertexNormals(); geo.center(); geo.rotateX(-Math.PI / 2);
@@ -1003,7 +1097,7 @@
         r = geo.boundingSphere.radius;
         scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf2f1ec, roughness: 0.55, metalness: 0.05 })));
       }
-      if (/building/.test(src)) camera.position.set(r * 0.9, r * 2.3, r * 1.4); else if (/keyboard-redesign|lost-toy/.test(src)) camera.position.set(r * 1.45, r * 1.25, r * 2.1); else camera.position.set(r * 1.6, r * 0.9, r * 2.4);
+      if (/sego-lily/.test(src)) camera.position.set(r * 0.55, r * 0.95, r * 2.35); else if (/building/.test(src)) camera.position.set(r * 0.9, r * 2.3, r * 1.4); else if (/keyboard-redesign|lost-toy/.test(src)) camera.position.set(r * 1.45, r * 1.25, r * 2.1); else camera.position.set(r * 1.6, r * 0.9, r * 2.4);
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.6; controls.enablePan = false;
       controls.minDistance = r * 1.4; controls.maxDistance = r * 6;
