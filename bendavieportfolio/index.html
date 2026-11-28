@@ -571,9 +571,10 @@
     },
     'keyboard-redesign': {
       title: 'Keyboard <em>Redesign</em>',
-      tags: ['Industrial Design', 'Hardware', 'UX'],
-      desc: 'A teardown and redesign of an existing keyboard with ADA accessibility at its core. I studied how the object works at a component level, then rebuilt it around an easily operable thumbwheel and an interface that works for a wider range of users.',
-      media: [P+'keyboard-redesign-2.jpg', P+'keyboard-redesign-3.jpg', P+'keyboard-redesign-4.jpg', P+'keyboard-redesign-5.jpg', P+'keyboard-redesign-6.jpg', P+'keyboard-redesign-7.jpg']
+      tags: ['Industrial Design', 'Hardware', 'Accessibility', 'DES 3515'],
+      desc: 'A teardown and redesign of a no-name compact electric keyboard, the kind you find in every thrift store. I took it apart down to the carbon membrane, mapped every component, and listed what held it back: a button layout that leaves blind users lost, membrane buttons you have to press two or three times, six AA batteries, keys too short to really play, a flimsy rattling case and a mic input that barely picks anything up. My redesign is built around the Slider Selectah, a spinning dial with pictographs that lets anyone feel their way to a sound, even without reading English. I added a built-in mic for field recordings, a dedicated drum pad for samples, USB charging, MIDI out to control anything on a laptop, spring-loaded key actions, longer keys and better materials. Drag the models below to see the redesign and the exploded teardown.',
+      links: [['Disassemble and Reassemble write-up (PDF)', P+'keyboard-redesign.pdf'], ['Redesign 3D model (.stl)', P+'keyboard-redesign.stl'], ['Exploded teardown model (.stl)', P+'keyboard-exploded.stl']],
+      media: [P+'keyboard-redesign-render.jpg', P+'keyboard-redesign.stl', P+'keyboard-redesign-exploded.jpg', P+'keyboard-exploded.stl', P+'keyboard-redesign-spec.jpg', P+'keyboard-redesign-2.jpg', P+'keyboard-redesign-3.jpg', P+'keyboard-redesign-4.jpg', P+'keyboard-redesign-5.jpg', P+'keyboard-redesign-6.jpg', P+'keyboard-redesign-7.jpg']
     },
     'shaped-by-water': {
       title: 'Shaped <em>by Water</em>',
@@ -789,7 +790,7 @@
       geo.computeBoundingSphere();
       const r = geo.boundingSphere.radius;
       scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf2f1ec, roughness: 0.55, metalness: 0.05 })));
-      if (/building/.test(src)) camera.position.set(r * 0.9, r * 2.3, r * 1.4); else camera.position.set(r * 1.6, r * 0.9, r * 2.4);
+      if (/building/.test(src)) camera.position.set(r * 0.9, r * 2.3, r * 1.4); else if (/keyboard-redesign/.test(src)) camera.position.set(r * 2.1, r * 1.3, r * 3.1); else camera.position.set(r * 1.6, r * 0.9, r * 2.4);
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.6; controls.enablePan = false;
       controls.minDistance = r * 1.4; controls.maxDistance = r * 6;
