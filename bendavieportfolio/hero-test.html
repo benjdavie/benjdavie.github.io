@@ -610,6 +610,7 @@
     'auxo': {
       title: 'AUXO. <em>Music Career</em>',
       tags: ['Music Production', 'Sound Design', 'Art Direction', 'Live Performance'],
+      tileZoom: 1.4,
       desc: 'A representation of my music career in AUXO., the Utah electronic duo I make with singer Austin Cannon. I produce the records, play the shows, and run the visual side of the project, including album artwork, merch, music videos and every release campaign.',
       links: [
         ['Localized: AUXO · SLUG Magazine', 'https://www.slugmag.com/music/interviews/localized/localized-auxo/'],
@@ -672,7 +673,7 @@
       title: 'Design <em>Clinic</em>',
       collab: ['Arwyn Wakefield'],
       tags: ['Installation', 'Wearables', 'Interaction', 'Speculative Design'],
-      tileZoom: 1.9,
+      tileZoom: 2.1,
       desc: 'An interactive clinic that diagnoses designers. Visitors are scanned, examined by doctors in hazmat suits and sent home with a signed diagnosis form and an AetherRx prescription for one of three invented conditions: Prolifexia, an anxiety about overproduction and the endless churn of consumer goods, Principum Displacement and Transitorius Complex. Each disease became a wearable piece, from a shattered mirror helmet to a dress and boots built from waste, shown in a lit display case beside the posters, a scanner wired to a live feed and the translucent Playgrounds walls.',
       media: ['yt:IXC7PCWWucU', P+'design-clinic-02.jpg', P+'design-clinic-03.jpg', P+'design-clinic-04.jpg', P+'design-clinic-05.jpg', P+'design-clinic-06.jpg', P+'design-clinic-07.jpg', P+'design-clinic-08.jpg', P+'design-clinic-09.jpg', P+'design-clinic-10.jpg', P+'design-clinic-11.jpg', P+'design-clinic-12.jpg', P+'design-clinic-13.jpg', P+'design-clinic-14.jpg', P+'design-clinic-15.jpg', P+'design-clinic-16.jpg', P+'design-clinic-17.jpg', P+'design-clinic-18.jpg']
     },
@@ -780,7 +781,7 @@
       if (lead.startsWith('yt:')) {
         const [id, ...ytOpts] = lead.slice(3).split('&');
         el = document.createElement('iframe');
-        el.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&rel=0${ytOpts.map(o => '&' + o).join('')}`;
+        el.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3&disablekb=1&fs=0&showinfo=0${ytOpts.map(o => '&' + o).join('')}`;
         el.allow = 'autoplay; encrypted-media'; el.tabIndex = -1; el.title = '';
       } else if (lead.endsWith('.mp4')) {
         el = document.createElement('video');
