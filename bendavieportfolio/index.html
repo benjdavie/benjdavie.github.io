@@ -108,12 +108,13 @@
     .loom-wrap { position: absolute; inset: 0; overflow: hidden; mix-blend-mode: multiply; }
     .loom-wrap video { width: 100%; height: 100%; object-fit: cover; object-position: center 46%; display: block; }
     .loom-name {
-      position: absolute; left: 58%; top: 52%;
-      font-family: var(--display); font-weight: 500; text-transform: uppercase;
-      font-size: calc(var(--m, 500px) * 0.032); line-height: 1.08; letter-spacing: 0.01em; color: var(--ink);
-      white-space: pre; opacity: 1; transition: opacity .35s ease;
+      position: absolute; left: 58%; top: 51.5%;
+      font-family: var(--display); font-weight: 400; text-transform: uppercase;
+      font-size: calc(var(--m, 500px) * 0.05); line-height: 1.04; letter-spacing: 0; color: var(--ink);
     }
-    .loom-name.out { opacity: 0; }
+    .loom-name span { display: block; visibility: hidden; }
+    .loom-name span.on { visibility: visible; }
+    .loom-wrap.flying video { position: relative; mix-blend-mode: multiply; }
     .loom-wrap:not(.flying) .loom-name { display: none; }
     #intro {
       position: fixed; inset: 0; z-index: 90; background: var(--bg);
@@ -432,8 +433,8 @@
     <span class="scroll">Scroll ↓</span>
     <div class="loom-slot" id="loom-slot" aria-hidden="true">
       <div class="loom-wrap" id="loom-wrap">
+        <div class="loom-name" id="loom-name" aria-hidden="true"><span>Ben Davie</span><span>Des.</span></div>
         <video id="loom" src="images/lopapeysa.mp4" poster="images/lopapeysa-poster.jpg" muted playsinline preload="auto"></video>
-        <div class="loom-name" id="loom-name" aria-hidden="true"></div>
       </div>
     </div>
   </header>
@@ -812,7 +813,7 @@
     let done = false;
     const finish = () => {
       if (done) return; done = true;
-      rest(); clearInterval(typer); document.getElementById('loom-name').classList.add('out');
+      rest(); showName(99);
       removeEventListener('resize', onResize);
       ['click', 'keydown', 'wheel', 'touchstart'].forEach(t => removeEventListener(t, finish));
       const from = wrap.getBoundingClientRect(), to = slot.getBoundingClientRect();
@@ -827,18 +828,18 @@
       };
     };
     // watch every frame so it stops right on the row instead of overshooting
-    // name types in beside the first stitch, then fades as the stitch fills in
-    const nameEl = document.getElementById('loom-name'), NAME = 'Ben Davie\nDesign';
-    let typed = 0, typer = null;
-    const typeName = () => {
-      if (typer) return;
-      typer = setInterval(() => { typed++; nameEl.textContent = NAME.slice(0, typed); if (typed >= NAME.length) clearInterval(typer); }, 38);
+    // name flashes in beside the first stitch like the GIF, then the stitch fills in over it
+    const [nBen, nDes] = document.querySelectorAll('#loom-name span');
+    const set = (b, d) => { nBen.classList.toggle('on', !!b); nDes.classList.toggle('on', !!d); };
+    const FLASH = [[0, 0, 1], [110, 1, 0], [220, 1, 1], [330, 0, 0], [440, 1, 1]];   // ms, BEN DAVIE, DES.
+    let flashed = false, hidden = false;
+    const showName = t => {
+      if (t >= 4.6) { if (!hidden) { hidden = true; set(0, 0); } return; }
+      if (t >= 2.15 && !flashed) { flashed = true; FLASH.forEach(([ms, b, d]) => setTimeout(() => { if (!hidden) set(b, d); }, ms)); }
     };
     const watch = () => {
       if (done) return;
-      const t = vid.currentTime;
-      if (t >= 1.5) typeName();
-      if (t >= 4.0) nameEl.classList.add('out');
+      showName(vid.currentTime);
       if (vid.currentTime >= ROW - 0.03) { finish(); return; }
       if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(watch); else requestAnimationFrame(watch);
     };
