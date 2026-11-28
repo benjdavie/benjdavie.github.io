@@ -422,6 +422,10 @@
     .grid button:hover .tile-media, .grid button:focus-visible .tile-media { transform: scale(1.04); }
     .grid button:hover iframe.tile-media { transform: none; }
     .grid .has-media > img { visibility: hidden; }
+    .motion-toggle { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+    .motion-toggle:hover, .motion-toggle[aria-pressed="true"] { color: var(--ink); }
+    body.less-motion .grid .tile-media { display: none; }
+    body.less-motion .grid .has-media > img { visibility: visible; }
   </style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <script>document.documentElement.classList.add('js');</script>
@@ -434,6 +438,7 @@
       <nav class="nav">
         <a href="#resume" id="resume-link">Resume</a>
         <a href="#contact">Contact</a>
+        <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false">Less motion</button>
       </nav>
     </div>
     <div class="hero">
@@ -822,6 +827,27 @@
   }, { threshold: 0.12 });
   let gridStarted = false;
   const startGrid = () => { if (gridStarted) return; gridStarted = true; lis.forEach(li => io.observe(li)); };
+
+
+  /* TEST: "Less motion" swaps the moving tiles back to still photos */
+  (() => {
+    const btn = document.getElementById('motion-toggle');
+    let saved = null; try { saved = localStorage.getItem('lessMotion'); } catch (e) {}
+    const set = on => {
+      document.body.classList.toggle('less-motion', on);
+      btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'More motion' : 'Less motion';
+      document.querySelectorAll('.grid .tile-media').forEach(el => {
+        if (el.tagName === 'VIDEO') on ? el.pause() : el.play().catch(() => {});
+        if (el.tagName === 'IFRAME') {
+          if (on && el.src) { el.dataset.src = el.src; el.removeAttribute('src'); }
+          else if (!on && el.dataset.src) el.src = el.dataset.src;
+        }
+      });
+      try { localStorage.setItem('lessMotion', on ? '1' : '0'); } catch (e) {}
+    };
+    btn.addEventListener('click', () => set(!document.body.classList.contains('less-motion')));
+    if (saved === '1' || (saved === null && reduce)) set(true);
+  })();
 
   /* ---------- Resume copy at the bottom of the page ---------- */
   (() => {
