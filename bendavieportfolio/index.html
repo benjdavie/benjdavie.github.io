@@ -174,6 +174,10 @@
       width: 100%; height: 100%; object-fit: cover; display: block;
       transition: transform .6s ease;
     }
+    /* video plays in the tile on hover */
+    .grid .hover-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+    .grid iframe.hover-media { width: 177.78%; left: -38.89%; }
+    .grid button.playing .hover-media { opacity: 1; }
     .grid button:hover img,
     .grid button:focus-visible img { transform: scale(1.04); }
     .grid button { position: relative; text-align: left; }
@@ -601,6 +605,7 @@
     'auxo': {
       title: 'AUXO. <em>Music Career</em>',
       tags: ['Music Production', 'Sound Design', 'Art Direction', 'Live Performance'],
+      tileZoom: 1.4,
       desc: 'A representation of my music career in AUXO., the Utah electronic duo I make with singer Austin Cannon. I produce the records, play the shows, and run the visual side of the project, including album artwork, merch, music videos and every release campaign.',
       links: [
         ['Localized: AUXO · SLUG Magazine', 'https://www.slugmag.com/music/interviews/localized/localized-auxo/'],
@@ -663,6 +668,7 @@
       title: 'Design <em>Clinic</em>',
       collab: ['Arwyn Wakefield'],
       tags: ['Installation', 'Wearables', 'Interaction', 'Speculative Design'],
+      tileZoom: 2.1,
       desc: 'An interactive clinic that diagnoses designers. Visitors are scanned, examined by doctors in hazmat suits and sent home with a signed diagnosis form and an AetherRx prescription for one of three invented conditions: Prolifexia, an anxiety about overproduction and the endless churn of consumer goods, Principum Displacement and Transitorius Complex. Each disease became a wearable piece, from a shattered mirror helmet to a dress and boots built from waste, shown in a lit display case beside the posters, a scanner wired to a live feed and the translucent Playgrounds walls.',
       media: ['yt:IXC7PCWWucU', P+'design-clinic-02.jpg', P+'design-clinic-03.jpg', P+'design-clinic-04.jpg', P+'design-clinic-05.jpg', P+'design-clinic-06.jpg', P+'design-clinic-07.jpg', P+'design-clinic-08.jpg', P+'design-clinic-09.jpg', P+'design-clinic-10.jpg', P+'design-clinic-11.jpg', P+'design-clinic-12.jpg', P+'design-clinic-13.jpg', P+'design-clinic-14.jpg', P+'design-clinic-15.jpg', P+'design-clinic-16.jpg', P+'design-clinic-17.jpg', P+'design-clinic-18.jpg']
     },
@@ -761,6 +767,40 @@
     const num = String(order.indexOf(slug) + 1).padStart(2, '0');
     li.innerHTML = `<button type="button" aria-label="Open ${projects[slug].title.replace(/<[^>]+>/g, '')}"><img src="images/${file}" alt="${alt}"><span class="cap" aria-hidden="true"><span class="cap-title">${projects[slug].title}</span><span class="cap-num">${num}</span></span></button>`;
     if (tilePos[file]) li.querySelector('img').style.objectPosition = tilePos[file];
+    // hover a tile to play its video right in the square
+    const pj = projects[slug];
+    const vid = (pj.hero && isVideo(pj.hero)) ? pj.hero : pj.media.find(isVideo);
+    if (vid && matchMedia('(hover: hover)').matches) {
+      const btn = li.querySelector('button');
+      let el = null, timer = null;
+      const show = () => btn.classList.add('playing');
+      btn.addEventListener('mouseenter', () => {
+        if (!el) {
+          if (vid.startsWith('yt:')) {
+            const [id, ...opts] = vid.slice(3).split('&');
+            el = document.createElement('iframe');
+            el.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3&disablekb=1&fs=0${opts.map(o => '&' + o).join('')}`;
+            el.allow = 'autoplay; encrypted-media'; el.tabIndex = -1; el.title = '';
+            el.addEventListener('load', () => { timer = setTimeout(show, 700); });
+          } else {
+            el = document.createElement('video');
+            Object.assign(el, { src: vid, muted: true, loop: true, playsInline: true, preload: 'auto' });
+            el.setAttribute('muted', '');
+            el.addEventListener('playing', show);
+          }
+          el.className = 'hover-media'; el.setAttribute('aria-hidden', 'true');
+          if (pj.tileZoom) el.style.transform = `scale(${pj.tileZoom})`;
+          btn.insertBefore(el, btn.querySelector('.cap'));
+        }
+        if (el.tagName === 'VIDEO') { el.play().catch(() => {}); if (!el.paused && el.readyState > 2) show(); }
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.classList.remove('playing'); clearTimeout(timer);
+        if (!el) return;
+        if (el.tagName === 'VIDEO') el.pause();
+        else { const gone = el; el = null; setTimeout(() => gone.remove(), 400); }
+      });
+    }
     li.querySelector('button').addEventListener('click', () => openProject(slug, n, true));
     grid.appendChild(li);
   });
