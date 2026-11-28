@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benjamin (Ben) Davie | Artist, Designer &amp; Product Developer</title>
+  <meta name="description" content="Portfolio of Benjamin (Ben) Davie, a Salt Lake City artist, designer and product developer studying Multi-Disciplinary Design at the University of Utah, and producer in the electronic duo AUXO.">
+  <meta name="google-site-verification" content="-pRmUjzuUWKTvbQKbd0hVnbyNhbtW92mNv-kDFHAGdo" />
+  <meta name="author" content="Benjamin Davie">
+  <link rel="canonical" href="https://auxo.love/bendavieportfolio/">
+  <meta property="og:url" content="https://auxo.love/bendavieportfolio/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Benjamin (Ben) Davie | Portfolio">
+  <meta property="og:description" content="Artist, designer and product developer. University of Utah Multi-Disciplinary Design. Producer in AUXO.">
+  <meta property="og:image" content="https://auxo.love/bendavieportfolio/images/01-mask.jpg">
+  <meta property="profile:first_name" content="Benjamin">
+  <meta property="profile:last_name" content="Davie">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Benjamin Davie",
+      "url": "https://auxo.love/bendavieportfolio/",
+      "alternateName": "Ben Davie",
+      "jobTitle": "Artist, Designer, Product Developer",
+      "email": "mailto:benjidavie@gmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Salt Lake City", "addressRegion": "UT", "addressCountry": "US" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Utah" },
+      "memberOf": { "@type": "MusicGroup", "name": "AUXO." },
+      "knowsAbout": ["Industrial design", "Brand design", "Sound design", "Music production", "Fabrication", "Interaction design"],
+      "sameAs": [
+        "https://auxo.love/portfolio",
+        "https://www.linkedin.com/in/benjamin-davie-93631b294/",
+        "https://www.instagram.com/benauxo",
+        "https://open.spotify.com/artist/0KPOZlGMffk62BFPmkTwUS",
+        "https://music.apple.com/us/artist/auxo/1588260912"
+      ]
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f5f2;
+      --ink: #0e0e0e;
+      --muted: #888888;
+      --faint: #cccccc;
+      --line: #dedcd6;
+      --gap: clamp(6px, 1.1vw, 16px);
+      --edge: clamp(14px, 2vw, 32px);
+      --display: "Neue Haas Grotesk Display Pro", "Helvetica Neue", "Cabinet Grotesk", sans-serif;
+      --mono: "DM Mono", monospace;
+      --ease: cubic-bezier(.7, 0, .25, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--mono); }
+    body.locked { overflow: hidden; }
+    a { color: inherit; }
+    em { font-style: normal; color: var(--muted); }
+    .label {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- Hero ---------- */
+    header {
+      min-height: clamp(220px, 30vw, 460px);
+      padding: var(--edge);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    .top { display: flex; justify-content: space-between; }
+    .top a { text-decoration: none; }
+    .nav { display: flex; gap: 2.2em; }
+    .top a:hover { color: var(--muted); }
+    .hero { align-self: end; }
+    h1 {
+      font-family: var(--display);
+      font-weight: 300;
+      font-size: clamp(3rem, 8.5vw, 7.7rem);
+      line-height: 0.91;
+      letter-spacing: -0.035em;
+    }
+    .roles { margin-top: 1.4rem; color: var(--muted); }
+    .scroll {
+      justify-self: end; align-self: end;
+      font-size: 0.58rem; letter-spacing: 0.15em; color: var(--faint);
+      margin-top: 1rem;
+    }
+
+    /* ---------- Selected works ---------- */
+    .works-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: clamp(28px, 4vw, 56px) var(--edge) clamp(12px, 1.4vw, 20px);
+      border-top: 1px solid var(--line);
+      margin: 0 var(--edge);
+      padding-left: 0; padding-right: 0;
+    }
+    .works-head h2 {
+      font-family: var(--display);
+      font-weight: 300;
+      font-size: clamp(2.6rem, 7vw, 6.4rem);
+      letter-spacing: -0.035em;
+      line-height: 0.95;
+    }
+    .works-head span { color: var(--muted); }
+
+    main { padding: var(--gap) var(--edge) var(--edge); }
+    .grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--gap);
+    }
+    .grid li { will-change: transform; }
+    .grid button {
+      display: block; width: 100%; aspect-ratio: 1 / 1;
+      border: 0; padding: 0; background: #ebebe7;
+      cursor: pointer; overflow: hidden;
+    }
+    .grid img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .6s ease;
+    }
+    .grid button:hover img,
+    .grid button:focus-visible img { transform: scale(1.04); }
+    .grid button { position: relative; text-align: left; }
+    .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding: 12px 14px 13px;
+      background: var(--bg);
+      color: var(--ink);
+      transform: translateY(101%);
+      transition: transform .45s cubic-bezier(.2,.7,.2,1);
+      pointer-events: none;
+    }
+    .cap-title {
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(0.95rem, 1.25vw, 1.25rem); letter-spacing: -0.01em; line-height: 1.1;
+    }
+    .cap-num { font-size: 0.55rem; letter-spacing: 0.2em; color: var(--muted); white-space: nowrap; }
+    .grid button:hover .cap,
+    .grid button:focus-visible .cap { transform: none; }
+    @media (hover: none) { .cap { display: none; } }
+    .grid button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    /* Float-in, in order */
+    .js .grid li.pending { opacity: 0; transform: translateY(28px); }
+    .js .grid li.rise {
+      transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ---------- About ---------- */
+    .about {
+      display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+      gap: clamp(24px, 5vw, 96px);
+      margin: clamp(56px, 8vw, 120px) var(--edge) 0;
+      padding-top: clamp(28px, 3vw, 44px);
+      border-top: 1px solid var(--line);
+    }
+    .about-photo {
+      display: block; width: 100%; max-width: 420px; margin-top: 1.2rem;
+      aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
+      background: #ebebe7;
+    }
+    .about-text {
+      font-family: var(--display); font-weight: 300;
+      font-size: clamp(1.35rem, 2.3vw, 2.15rem); line-height: 1.28; letter-spacing: -0.02em;
+    }
+    .about-text p + p { margin-top: 0.9em; }
+    .about-facts { list-style: none; margin-top: clamp(28px, 3vw, 44px); border-top: 1px solid var(--line); }
+    .about-facts li {
+      display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.4rem;
+      padding: 13px 0; border-bottom: 1px solid var(--line);
+      font-size: 0.72rem; line-height: 1.6;
+    }
+    .about-facts span { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); padding-top: .2em; }
+    @media (max-width: 860px) {
+      .about { grid-template-columns: 1fr; }
+      .about-facts li { grid-template-columns: 1fr; gap: .2rem; }
+    }
+
+    /* ---------- Contact ---------- */
+    .contact { padding: clamp(48px, 8vw, 120px) var(--edge) clamp(32px, 5vw, 64px); }
+    .eyebrow { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+    .contact h2 {
+      font-family: var(--display); font-weight: 300;
+      font-size: clamp(2.6rem, 7vw, 6.4rem);
+      line-height: 0.95; letter-spacing: -0.035em;
+      margin: 0.2em 0 0.4em;
+    }
+    .contact ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; font-size: 0.75rem; letter-spacing: 0.12em; }
+    .contact a { text-decoration: none; border-bottom: 1px solid currentColor; }
+    .contact a:hover { color: var(--muted); }
+    footer { padding: 0 var(--edge) var(--edge); font-size: 0.52rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+    /* ---------- Project landing page ---------- */
+    #project {
+      position: fixed; inset: 0; z-index: 50;
+      background: var(--bg);
+      overflow-y: auto;
+      visibility: hidden;
+      opacity: 0;
+    }
+    #project.open { visibility: visible; }
+    .p-bar {
+      position: sticky; top: 0; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px var(--edge);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .p-bar .p-name { font-family: var(--display); font-weight: 400; font-size: 1rem; letter-spacing: -0.01em; }
+    .p-bar button {
+      background: none; border: 0; cursor: pointer; color: var(--ink);
+      font-family: var(--mono);
+    }
+    .p-bar button:hover { color: var(--muted); }
+    .p-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 72px);
+      padding: clamp(24px, 3vw, 48px) var(--edge) clamp(48px, 6vw, 96px);
+    }
+    .p-gallery { display: flex; flex-direction: column; gap: 12px; }
+    .p-gallery img, .p-gallery video { width: 100%; display: block; background: #ebebe7; }
+    .p-gallery img { cursor: zoom-in; }
+    .p-info { position: sticky; top: 90px; align-self: start; }
+    .p-num { color: var(--faint); margin-bottom: 1.2rem; }
+    .p-title {
+      font-family: var(--display); font-weight: 300;
+      font-size: clamp(2.6rem, 5.5vw, 5rem);
+      line-height: 0.95; letter-spacing: -0.035em;
+    }
+    .p-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 1.6rem 0; }
+    .p-tags span {
+      border: 1px solid var(--line); padding: 6px 9px;
+      font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+    }
+    .p-desc { font-weight: 300; font-size: 0.8rem; line-height: 2; color: #555; max-width: 46ch; }
+    .p-desc a { color: var(--ink); }
+    .p-links { list-style: none; margin-top: 1.6rem; border-top: 1px solid var(--line); max-width: 46ch; }
+    .p-links li { border-bottom: 1px solid var(--line); }
+    .p-links a {
+      display: block; padding: 11px 0; text-decoration: none;
+      font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #2563eb;
+    }
+    .p-links a:hover { color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; }
+    .p-next {
+      display: inline-flex; gap: .6em; margin-top: 3rem;
+      background: none; border: 0; cursor: pointer; color: var(--muted);
+      font-family: var(--mono);
+    }
+    .p-next:hover { color: var(--ink); }
+    .p-reveal { opacity: 0; transform: translateY(14px); }
+    .p-reveal.in { opacity: 1; transform: none; transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    @media (max-width: 800px) {
+      .p-body { grid-template-columns: 1fr; }
+      .p-info { position: static; order: -1; }
+    }
+    .flyer { position: fixed; z-index: 60; object-fit: cover; pointer-events: none; margin: 0; }
+
+
+    /* ---------- Resume page ---------- */
+    #resume {
+      position: fixed; inset: 0; z-index: 55;
+      background: var(--bg); overflow-y: auto;
+      visibility: hidden; opacity: 0;
+    }
+    #resume.open { visibility: visible; }
+    .r-body {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+      gap: clamp(28px, 5vw, 96px);
+      padding: clamp(28px, 4vw, 64px) var(--edge) clamp(56px, 7vw, 110px);
+    }
+    .r-side { position: sticky; top: 100px; align-self: start; }
+    .r-side h2 {
+      font-family: var(--display); font-weight: 300;
+      font-size: clamp(2.8rem, 6vw, 5.6rem); line-height: 0.92; letter-spacing: -0.035em;
+    }
+    .r-role { margin-top: 1.4rem; color: var(--muted); line-height: 2; }
+    .r-mail { display: inline-block; margin-top: 1.2rem; font-size: 0.8rem; text-decoration: none; border-bottom: 1px solid currentColor; }
+    .r-download {
+      display: inline-flex; align-items: center; gap: .7em;
+      margin-top: 2rem; padding: 12px 16px;
+      border: 1px solid #2563eb; color: #2563eb; text-decoration: none;
+      transition: background .25s ease, color .25s ease;
+    }
+    .r-download:hover { background: #2563eb; color: #fff; }
+    .r-links { list-style: none; margin-top: 2.4rem; border-top: 1px solid var(--line); max-width: 30ch; }
+    .r-links li { border-bottom: 1px solid var(--line); }
+    .r-links a { display: block; padding: 11px 0; text-decoration: none; color: #2563eb; }
+    .r-links a:hover { color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; }
+
+    .r-sec + .r-sec { margin-top: clamp(40px, 5vw, 72px); }
+    .r-sec > h3 {
+      font-family: var(--mono); font-weight: 400;
+      font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+      padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+    .r-item {
+      display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.4rem;
+      padding: 20px 0; border-bottom: 1px solid var(--line);
+    }
+    .r-when { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-top: .45em; }
+    .r-what h4 {
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(1.1rem, 1.5vw, 1.4rem); letter-spacing: -0.015em; line-height: 1.2;
+    }
+    .r-org { margin-top: .35rem; font-size: 0.72rem; color: var(--muted); }
+    .r-what ul { list-style: none; margin-top: .7rem; }
+    .r-what li { font-weight: 300; font-size: 0.76rem; line-height: 1.85; color: #555; padding-left: 1.1em; position: relative; }
+    .r-what li::before { content: "–"; position: absolute; left: 0; color: var(--faint); }
+    .r-skill { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.4rem; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .r-skill p { font-weight: 300; font-size: 0.76rem; line-height: 1.95; color: #555; }
+    @media (max-width: 860px) {
+      .r-body { grid-template-columns: 1fr; }
+      .r-side { position: static; }
+      .r-item, .r-skill { grid-template-columns: 1fr; gap: .5rem; }
+    }
+
+    /* ---------- Click-to-enlarge viewer ---------- */
+    dialog {
+      border: 0; padding: 0; background: transparent;
+      max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh;
+    }
+    dialog::backdrop { background: rgba(14, 14, 14, .94); }
+    .viewer { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 4vh 4vw; }
+    .viewer img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .count { position: fixed; top: 0; left: 0; padding: 18px 22px; color: #fff; opacity: .6; }
+    .ctrl { position: fixed; background: none; border: 0; color: #fff; font: 300 2rem/1 var(--display); padding: 16px 20px; cursor: pointer; opacity: .7; }
+    .ctrl:hover, .ctrl:focus-visible { opacity: 1; }
+    .close { top: 0; right: 0; }
+    .prev { left: 0; top: 50%; transform: translateY(-50%); }
+    .next { right: 0; top: 50%; transform: translateY(-50%); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .grid li.pending { opacity: 1; transform: none; }
+      .p-reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <header>
+    <div class="top label">
+      <span>Ben Davie</span>
+      <nav class="nav">
+        <a href="#resume" id="resume-link">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <h1>Ben <em>Davie</em></h1>
+      <p class="roles label">Artist · Designer · Product Developer</p>
+    </div>
+    <span class="scroll">Scroll ↓</span>
+  </header>
+
+  <main>
+    <ul class="grid" id="grid"></ul>
+  </main>
+
+  <section class="about" id="about">
+    <div class="about-side">
+      <p class="eyebrow">About</p>
+      <img class="about-photo" src="images/ben-davie.jpg" alt="Portrait of Benjamin (Ben) Davie" loading="lazy">
+    </div>
+    <div>
+      <div class="about-text">
+        <p>I’m Benjamin (Ben) Davie, a sound designer, record producer and designer based in Salt Lake City, Utah. <em>I study Multi-Disciplinary Design at the University of Utah and graduate in Spring 2027.</em></p>
+        <p>I have experience in 3D modeling, graphic design and prepress, and I love exploring ideas through different mediums, from wearables and speakers to merch and installations. <em>My design philosophy is centered on efficiency and function, thoughtfully paired with beauty.</em></p>
+        <p>I’m outgoing and always up to connect with new people. <em>I’m also one half of the electronic duo AUXO., where I produce the records, play the shows and run the visual side.</em></p>
+      </div>
+      <ul class="about-facts">
+        <li><span>Based in</span><div>Salt Lake City, Utah</div></li>
+        <li><span>Studying</span><div>Bachelor of Multi-Disciplinary Design, University of Utah, 2027</div></li>
+        <li><span>Currently</span><div>Teaching Assistant, Intro to Design Thinking · Social media &amp; outreach, U of U Pathology</div></li>
+        <li><span>Music</span><div>Producer &amp; creative director, AUXO. · Wedding DJ &amp; host since 2022</div></li>
+        <li><span>Worked with</span><div>Grit Marketing · Calyx Containers · J.W. Marriott, Jr. Institute · <i>Plus Money</i> · 91.3 FM The Blaze</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="eyebrow">Let’s talk</p>
+    <h2>Get in <em>touch</em></h2>
+    <ul>
+      <li><a href="mailto:benjidavie@gmail.com">benjidavie@gmail.com</a></li>
+      <li><a href="https://instagram.com/benauxo" target="_blank" rel="noopener">@benauxo</a></li>
+      <li><a href="https://auxo.love" target="_blank" rel="noopener">auxo.love</a></li>
+    </ul>
+  </section>
+
+  <footer>© 2026 Ben Davie. All rights reserved.</footer>
+
+  <!-- Project landing page -->
+  <div id="project" role="dialog" aria-modal="true" aria-labelledby="p-title">
+    <div class="p-bar">
+      <span class="p-name" id="p-name"></span>
+      <button type="button" class="label" id="p-close">✕&nbsp;&nbsp;Close</button>
+    </div>
+    <div class="p-body">
+      <div class="p-gallery" id="p-gallery"></div>
+      <div class="p-info">
+        <p class="p-num label p-reveal" id="p-num"></p>
+        <h2 class="p-title p-reveal" id="p-title"></h2>
+        <div class="p-tags p-reveal" id="p-tags"></div>
+        <p class="p-desc p-reveal" id="p-desc"></p>
+        <ul class="p-links p-reveal" id="p-links"></ul>
+        <button type="button" class="p-next label p-reveal" id="p-next"></button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Resume page -->
+  <div id="resume" role="dialog" aria-modal="true" aria-labelledby="r-title">
+    <div class="p-bar">
+      <span class="p-name">Resume</span>
+      <button type="button" class="label" id="r-close">✕&nbsp;&nbsp;Close</button>
+    </div>
+    <div class="r-body">
+      <aside class="r-side">
+        <h2 id="r-title" class="p-reveal">Benjamin <em>Davie</em></h2>
+        <p class="r-role label p-reveal">Designer · Visual Artist · Soft Goods · Product Developer</p>
+        <a class="r-mail p-reveal" href="mailto:benjidavie@gmail.com">benjidavie@gmail.com</a><br>
+        <a class="r-download label p-reveal" href="ben-davie-resume.pdf" download="Benjamin_Davie_Resume.pdf">Download PDF&nbsp;&nbsp;↓</a>
+        <ul class="r-links label p-reveal">
+          <li><a href="https://auxo.love/portfolio" target="_blank" rel="noopener">Portfolio ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/benjamin-davie-93631b294/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://instagram.com/benauxo" target="_blank" rel="noopener">@benauxo ↗</a></li>
+        </ul>
+      </aside>
+      <div class="r-main">
+        <section class="r-sec">
+          <h3 class="p-reveal">Experience</h3>
+          <div class="r-item p-reveal"><span class="r-when">2026 – Present</span><div class="r-what"><h4>Teaching Assistant, Intro to Design Thinking 2615</h4><p class="r-org">University of Utah</p><ul><li>Mentoring students through design thinking processes</li><li>Facilitating collaborative design critiques</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2026</span><div class="r-what"><h4>Social Media Content &amp; Outreach</h4><p class="r-org">University of Utah Pathology Department</p><ul><li>Creating and curating visual content for social media</li><li>Developing branding materials aligned with department goals</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2026</span><div class="r-what"><h4>Branding &amp; Spatial Design, Hospitality Research</h4><p class="r-org">J.W. Marriott, Jr. Institute</p><ul><li>Visual branding for hospitality research initiatives</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">Jul – Sep 2026</span><div class="r-what"><h4>Packaging Design &amp; Prepress Intern</h4><p class="r-org">Calyx Containers</p><ul><li>Designed packaging graphics and prepared print-ready files in prepress</li><li>Consulted with clients to tailor designs to their brand and print requirements</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2022 – 2026</span><div class="r-what"><h4>Wedding DJ &amp; Host (Part-Time)</h4><p class="r-org">Freelance</p><ul><li>DJed and hosted wedding receptions</li><li>Led setup and teardown of technical audio equipment</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2025</span><div class="r-what"><h4>Visual Branding, Merchandise &amp; Campaign Design Intern</h4><p class="r-org">Grit Marketing</p><ul><li>Designed merchandise and marketing campaign materials</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2023 – 2025</span><div class="r-what"><h4>Stage Management &amp; Livestream Production</h4><p class="r-org">Libby Gardner Hall, University of Utah</p><ul><li>Managed live events and production teams</li><li>Executed professional livestream productions</li></ul></div></div>
+          <div class="r-item p-reveal"><span class="r-when">Jan – Aug 2022</span><div class="r-what"><h4>Radio Host</h4><p class="r-org">91.3 FM The Blaze, Utah Tech University, St. George, Utah</p><ul><li>Hosted a weekly Thursday morning show</li><li>Mixed live audio</li><li>Announced local news</li></ul></div></div>
+        </section>
+        <section class="r-sec">
+          <h3 class="p-reveal">Education</h3>
+          <div class="r-item p-reveal"><span class="r-when">2023 – Spring 2027</span><div class="r-what"><h4>Bachelor of Multi-Disciplinary Design</h4><p class="r-org">University of Utah · Graduating Spring 2027</p></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2022</span><div class="r-what"><h4>Associate of Science</h4><p class="r-org">Success Academy</p></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2022</span><div class="r-what"><h4>High School Diploma</h4><p class="r-org">Snow Canyon High School</p></div></div>
+        </section>
+        <section class="r-sec">
+          <h3 class="p-reveal">Awards &amp; Honors</h3>
+          <div class="r-item p-reveal"><span class="r-when">2026</span><div class="r-what"><h4>Best in Show</h4><p class="r-org">J.W. Marriott, Jr. Institute Hospitality+ Junior Studio Course</p></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2025</span><div class="r-what"><h4>Fall 2025 Studio Award</h4><p class="r-org">University of Utah</p></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2023</span><div class="r-what"><h4>Fall 2023 Design Studio Award</h4><p class="r-org">University of Utah</p></div></div>
+          <div class="r-item p-reveal"><span class="r-when">2022</span><div class="r-what"><h4>Sterling Scholar Award</h4><p class="r-org">Success Academy</p></div></div>
+        </section>
+        <section class="r-sec">
+          <h3 class="p-reveal">Skills &amp; Software</h3>
+          <div class="r-skill p-reveal"><span class="r-when">Design</span><p>Brand &amp; merchandise design, Visual identity systems, Social media content creation, Poster &amp; print design, Pre-press production, Design research, Interaction design</p></div>
+          <div class="r-skill p-reveal"><span class="r-when">Technical</span><p>Screen printing, Printmaking, Laser cutting, Acrylic fabrication, Vinyl cutting, Sculpture welding, Woodshop tools</p></div>
+          <div class="r-skill p-reveal"><span class="r-when">Software</span><p>Adobe Suite (Illustrator, InDesign, Photoshop, Premiere Pro), Blender, Godot, Rhino 7, Unity, Logic Pro X, Ableton, Audacity, Figma, OBS, Final Cut Pro</p></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="viewer" aria-label="Image viewer">
+    <div class="viewer"><img id="viewer-img" alt=""></div>
+    <span class="count label" id="count"></span>
+    <button class="ctrl close" type="button" aria-label="Close">×</button>
+    <button class="ctrl prev" type="button" aria-label="Previous image">‹</button>
+    <button class="ctrl next" type="button" aria-label="Next image">›</button>
+  </dialog>
+
+  <script>
+  /* =========================================================
+     PROJECTS: edit titles, tags, descriptions and photos here.
+     title: first word black, <em>second part</em> gray.
+     media: photos/videos shown on the project page.
+     ========================================================= */
+  const P = 'images/projects/';
+  const projects = {
+    'angel-tech': {
+      title: 'Angel <em>Tech</em>',
+      tags: ['Game Design', 'Wearables', 'Fabrication', 'Narrative'],
+      desc: 'A fully realised world built from concept to costume: an original game only viewable through a detachable acrylic lens on the helmet, and only playable through a wired Arduino connection. Paired with fabricated acrylic wings and a full reflective suit.',
+      media: [P+'angel-tech.jpg', P+'angel-tech-3.jpg', P+'angel-tech-4.jpg', P+'angel-tech-5.jpg', P+'angel-tech-6.jpg']
+    },
+    'the-grit': {
+      title: 'The Grit <em>Social &amp; Brand</em>',
+      tags: ['Social Media', 'Marketing', 'Fashion', 'Brand Identity'],
+      desc: 'Social media and creative work for The Grit, thriving within a team of designers across content strategy, campaign visuals, and an in-house clothing line. Learning to hold a strong creative voice inside a collaborative process.',
+      media: [P+'grit-bus.jpg', P+'grit.mp4', P+'grit-social-3.jpg', P+'grit-social-4.jpg', P+'grit-social-5.jpg']
+    },
+    'plus-money': {
+      title: 'Plus <em>Money</em>',
+      tags: ['Apparel Design', 'Film', 'Merch'],
+      desc: 'Baseball jersey design for the indie film <i>Plus Money</i>, from the moodboard and early sketches to the Gold Rush script logo and the finished uniforms.',
+      media: [P+'plus-money-1.jpg', P+'plus-money-2.jpg', P+'plus-money-3.jpg', P+'plus-money-logo.jpg', P+'plus-money-sketch.jpg', P+'plus-money-moodboard.jpg']
+    },
+    'auxo': {
+      title: 'AUXO. <em>Music Career</em>',
+      tags: ['Music Production', 'Sound Design', 'Art Direction', 'Live Performance'],
+      desc: 'A representation of my music career in AUXO., the Utah electronic duo I make with singer Austin Cannon. I produce the records, play the shows, and run the visual side of the project, including album artwork, merch, music videos and every release campaign.',
+      links: [
+        ['Localized: AUXO · SLUG Magazine', 'https://www.slugmag.com/music/interviews/localized/localized-auxo/'],
+        ['Utah Electronic Artists You Need to Know · Provo Music Mag', 'https://provomusicmagazine.com/2024/07/25/electronic-week-10-utah-electronic-artists-you-need-to-know/'],
+        ['AUXO: A Tale of Two Cities · K-UTE Radio', 'https://kuteradio.org/kuteblog/auxo-a-tale-of-two-cities'],
+        ['Listen on Spotify', 'https://open.spotify.com/artist/0KPOZlGMffk62BFPmkTwUS'],
+        ['Listen on Apple Music', 'https://music.apple.com/us/artist/auxo/1588260912']
+      ],
+      media: [P+'auxo-duo.jpg', P+'auxo-listening-cafe.jpg']
+    },
+    'design-prerequisites': {
+      title: 'Design <em>Prerequisites</em>',
+      tags: ['School Project', 'Fabrication', 'Acrylic'],
+      desc: 'A school project made for my design prerequisites at the University of Utah.',
+      media: []
+    },
+    'lost-toy-speaker': {
+      title: 'Lost Toy <em>Speaker</em>',
+      tags: ['Industrial Design', 'Manufacturing Methods', 'Audio', 'CMF'],
+      desc: 'When I was about six, I dropped a small toy into an open speaker in my dad’s office, and from then on it rattled every time music played. Lost Toy turns that memory into a playful, practical speaker: the lost toy bouncing around inside is replaced with audio-reactive ferrofluid, driven by an electromagnet and LEDs behind treated glass, in a clear plastic case with a left-to-right volume control.',
+      links: [
+        ['Full presentation (PDF)', P+'lost-toy-speaker.pdf'],
+        ['Watch the video on YouTube', 'https://youtu.be/tg0vCeG22CM']
+      ],
+      media: [P+'lost-toy-speaker.mp4', P+'lost-toy-1.jpg', P+'lost-toy-2.jpg', P+'lost-toy-3.jpg', P+'lost-toy-4.jpg', P+'lost-toy-5.jpg', P+'lost-toy-6.jpg', P+'lost-toy-7.jpg']
+    },
+    'keyboard-redesign': {
+      title: 'Keyboard <em>Redesign</em>',
+      tags: ['Industrial Design', 'Hardware', 'UX'],
+      desc: 'A teardown and redesign of an existing keyboard with ADA accessibility at its core. I studied how the object works at a component level, then rebuilt it around an easily operable thumbwheel and an interface that works for a wider range of users.',
+      media: [P+'keyboard-redesign-2.jpg', P+'keyboard-redesign-3.jpg', P+'keyboard-redesign-4.jpg', P+'keyboard-redesign-5.jpg', P+'keyboard-redesign-6.jpg', P+'keyboard-redesign-7.jpg']
+    },
+    'shaped-by-water': {
+      title: 'Shaped <em>by Water</em>',
+      tags: ['Installation', 'Sound Design', 'Collaboration', 'Environment'],
+      desc: 'A large-scale immersive installation exploring water as form-giver. Hands-on across the project, with primary responsibility for the projections and sound design, including going scuba diving to record underwater audio for the installation. Created collaboratively, with concept, space, and world-building built together.',
+      links: [['Article · CAP Utah', 'https://www.cap.utah.edu/mdd/shaped-by-water-a-salt-lake-immersive-']],
+      media: [P+'shaped-by-water.jpg', P+'shaped-by-water-2.jpg', P+'shaped-by-water-3.jpg', P+'shaped-by-water-4.jpg', P+'shaped-by-water-5.jpg']
+    },
+    'stone-chords': {
+      title: 'Stone <em>Chords</em>',
+      tags: ['Sound Design', 'Interaction', 'Creative Coding'],
+      desc: 'A chord synth played with painted stones. Each rock stands for a chord, and a camera tracks the order they are placed in to play the progression back: slow, wind-like and calm, like stones at the edge of a lake.',
+      media: []
+    },
+    'airbnb-redesign': {
+      title: 'Airbnb <em>Redesign</em>',
+      tags: ['UI/UX', 'Product Design', 'Adobe'],
+      desc: 'A redesign of the Airbnb app experience page, presented at Adobe. Expanded on existing functionality by adding keyword search, refined filtering, and other features to make discovery more intuitive.',
+      links: [['Article · CAP Utah', 'https://www.cap.utah.edu/mdd/where-academia-meets-industry-digital-design-students-present-at-adobe/']],
+      media: []
+    },
+    /* Working titles: rename these and add tags/descriptions */
+    'gallery-installation': { title: 'Gallery <em>Installation</em>',  tags: [], desc: '', media: [] },
+    'chain-bag':            { title: 'Chain <em>Bag</em>',             tags: [], desc: '', media: [] },
+    'handheld-device':      { title: 'Handheld <em>Device</em>',       tags: [], desc: '', media: [] },
+    'paper-backpack':       { title: 'Paper <em>Backpack</em>',        tags: [], desc: '', media: [] },
+    'circuit-prototype':    { title: 'Circuit <em>Prototype</em>',     tags: [], desc: '', media: [] },
+    'acrylic-study':        { title: 'Acrylic <em>Study</em>',         tags: [], desc: '', media: [P+'acrylic-leaf.jpg'] },
+    'desk-lamp':            { title: 'Desk <em>Lamp</em>',            tags: [], desc: '', media: [] },
+    'live-set':             { title: 'Live <em>Set</em>',              tags: ['Music', 'DJ', 'Performance'], desc: '', media: [P+'live-set-2.jpg'] },
+    'stairway-sketch':      { title: 'Stairway <em>Sketch</em>',       tags: [], desc: '', media: [] },
+    'cave-masks':           { title: 'Cave <em>Masks</em>',            tags: [], desc: '', media: [] }
+  };
+
+  /* The grid, in order. Each square opens its project. */
+  const tiles = [
+    ['01-mask.jpg',               'angel-tech',          'White sculpted helmet with an iridescent visor'],
+    ['02-duffel-bag.jpg',         'the-grit',            'Black Grit duffel bag with merch and patches'],
+    ['03-baseball-team.jpg',      'plus-money',          'Baseball team wearing the Gold Rush jerseys designed for Plus Money'],
+    ['04-controller.jpg',         'keyboard-redesign',   'Black keyboard with green pads and a thumbwheel'],
+    ['05-sticker-book.jpg',       'auxo',                'Sticker-covered AUXO. CD package on ivy leaves'],
+    ['06-fog-installation.jpg',   'gallery-installation','Figure in a white suit walking through a lit gallery installation'],
+    ['07-chain-bag.jpg',          'chain-bag',           'Translucent bag with orange top and white chain strap'],
+    ['08-handheld-device.jpg',    'handheld-device',     'Gray and blue handheld device prototype'],
+    ['09-cd-sculpture.jpg',       'design-prerequisites','Clear acrylic sculpture with stacked CDs and leaf prints'],
+    ['10-string-installation.jpg','shaped-by-water',     'String-and-light installation filling a warehouse'],
+    ['11-backpack.jpg',           'paper-backpack',      'White paper backpack prototype'],
+    ['12-breadboard.jpg',         'circuit-prototype',   'Arduino breadboard circuit with jumper wires'],
+    ['13-blue-acrylic.jpg',       'acrylic-study',       'Hanging clear acrylic piece with blue painted shapes'],
+    ['14-lamp.jpg',               'desk-lamp',           'White petal-shaped lamp on a steel arm and oak base, casting a sunset glow'],
+    ['15-dj-set.jpg',             'live-set',            'DJ performing outdoors at a mixer and laptop'],
+    ['16-stone-chords.jpg',       'stone-chords',        'Stone Chords interface with painted rocks on screen'],
+    ['17-speaker.jpg',            'lost-toy-speaker',    'Lost Toy speaker render with a clear case and ferrofluid window'],
+    ['18-app-screens.jpg',        'airbnb-redesign',     'Three redesigned Airbnb app screens'],
+    ['19-stairway-sketch.jpg',    'stairway-sketch',     'Ink sketch of a stairway'],
+    ['20-cave-masks.jpg',         'cave-masks',          'Person holding colorful folded masks in a cave']
+  ];
+  const tilePos = { '15-dj-set.jpg': '75% center', '16-stone-chords.jpg': '10% 25%', '20-cave-masks.jpg': '80% center' };
+
+  /* ---------- Build the grid ---------- */
+  const grid = document.getElementById('grid');
+  const order = [...new Set(tiles.map(t => t[1]))];          // project order = first appearance
+
+  tiles.forEach(([file, slug, alt], n) => {
+    const li = document.createElement('li');
+    li.className = 'pending';
+    const num = String(order.indexOf(slug) + 1).padStart(2, '0');
+    li.innerHTML = `<button type="button" aria-label="Open ${projects[slug].title.replace(/<[^>]+>/g, '')}"><img src="images/${file}" alt="${alt}"><span class="cap" aria-hidden="true"><span class="cap-title">${projects[slug].title}</span><span class="cap-num">${num}</span></span></button>`;
+    if (tilePos[file]) li.querySelector('img').style.objectPosition = tilePos[file];
+    li.querySelector('button').addEventListener('click', () => openProject(slug, n, true));
+    grid.appendChild(li);
+  });
+  const lis = [...grid.children];
+
+  /* ---------- Float-in, in order ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting)
+      .sort((a, b) => lis.indexOf(a.target) - lis.indexOf(b.target))
+      .forEach((e, k) => {
+        const li = e.target;
+        io.unobserve(li);
+        li.classList.add('rise');
+        li.style.transitionDelay = (k * 90) + 'ms';
+        requestAnimationFrame(() => li.classList.remove('pending'));
+        setTimeout(() => { li.classList.remove('rise'); li.style.transitionDelay = ''; }, 1000 + k * 90);
+      });
+  }, { threshold: 0.12 });
+  lis.forEach(li => io.observe(li));
+
+  /* ---------- Project landing pages ---------- */
+  const pane = document.getElementById('project');
+  const gal = document.getElementById('p-gallery');
+  let current = null;       // { slug, tile }
+  let busy = false;
+
+  const plain = s => projects[s].title.replace(/<[^>]+>/g, '').replace('&amp;', '&');
+
+  function mediaFor(slug, tileIdx) {
+    // clicked square first, then the project's other squares, then its extra photos
+    const own = tiles.map((t, i) => [i, 'images/' + t[0]]).filter(([i]) => tiles[i][1] === slug);
+    own.sort((a, b) => (a[0] === tileIdx ? -1 : b[0] === tileIdx ? 1 : a[0] - b[0]));
+    return [...own.map(o => o[1]), ...projects[slug].media];
+  }
+
+  function fill(slug, tileIdx) {
+    const p = projects[slug];
+    const idx = order.indexOf(slug);
+    document.getElementById('p-name').textContent = plain(slug);
+    document.getElementById('p-num').textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0');
+    document.getElementById('p-title').innerHTML = p.title.replace(' <em>', '<br><em>');
+    document.getElementById('p-tags').innerHTML = p.tags.map(t => `<span>${t}</span>`).join('');
+    document.getElementById('p-tags').style.display = p.tags.length ? '' : 'none';
+    document.getElementById('p-desc').innerHTML = p.desc;
+    const links = document.getElementById('p-links');
+    links.innerHTML = (p.links || []).map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t} ↗</a></li>`).join('');
+    links.style.display = (p.links || []).length ? '' : 'none';
+    const nextSlug = order[(idx + 1) % order.length];
+    const nb = document.getElementById('p-next');
+    nb.textContent = 'Next project: ' + plain(nextSlug) + '  →';
+    nb.onclick = () => switchProject(nextSlug);
+
+    gal.innerHTML = '';
+    const list = mediaFor(slug, tileIdx);
+    const photos = list.filter(src => !src.endsWith('.mp4'));
+    list.forEach(src => {
+      let el;
+      if (src.endsWith('.mp4')) {
+        el = document.createElement('video');
+        Object.assign(el, { src, autoplay: true, muted: true, loop: true, playsInline: true, controls: true });
+      } else {
+        el = document.createElement('img');
+        el.src = src; el.alt = plain(slug);
+        el.addEventListener('click', () => openViewer(photos, photos.indexOf(src)));
+      }
+      gal.appendChild(el);
+    });
+    pane.scrollTop = 0;
+  }
+
+  function revealInfo(delay) {
+    pane.querySelectorAll('.p-reveal').forEach((el, k) => {
+      el.classList.remove('in');
+      setTimeout(() => el.classList.add('in'), delay + k * 70);
+    });
+  }
+
+  function scatter(fromIdx, away) {
+    const c = lis[fromIdx].getBoundingClientRect();
+    const cx = c.left + c.width / 2, cy = c.top + c.height / 2;
+    const push = Math.max(innerWidth, innerHeight) * 0.9;
+    lis.forEach((li, i) => {
+      if (i === fromIdx) return;
+      const r = li.getBoundingClientRect();
+      let dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy;
+      const d = Math.hypot(dx, dy) || 1;
+      dx /= d; dy /= d;
+      li.classList.remove('pending', 'rise');
+      li.style.transition = `transform .75s var(--ease) ${Math.round(d / 9)}ms, opacity .6s ease ${Math.round(d / 9)}ms`;
+      if (away) {
+        li.style.transform = `translate(${dx * push}px, ${dy * push}px) rotate(${dx * 8}deg) scale(.85)`;
+        li.style.opacity = '0';
+      } else {
+        li.style.transform = '';
+        li.style.opacity = '';
+      }
+    });
+  }
+
+  function fly(fromRect, toRect, src, pos, duration) {
+    const img = document.createElement('img');
+    img.className = 'flyer';
+    img.src = src;
+    if (pos) img.style.objectPosition = pos;
+    Object.assign(img.style, { left: fromRect.left + 'px', top: fromRect.top + 'px', width: fromRect.width + 'px', height: fromRect.height + 'px' });
+    document.body.appendChild(img);
+    const a = img.animate([
+      { left: fromRect.left + 'px', top: fromRect.top + 'px', width: fromRect.width + 'px', height: fromRect.height + 'px' },
+      { left: toRect.left + 'px',   top: toRect.top + 'px',   width: toRect.width + 'px',   height: toRect.height + 'px' }
+    ], { duration, easing: 'cubic-bezier(.7,0,.25,1)', fill: 'forwards' });
+    return a.finished.then(() => img);
+  }
+
+  function waitImg(img) {
+    return img.complete && img.naturalWidth ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; });
+  }
+
+  async function openProject(slug, tileIdx, animate) {
+    if (busy || current) return;
+    busy = true;
+    if (tileIdx == null) tileIdx = tiles.findIndex(t => t[1] === slug);
+    current = { slug, tile: tileIdx };
+    if (animate) history.pushState({ slug }, '', '#' + slug);
+    document.body.classList.add('locked');
+    fill(slug, tileIdx);
+    pane.classList.add('open');
+
+    if (!animate || reduce) {
+      pane.style.opacity = '1';
+      lis.forEach((li, i) => li.style.opacity = '0');
+      revealInfo(0);
+      busy = false;
+      return;
+    }
+
+    const tile = lis[tileIdx];
+    const from = tile.getBoundingClientRect();
+    const target = gal.firstElementChild;
+    target.style.visibility = 'hidden';
+    await waitImg(target);
+    const to = target.getBoundingClientRect();
+
+    scatter(tileIdx, true);
+    tile.style.opacity = '0';
+    pane.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: 250, easing: 'ease', fill: 'forwards' });
+    revealInfo(650);
+    const flyer = await fly(from, to, tiles[tileIdx] && 'images/' + tiles[tileIdx][0], tilePos[tiles[tileIdx][0]], 850);
+    target.style.visibility = '';
+    flyer.remove();
+    pane.style.opacity = '1';
+    pane.getAnimations().forEach(a => a.cancel());
+    busy = false;
+  }
+
+  async function closeProject(fromHistory) {
+    if (busy || !current) return;
+    busy = true;
+    const { tile: tileIdx } = current;
+    current = null;
+    if (!fromHistory && location.hash) history.pushState({}, '', location.pathname + location.search);
+
+    const target = gal.firstElementChild;
+    const tile = lis[tileIdx];
+    // put this project's square back in its slot (hidden) so we can fly to it
+    tile.style.transition = 'none';
+    tile.style.transform = '';
+    tile.style.opacity = '0';
+    void tile.offsetWidth;
+    const to = tile.getBoundingClientRect();
+    const fromVisible = target && target.getBoundingClientRect().bottom > 0 && !reduce;
+
+    pane.querySelectorAll('.p-reveal').forEach(el => el.classList.remove('in'));
+    let flight = Promise.resolve(null);
+    if (fromVisible) {
+      const from = target.getBoundingClientRect();
+      target.style.visibility = 'hidden';
+      flight = fly(from, to, target.src || 'images/' + tiles[tileIdx][0], null, 750);
+    }
+    await pane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: 'ease', fill: 'forwards' }).finished;
+    pane.classList.remove('open');
+    pane.style.opacity = '0';
+    pane.getAnimations().forEach(a => a.cancel());
+    document.body.classList.remove('locked');
+
+    // bring the other squares back
+    scatter(tileIdx, false);
+    const flyer = await flight;
+    if (!fromVisible) tile.style.transition = 'opacity .5s ease';
+    tile.style.opacity = '';
+    if (flyer) flyer.remove();
+    lis.forEach(li => { if (!li.style.transform) li.style.opacity = ''; });
+    setTimeout(() => lis.forEach(li => { li.style.transition = ''; }), 1600);
+    busy = false;
+  }
+
+  function switchProject(slug) {
+    if (!current) return;
+    const tileIdx = tiles.findIndex(t => t[1] === slug);
+    current = { slug, tile: tileIdx };
+    history.replaceState({ slug }, '', '#' + slug);
+    gal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished.then(() => {
+      fill(slug, tileIdx);
+      gal.getAnimations().forEach(a => a.cancel());
+      gal.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease' });
+      revealInfo(0);
+    });
+  }
+
+  document.getElementById('p-close').addEventListener('click', () => closeProject(false));
+  addEventListener('popstate', () => {
+    const slug = location.hash.slice(1);
+    if (projects[slug]) {
+      if (current) switchProject(slug); else openProject(slug, null, false);
+    } else if (current) closeProject(true);
+  });
+  if (projects[location.hash.slice(1)]) openProject(location.hash.slice(1), null, false);
+
+
+  /* ---------- Resume page ---------- */
+  const rPane = document.getElementById('resume');
+  let resumeOpen = false;
+  function openResume(push) {
+    if (resumeOpen) return;
+    resumeOpen = true;
+    if (push) history.pushState({ resume: true }, '', '#resume');
+    document.body.classList.add('locked');
+    rPane.scrollTop = 0;
+    rPane.classList.add('open');
+    rPane.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 0 : 450, easing: 'ease', fill: 'forwards' });
+    rPane.querySelectorAll('.p-reveal').forEach((el, k) => {
+      el.classList.remove('in');
+      setTimeout(() => el.classList.add('in'), reduce ? 0 : 150 + Math.min(k, 16) * 45);
+    });
+  }
+  async function closeResume(fromHistory) {
+    if (!resumeOpen) return;
+    resumeOpen = false;
+    if (!fromHistory && location.hash) history.pushState({}, '', location.pathname + location.search);
+    await rPane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 0 : 350, easing: 'ease', fill: 'forwards' }).finished;
+    rPane.classList.remove('open');
+    rPane.getAnimations().forEach(a => a.cancel());
+    if (!current) document.body.classList.remove('locked');
+  }
+  document.getElementById('resume-link').addEventListener('click', e => { e.preventDefault(); openResume(true); });
+  document.getElementById('r-close').addEventListener('click', () => closeResume(false));
+  addEventListener('popstate', () => {
+    if (location.hash === '#resume') openResume(false); else if (resumeOpen) closeResume(true);
+  });
+  if (location.hash === '#resume') openResume(false);
+
+  /* ---------- Click-to-enlarge viewer ---------- */
+  const dlg = document.getElementById('viewer');
+  const big = document.getElementById('viewer-img');
+  const count = document.getElementById('count');
+  let vList = [], vi = 0;
+  const pad = n => String(n).padStart(2, '0');
+  function show(n) {
+    vi = (n + vList.length) % vList.length;
+    big.src = vList[vi];
+    count.textContent = pad(vi + 1) + ' / ' + pad(vList.length);
+  }
+  function openViewer(list, n) { vList = list; show(n); dlg.showModal(); }
+  dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+  dlg.querySelector('.prev').addEventListener('click', () => show(vi - 1));
+  dlg.querySelector('.next').addEventListener('click', () => show(vi + 1));
+  dlg.addEventListener('click', e => { if (e.target.classList.contains('viewer')) dlg.close(); });
+  document.addEventListener('keydown', e => {
+    if (dlg.open) {
+      if (e.key === 'ArrowLeft') show(vi - 1);
+      if (e.key === 'ArrowRight') show(vi + 1);
+    } else if (resumeOpen && e.key === 'Escape') closeResume(false);
+    else if (current && e.key === 'Escape') closeProject(false);
+  });
+  </script>
+</body>
+</html>
