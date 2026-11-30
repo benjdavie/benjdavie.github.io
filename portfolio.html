@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Benjamin (Ben) Davie | Artist, Designer &amp; Product Developer</title>
-  <meta name="description" content="Portfolio of Benjamin (Ben) Davie, a Salt Lake City artist, designer and product developer studying Multi-Disciplinary Design at the University of Utah, and one half of the electronic duo AUXO., where he produces, performs shows and runs the visual side.">
+  <meta name="description" content="Ben Davie: Salt Lake City designer and product developer (University of Utah Multi-Disciplinary Design). Industrial design, soft goods, installations, and music with AUXO.">
   <meta name="google-site-verification" content="-pRmUjzuUWKTvbQKbd0hVnbyNhbtW92mNv-kDFHAGdo" />
   <meta name="google-site-verification" content="dJyVyHz6vmpuXC44iIDb6LcZ9mgs-QjyFwINOIr7cuo" />
   <link rel="icon" href="/bendavieportfolio/favicon.ico" sizes="any">
@@ -21,22 +21,32 @@
   <meta property="og:image" content="https://auxo.love/bendavieportfolio/images/01-mask.jpg">
   <meta property="profile:first_name" content="Benjamin">
   <meta property="profile:last_name" content="Davie">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:site_name" content="Ben Davie">
+  <meta property="og:image:width" content="1208">
+  <meta property="og:image:height" content="984">
+  <meta property="og:image:alt" content="Angel Tech, a white sculpted helmet with an iridescent visor, by Ben Davie">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Benjamin (Ben) Davie | Portfolio">
+  <meta name="twitter:description" content="Artist, designer and product developer. University of Utah Multi-Disciplinary Design. Producer, performer and visual lead in AUXO.">
+  <meta name="twitter:image" content="https://auxo.love/bendavieportfolio/images/01-mask.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "mainEntity": {
       "@type": "Person",
+      "@id": "https://auxo.love/portfolio#ben",
       "name": "Benjamin Davie",
+      "image": "https://auxo.love/bendavieportfolio/images/ben-davie.jpg",
       "url": "https://auxo.love/portfolio",
       "alternateName": "Ben Davie",
       "jobTitle": "Artist, Designer, Product Developer",
       "email": "mailto:benjidavie@gmail.com",
       "address": { "@type": "PostalAddress", "addressLocality": "Salt Lake City", "addressRegion": "UT", "addressCountry": "US" },
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Utah" },
-      "memberOf": { "@type": "MusicGroup", "name": "AUXO." },
-      "knowsAbout": ["Industrial design", "Brand design", "Sound design", "Music production", "Fabrication", "Interaction design"],
+      "memberOf": { "@type": "MusicGroup", "@id": "https://auxo.love/#band", "name": "AUXO.", "url": "https://auxo.love/" },
+      "knowsAbout": ["Product design", "Industrial design", "Graphic design", "Installation design", "Soft goods", "Brand design", "Sound design", "Music production", "Fabrication", "Interaction design"],
       "sameAs": [
         "https://auxo.love/portfolio",
         "https://www.linkedin.com/in/benjamin-davie-93631b294/",
@@ -471,6 +481,7 @@
       .js .grid li.pending { opacity: 1; transform: none; }
       .p-reveal { opacity: 1; transform: none; }
     }
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   </style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <script>document.documentElement.classList.add('js');</script>
@@ -503,6 +514,7 @@
   <div id="intro" aria-hidden="true"><button type="button" class="skip" id="intro-skip">Skip ›</button></div>
 
   <main>
+    <h2 class="sr-only">Selected projects</h2>
     <ul class="grid" id="grid"></ul>
   </main>
 
@@ -895,6 +907,26 @@
     li.querySelector('button').addEventListener('click', () => openProject(slug, n, true));
     grid.appendChild(li);
   });
+
+  /* Search engines: the projects as structured data, built from the same list as the grid */
+  {
+    const strip = h => (h || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+    const ld = {
+      '@context': 'https://schema.org', '@type': 'ItemList', name: 'Ben Davie: design projects',
+      itemListElement: order.map((slug, i) => {
+        const pj = projects[slug], tile = tiles.find(t => t[1] === slug);
+        return { '@type': 'ListItem', position: i + 1, item: {
+          '@type': 'CreativeWork', name: strip(pj.title), url: 'https://auxo.love/portfolio#' + slug,
+          description: strip(pj.desc).slice(0, 300), keywords: (pj.tags || []).join(', '),
+          image: 'https://auxo.love/bendavieportfolio/images/' + tile[0],
+          creator: { '@id': 'https://auxo.love/portfolio#ben' }
+        } };
+      })
+    };
+    const tag = document.createElement('script');
+    tag.type = 'application/ld+json'; tag.textContent = JSON.stringify(ld);
+    document.head.appendChild(tag);
+  }
   const lis = [...grid.children];
 
   /* ---------- Float-in, in order ---------- */
