@@ -1,13 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AUXO.</title>
-<meta name="description" content="AUXO. - ben davie + austin cannon. drum and bass from utah. music, shows, merch.">
-<meta property="og:title" content="AUXO.">
-<meta property="og:description" content="we invented music">
+<title>AUXO. | Drum &amp; Bass Duo from Salt Lake City, Utah</title>
+<meta name="description" content="AUXO. is Ben Davie + Austin Cannon, a drum and bass duo from Salt Lake City, Utah. Music, upcoming shows (Kilby Block Party 2027), merch and press.">
+<link rel="canonical" href="https://auxo.love/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:site_name" content="AUXO.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://auxo.love/">
+<meta property="og:title" content="AUXO. | Drum &amp; Bass from Salt Lake City">
+<meta property="og:description" content="we invented music. Ben Davie + Austin Cannon: music, shows, merch.">
 <meta property="og:image" content="https://auxo.love/v2/photos/hero.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="700">
+<meta property="og:image:alt" content="AUXO. (Ben Davie and Austin Cannon) in a green field below red rock cliffs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AUXO. | Drum &amp; Bass from Salt Lake City">
+<meta name="twitter:description" content="we invented music. Ben Davie + Austin Cannon: music, shows, merch.">
+<meta name="twitter:image" content="https://auxo.love/v2/photos/hero.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://auxo.love/#website",
+      "url": "https://auxo.love/",
+      "name": "AUXO.",
+      "alternateName": ["AUXO", "auxo.love"]
+    },
+    {
+      "@type": "MusicGroup",
+      "@id": "https://auxo.love/#band",
+      "name": "AUXO.",
+      "alternateName": "AUXO",
+      "url": "https://auxo.love/",
+      "image": "https://auxo.love/v2/photos/hero.jpg",
+      "logo": "https://auxo.love/v2/logos/auxo-shield.png",
+      "description": "Drum and bass / electronic duo from Salt Lake City, Utah: Ben Davie (producer, DJ) and Austin Cannon (vocals).",
+      "genre": ["Drum and bass", "Electronic"],
+      "foundingLocation": { "@type": "Place", "name": "St. George, Utah" },
+      "location": { "@type": "Place", "name": "Salt Lake City, Utah" },
+      "email": "auxodnb@gmail.com",
+      "member": [
+        { "@type": "OrganizationRole", "roleName": "Producer, DJ", "member": { "@type": "Person", "@id": "https://auxo.love/portfolio#ben", "name": "Ben Davie", "url": "https://auxo.love/portfolio" } },
+        { "@type": "OrganizationRole", "roleName": "Vocals", "member": { "@type": "Person", "name": "Austin Cannon" } }
+      ],
+      "sameAs": [
+        "https://open.spotify.com/artist/0KPOZlGMffk62BFPmkTwUS",
+        "https://music.apple.com/us/artist/auxo/1588260912",
+        "https://www.instagram.com/benauxo/",
+        "https://www.youtube.com/channel/UCe62ClyuCL4p-BwABEvnmMw",
+        "https://soundcloud.com/benauxo",
+        "https://benauxo.bandcamp.com"
+      ]
+    }
+  ]
+}
+</script>
 <link rel="icon" href="v2/logos/auxo-shield.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,13 +166,13 @@ html.rest header > *:not(#star){transition:opacity 1.8s ease}
 <body>
 
 <header>
-<h1 class="sr">AUXO.</h1>
+<h1 class="sr">AUXO. drum and bass duo from Salt Lake City, Utah</h1>
 <pre id="star" role="button" aria-label="AUXO. Click to play or pause, double-click to skip." tabindex="0"></pre>
 <p><i id="tagline">we invented music</i><br>
 <small>ben davie + austin cannon // st. george -&gt; salt lake city // slcdnb records inc</small></p>
 </header>
 
-<img class="hero" src="v2/photos/hero.jpg" alt="Ben with his arms out and Austin sitting cross-legged in a green field below red rock cliffs">
+<img class="hero" src="v2/photos/hero.jpg" alt="AUXO.: Ben Davie with his arms out and Austin Cannon sitting cross-legged in a green field below red rock cliffs">
 
 <hr>
 
@@ -159,7 +212,7 @@ html.rest header > *:not(#star){transition:opacity 1.8s ease}
 <h2>latest</h2>
 <table>
 <tr>
-<td style="width:40%"><img src="v2/covers/sequel-remix.jpg" alt="sequel remix cover"></td>
+<td style="width:40%"><img src="v2/covers/sequel-remix.jpg" alt="sequel (feat. Colin Muir) [Remix] by AUXO. cover art"></td>
 <td>
 <b style="font-size:22px">sequel (feat. Colin Muir) [Remix]</b><br>
 <small>out sept 4, 2026</small>
@@ -364,6 +417,33 @@ $("upcoming").innerHTML = up.length
 $("past").innerHTML = '<table>' + past.map(function(s){ return row(s, false); }).join("") + '</table>';
 $("other-pics").innerHTML = OTHER_PICS.map(fig).join("");
 if (!up.length) $("next-show").style.display = "none";
+
+// search engines: upcoming shows as structured data (rebuilt from SHOWS, so it stays current)
+(function(){
+  var band = { "@type": "MusicGroup", "@id": "https://auxo.love/#band", "name": "AUXO.", "url": "https://auxo.love/" };
+  var ev = up.map(function(s){
+    var parts = s.city.split(", ");
+    var e = {
+      "@context": "https://schema.org", "@type": "MusicEvent",
+      "name": s.title === "AUXO." ? "AUXO. live at " + s.venue : s.title + " (feat. AUXO.)",
+      "startDate": s.date,
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": { "@type": "Place", "name": s.venue,
+        "address": { "@type": "PostalAddress", "addressLocality": parts[0], "addressRegion": parts[1] || "UT", "addressCountry": "US" } },
+      "performer": [band].concat((s.w || "").split(/,\s*/).filter(Boolean).map(function(n){ return { "@type": "MusicGroup", "name": n }; })),
+      "image": "https://auxo.love/" + (s.poster || "v2/photos/hero.jpg"),
+      "description": "AUXO. (drum and bass, Salt Lake City) live at " + s.venue + ", " + s.city + "."
+    };
+    if (s.tickets) e.offers = { "@type": "Offer", "url": s.tickets, "availability": "https://schema.org/InStock" };
+    return e;
+  });
+  if (!ev.length) return;
+  var tag = document.createElement("script");
+  tag.type = "application/ld+json";
+  tag.textContent = JSON.stringify(ev);
+  document.head.appendChild(tag);
+})();
 
 // merch
 $("merch-row").innerHTML = MERCH.map(function(m){
