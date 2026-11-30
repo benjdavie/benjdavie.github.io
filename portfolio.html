@@ -115,8 +115,8 @@
     .loom-wrap { position: absolute; inset: 0; overflow: hidden; }
     .loom-wrap video { width: 100%; height: 100%; object-fit: cover; object-position: center 46%; display: block; }
     /* at rest the pattern is a transparent image, so there's never a visible box around it */
-    .loom-rest { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; display: none; pointer-events: none; }
-    .loom-wrap.rested .loom-rest { display: block; }
+    .loom-rest { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; display: block; opacity: 0; pointer-events: none; }
+    .loom-wrap.rested .loom-rest { opacity: 1; }
     .loom-wrap.rested video { visibility: hidden; }
     .loom-name {
       position: absolute; z-index: 3; left: 58%; top: 51.5%;
@@ -935,8 +935,11 @@
     const intro = document.getElementById('intro'), wrap = document.getElementById('loom-wrap');
     const slot = document.getElementById('loom-slot'), vid = document.getElementById('loom');
     const ROW = 9.0;                       // the row-of-stitches frame it rests on
-    const rest = () => { vid.pause(); try { vid.currentTime = ROW; } catch (e) {} };
-    const settled = () => { rest(); wrap.classList.add('rested'); startGrid(); };
+    // stop on the row; skip the seek when it's already there (a tiny seek can blink a frame in Safari)
+    const rest = () => { vid.pause(); if (Math.abs(vid.currentTime - ROW) > 0.15) try { vid.currentTime = ROW; } catch (e) {} };
+    const restImg = document.getElementById('loom-rest');
+    const stillReady = (restImg && restImg.decode) ? restImg.decode().catch(() => {}) : Promise.resolve();   // decode the resting still up front
+    const settled = () => { wrap.classList.add('rested'); startGrid(); };
     if (reduce || location.hash) {
       intro.remove();
       wrap.classList.add('rested');
@@ -978,10 +981,12 @@
         { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px' },
         { left: to.left + 'px', top: to.top + 'px', width: to.width + 'px', height: to.height + 'px' }
       ], { duration: 850, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
-      anim.onfinish = () => {
+      // hand off to the still image in one frame, and only once it's decoded, so there's no white flash
+      anim.onfinish = () => stillReady.then(() => requestAnimationFrame(() => {
+        wrap.classList.add('rested');
         wrap.classList.remove('flying'); wrap.removeAttribute('style'); anim.cancel();
         document.body.classList.remove('intro-on'); intro.remove(); settled();
-      };
+      }));
     };
     // watch every frame so it stops right on the row instead of overshooting
     // name flashes in beside the first stitch like the GIF, then the stitch fills in over it
