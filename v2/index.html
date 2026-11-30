@@ -66,20 +66,23 @@ td.d{white-space:nowrap;width:1%}
 .disco b{text-decoration:underline}
 .merch td{text-align:center;width:33%}
 .merch img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);display:block}
+.merch .merch-more{justify-content:center;gap:4px}
+.merch .merch-more img{width:44px;height:44px}
 iframe{border:1px solid var(--line);width:100%;background:#fff}
 .box{border:2px dashed var(--line);padding:10px;margin:10px 0}
 .counter{font-family:"Courier New",monospace;background:#000;color:#0f0;padding:1px 6px;letter-spacing:2px;cursor:pointer;border:0;font-size:13px}
 
 /* the song */
 #playbtn{position:fixed;right:12px;bottom:12px;z-index:60;font:bold 15px "Times New Roman",serif;background:var(--hilite);color:#000;border:2px solid #000;padding:8px 12px;cursor:pointer}
-body.shake{animation:shake .12s linear}
+body.shake{animation:shake .45s ease-out}
 @keyframes shake{
-  0%{transform:translate(0,0)} 25%{transform:translate(var(--sx),calc(var(--sx) * -1)) rotate(.4deg)}
-  50%{transform:translate(calc(var(--sx) * -1),var(--sx))} 75%{transform:translate(var(--sx),var(--sx)) rotate(-.4deg)}
-  100%{transform:translate(0,0)}
+  0%{transform:translate(0,0)} 15%{transform:translate(-16px,10px) rotate(-1deg)} 30%{transform:translate(14px,-12px) rotate(1deg)}
+  45%{transform:translate(-10px,6px)} 60%{transform:translate(7px,-5px)} 80%{transform:translate(-3px,2px)} 100%{transform:translate(0,0)}
 }
-.flash{position:fixed;inset:0;background:var(--hilite);z-index:100;pointer-events:none;animation:flash .5s ease-out forwards}
-@keyframes flash{from{opacity:.9}to{opacity:0}}
+/* drop a 90s sky gif in photos/ named sky.gif. it tiles like an old geocities page */
+html.skymode{background:#87ceeb url(photos/sky.gif) repeat fixed}
+html.skymode body{background:rgba(255,255,255,.88);padding:12px;outline:2px solid #000}
+html.skymode.slc body{background:rgba(0,0,0,.85)}
 .falling{position:fixed;top:-80px;z-index:90;pointer-events:none;width:90px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
 #secret{display:none}
@@ -135,9 +138,9 @@ dialog img{max-height:78vh;display:block}
 <hr>
 
 <h2 id="listen">listen</h2>
-<p>4LOVE is playing on this page. hit the yellow button (bottom right) if it isn't. wait for the drop.</p>
+<p>4LOVE is playing on this page. hit the yellow button (bottom right) if it isn't. wait for the drop (0:31).</p>
 <div id="player-slot"></div>
-<p><a href="https://ffm.to/circa">stream on spotify / apple / everywhere</a></p>
+<p><a href="https://open.spotify.com/artist/0KPOZlGMffk62BFPmkTwUS">AUXO. on spotify</a> | <a href="https://ffm.to/circa">stream everywhere</a></p>
 
 <h2>latest</h2>
 <table>
@@ -189,6 +192,7 @@ dialog img{max-height:78vh;display:block}
 <a href="https://www.youtube.com/channel/UCe62ClyuCL4p-BwABEvnmMw">youtube</a> |
 <a href="https://soundcloud.com/benauxo">soundcloud</a> |
 <a href="https://benauxo.bandcamp.com">bandcamp</a> |
+<a href="https://open.spotify.com/artist/0KPOZlGMffk62BFPmkTwUS">spotify</a> |
 <a href="https://music.apple.com/us/artist/auxo/1588260912">apple music</a>
 </p>
 
@@ -210,7 +214,7 @@ dialog img{max-height:78vh;display:block}
 /* ======== EDIT STUFF HERE ======== */
 
 /* SPOTIFY: artist page > share > copy link. paste the part after /artist/ */
-var SPOTIFY_ARTIST_ID = "";
+var SPOTIFY_ARTIST_ID = "0KPOZlGMffk62BFPmkTwUS";
 
 /* when the bass drops in 4LOVE (seconds) */
 var DROP_AT = 31.15;
@@ -273,13 +277,17 @@ var OTHER_PICS = [
 ];
 
 /* MERCH */
+/* first pic is the big one, the rest show up small underneath. all merch pics by ben */
 var MERCH = [
-  { name: "Copyright Tee", price: "$19", note: "designed by GGBOI, screen printed in slc",
-    img: "https://f4.bcbits.com/img/0042514626_10.jpg", url: "https://benauxo.bandcamp.com/merch/copyright-tee-auxo" },
+  { name: "Copyright Tee", price: "$19", note: "designed by GGBOI, screen printed in slc. comes w/ AUXILIARY digital",
+    pics: ["merch/tee-1.jpg", "merch/tee-2.jpg", "merch/tee-3.jpg", "merch/tee-4.jpg", "merch/tee-5.jpg"],
+    url: "https://benauxo.bandcamp.com/merch/copyright-tee-auxo" },
   { name: "CIRCA (clear CD)", price: "$10", note: "only 15 made!! art by me",
-    img: "https://f4.bcbits.com/img/0038678432_10.jpg", url: "https://benauxo.bandcamp.com/album/circa" },
-  { name: "AUXILIARY CD", price: "$10", note: "limited cd",
-    img: "covers/auxiliary.jpg", url: "https://benauxo.bandcamp.com/album/auxiliary" }
+    pics: ["merch/circa-cd-1.jpg", "merch/circa-cd-2.jpg", "merch/circa-cd-3.jpg", "merch/circa-cd-4.jpg"],
+    url: "https://benauxo.bandcamp.com/album/circa" },
+  { name: "AUXILIARY CD", price: "$10", note: "hand made case, only 10 made. sent with love from us 2 u",
+    pics: ["merch/auxiliary-cd-1.jpg", "merch/auxiliary-cd-2.jpg", "merch/auxiliary-cd-3.jpg", "merch/auxiliary-cd-4.jpg"],
+    url: "https://benauxo.bandcamp.com/album/auxiliary" }
 ];
 
 /* PRESS */
@@ -334,7 +342,11 @@ if (!up.length) $("next-show").style.display = "none";
 
 // merch
 $("merch-row").innerHTML = MERCH.map(function(m){
-  return '<td><a href="' + esc(m.url) + '"><img src="' + esc(m.img) + '" alt="' + esc(m.name) + '" loading="lazy"></a>' +
+  var more = m.pics.slice(1).map(function(src, i){
+    return '<img src="' + esc(src) + '" alt="' + esc(m.name) + ' photo ' + (i + 2) + '" data-by="ben davie" loading="lazy">';
+  }).join("");
+  return '<td><a href="' + esc(m.url) + '"><img src="' + esc(m.pics[0]) + '" alt="' + esc(m.name) + '" loading="lazy"></a>' +
+    '<div class="pics merch-more">' + more + '</div>' +
     '<p><a href="' + esc(m.url) + '"><b>' + esc(m.name) + '</b></a><br>' + esc(m.price) + '<br><small>' + esc(m.note) + '</small></p></td>';
 }).join("");
 
@@ -371,52 +383,33 @@ document.querySelectorAll(".logo").forEach(function(el){
 });
 
 /* ---------- the song + the drop ---------- */
-var song = $("song"), btn = $("playbtn"), started = false, ctx, analyser, bins, lastT = 0;
+var song = $("song"), btn = $("playbtn"), started = false, lastT = 0;
 var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function setBtn(){ var on = !song.paused; btn.innerHTML = on ? "&#10074;&#10074; pause 4LOVE" : "&#9654; play 4LOVE"; btn.setAttribute("aria-pressed", on); }
-function startAudioGraph(){
-  if (ctx) return;
-  try {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    var src = ctx.createMediaElementSource(song);
-    analyser = ctx.createAnalyser(); analyser.fftSize = 512;
-    analyser.smoothingTimeConstant = 0.3; analyser.minDecibels = -70; analyser.maxDecibels = -5;
-    src.connect(analyser); analyser.connect(ctx.destination);
-    bins = new Uint8Array(analyser.frequencyBinCount);
-  } catch (err) { ctx = null; }
-}
-function play(){ startAudioGraph(); if (ctx && ctx.state === "suspended") ctx.resume(); return song.play().then(setBtn, setBtn); }
+function play(){ return song.play().then(setBtn, setBtn); }
 btn.addEventListener("click", function(e){ e.stopPropagation(); started = true; if (song.paused) play(); else { song.pause(); setBtn(); } });
 song.addEventListener("pause", setBtn); song.addEventListener("play", setBtn);
 
 // browsers block sound until you touch the page, so it starts on your first click / key
 song.play().then(function(){ started = true; setBtn(); }).catch(function(){});
 function firstTouch(e){
-  if (!ctx) { startAudioGraph(); if (ctx) ctx.resume(); }   // the shake needs a click before it can hear the bass
   if (started || e.target === btn) return;
   started = true; play();
 }
 document.addEventListener("pointerdown", firstTouch);
 document.addEventListener("keydown", firstTouch);
 
-function bass(){ analyser.getByteFrequencyData(bins); var s = 0; for (var i = 1; i < 6; i++) s += bins[i]; return s / 5; }
-function shake(px){ document.body.style.setProperty("--sx", px + "px"); document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake"); }
-function flash(){ var f = document.createElement("div"); f.className = "flash"; document.body.appendChild(f); setTimeout(function(){ f.remove(); }, 600); }
-// after the drop, every kick shakes the page
-var avgBass = 0, lastKick = 0;
+// one big shake on the downbeat of the drop, then the sky comes in
+function shake(){ document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake"); }
+function sky(on){ document.documentElement.classList.toggle("skymode", on); }
 (function tick(){
   requestAnimationFrame(tick);
   if (song.paused) return;
   var t = song.currentTime;
-  if (t < lastT - 1) avgBass = 0;                       // song looped
-  if (lastT < DROP_AT && t >= DROP_AT) { flash(); if (!calm) shake(14); lastKick = t; }
+  if (lastT < DROP_AT && t >= DROP_AT) { if (!calm) shake(); sky(true); }
+  if (t < DROP_AT && lastT >= DROP_AT) sky(false);     // song looped or got rewound
   lastT = t;
-  if (!analyser) return;
-  var b = bass();
-  avgBass = avgBass * 0.92 + b * 0.08;
-  if (calm || t < DROP_AT) return;
-  if (b > avgBass + 6 && b > 120 && t - lastKick > 0.22) { lastKick = t; shake(Math.min(10, 4 + (b - avgBass) / 3)); }
 })();
 
 /* ---------- easter eggs ---------- */
