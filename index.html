@@ -48,7 +48,6 @@ header{position:relative;text-align:center;padding-top:8px}
 .logo{cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;position:relative;z-index:5}
 .logo.dragging{cursor:grabbing;z-index:50}
 #star{width:min(520px,92%)}
-#shield{width:64px;position:absolute;right:0;top:0}
 .spin{animation:spin .8s linear}
 @keyframes spin{to{rotate:360deg}}
 
@@ -93,7 +92,6 @@ dialog img{max-height:78vh;display:block}
   .disco{grid-template-columns:repeat(2,1fr)}
   .merch td{display:block;width:auto;border-bottom:0}
   .merch tr td:last-child{border-bottom:1px solid var(--line)}
-  #shield{width:48px}
 }
 @media (prefers-reduced-motion:reduce){
   body.shake,.spin,.falling{animation:none}
@@ -112,10 +110,9 @@ html.rest header > *:not(#star){transition:opacity .9s ease}
 <header>
 <h1 class="sr">AUXO.</h1>
 <img id="star" class="logo" src="v2/logos/auxo-star.svg" alt="AUXO. star logo" draggable="false">
-<img id="shield" class="logo" src="v2/logos/auxo-shield.png" alt="AUXO. shield logo" draggable="false">
 <p><i>we invented music</i><br>
 <small>ben davie + austin cannon // st. george -&gt; salt lake city // slcdnb records inc</small><br>
-<small>(u can drag the logos around)</small></p>
+<small>(u can drag the logo around)</small></p>
 </header>
 
 <img class="hero" src="v2/photos/hero.jpg" alt="Ben with his arms out and Austin sitting cross-legged in a green field below red rock cliffs">
@@ -455,7 +452,7 @@ function starRain(){
   }
 }
 var shieldClicks = 0;
-$("shield").addEventListener("click", function(){
+$("star").addEventListener("click", function(){
   if (this.dataset.moved) return;
   shieldClicks++;
   this.classList.remove("spin"); void this.offsetWidth; this.classList.add("spin");
