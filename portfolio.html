@@ -1627,10 +1627,11 @@
   (() => {
     const grid = document.getElementById('grid');
     if (!grid) return;
+    // each list is the order those projects line up in when that role is clicked
     const ROLES = {
-      artist:   ['auxo', 'live-set', 'shaped-by-water', 'design-clinic', 'deep-map', 'dream-catcher', 'stone-chords', 'capital-story', 'angel-tech', 'barriers'],
-      designer: ['the-grit', 'plus-money', 'auxo', 'airbnb-redesign', 'kyote-flowstate', 'elevator-carryall', 'angel-tech', 'capital-story', 'desk-lamp'],
-      product:  ['keyboard-redesign', 'lost-toy-speaker', 'pojilnir', 'twinthesizer', 'desk-lamp', 'elevator-carryall', 'kyote-flowstate', 'angel-tech', 'barriers']
+      artist:   ['live-set', 'auxo', 'stone-chords', 'angel-tech', 'design-clinic', 'shaped-by-water', 'deep-map', 'dream-catcher', 'capital-story', 'barriers'],
+      designer: ['angel-tech', 'the-grit', 'plus-money', 'auxo', 'elevator-carryall', 'kyote-flowstate', 'desk-lamp', 'airbnb-redesign', 'capital-story'],
+      product:  ['angel-tech', 'keyboard-redesign', 'elevator-carryall', 'pojilnir', 'lost-toy-speaker', 'kyote-flowstate', 'desk-lamp', 'twinthesizer', 'barriers']
     };
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const original = [...grid.children];
@@ -1651,7 +1652,9 @@
       const picks = role ? ROLES[role] : null;
       original.forEach(li => li.classList.toggle('dim', !!picks && !picks.includes(li.dataset.slug)));
       if (!picks) return arrange(original);
-      arrange([...original.filter(li => picks.includes(li.dataset.slug)), ...original.filter(li => !picks.includes(li.dataset.slug))]);
+      // picked projects go first, in the order listed above; the rest keep their usual order
+      const rank = li => picks.indexOf(li.dataset.slug);
+      arrange([...original.filter(li => rank(li) > -1).sort((a, b) => rank(a) - rank(b)), ...original.filter(li => rank(li) < 0)]);
     };
     let current = null;
     buttons.forEach(b => b.addEventListener('click', () => { current = current === b.dataset.role ? null : b.dataset.role; setRole(current); }));
