@@ -53,8 +53,7 @@ header{position:relative;text-align:center;padding-top:8px}
 table{border-collapse:collapse;width:100%}
 td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
 td.d{white-space:nowrap;width:1%}
-.band td{width:50%;padding:4px}
-.band img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.hero{display:block;width:100%;height:auto;border:2px solid var(--line);margin-top:6px}
 .credit{font-size:12px;font-style:italic}
 .pics{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .pics figure{margin:0}
@@ -112,12 +111,7 @@ dialog img{max-height:78vh;display:block}
 <small>(u can drag the logos around)</small></p>
 </header>
 
-<table class="band">
-<tr>
-<td><img src="photos/auxo-band.jpg" alt="Ben and Austin by a lake with city buildings behind them"><div class="credit">photo: ben davie</div></td>
-<td><img src="photos/auxo-bandcamp.jpg" alt="Ben and Austin in a backyard, Austin in an AUXO shirt"><div class="credit">photo: ben davie</div></td>
-</tr>
-</table>
+<img class="hero" src="photos/hero.jpg" alt="Ben with his arms out and Austin sitting cross-legged in a green field below red rock cliffs">
 
 <hr>
 
@@ -138,7 +132,7 @@ dialog img{max-height:78vh;display:block}
 <hr>
 
 <h2 id="listen">listen</h2>
-<p>4LOVE is playing on this page. hit the yellow button (bottom right) if it isn't. wait for the drop (0:31).</p>
+<p>4LOVE is playing on this page. hit the yellow button (bottom right) if it isn't.</p>
 <div id="player-slot"></div>
 <p><a href="https://open.spotify.com/artist/0KPOZlGMffk62BFPmkTwUS">AUXO. on spotify</a> | <a href="https://ffm.to/circa">stream everywhere</a></p>
 
@@ -273,7 +267,9 @@ var SHOWS = [
 /* pics that aren't tied to a date */
 var OTHER_PICS = [
   { src: "photos/timemachine.jpg", by: "@culture.breach (Sheaden Stevens)", cap: "live at Time Machine Skate Shop, SLC" },
-  { src: "photos/dan-davie.jpg", by: "Dan Davie", cap: "baby ben making beats" }
+  { src: "photos/dan-davie.jpg", by: "Dan Davie", cap: "baby ben making beats" },
+  { src: "photos/auxo-band.jpg", by: "ben davie", cap: "ben + austin" },
+  { src: "photos/auxo-bandcamp.jpg", by: "ben davie", cap: "austin in the og shirt" }
 ];
 
 /* MERCH */
