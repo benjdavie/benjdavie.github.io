@@ -130,6 +130,14 @@
     .can-blend .loom-wrap.flying { mix-blend-mode: darken; }
     .loom-wrap:not(.flying) .loom-name { display: none; }
     .loom-wrap:not(.flying) { pointer-events: auto; cursor: pointer; }
+    /* secret: click the lopapeysa a bunch and a link to the music page shows up under it */
+    .loom-secret {
+      position: absolute; right: 0; top: calc(100% + .35rem); pointer-events: auto;
+      font-family: var(--mono); font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink);
+      opacity: 0; transform: translateY(-6px); visibility: hidden; transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1), visibility 0s .5s;
+    }
+    .loom-secret.on { opacity: 1; transform: none; visibility: visible; transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+    .loom-secret:hover { color: var(--muted); }
     .party-pill {
       position: fixed; left: 18px; bottom: 18px; z-index: 90; display: flex; align-items: center; gap: 10px;
       padding: 9px 14px 9px 12px; border-radius: 999px; font-family: var(--mono); font-size: .62rem; letter-spacing: .18em; color: var(--ink);
@@ -460,6 +468,7 @@
       <span>Ben Davie</span>
       <nav class="nav">
         <a href="#resume" id="resume-link">Resume</a>
+        <a href="/">Music</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -474,6 +483,7 @@
         <img class="loom-rest" id="loom-rest" src="/bendavieportfolio/images/lopapeysa-rest.png" alt="" aria-hidden="true">
         <video id="loom" src="/bendavieportfolio/images/lopapeysa-v3.mp4" poster="/bendavieportfolio/images/lopapeysa-poster-v2.jpg" muted playsinline preload="auto"></video>
       </div>
+      <a class="loom-secret" id="loom-secret" href="/">You found it → hear my music at auxo.love</a>
     </div>
   </header>
   <div id="intro" aria-hidden="true"><button type="button" class="skip" id="intro-skip">Skip ›</button></div>
@@ -491,7 +501,7 @@
       <div class="about-text">
         <p>I’m Benjamin (Ben) Davie, a designer and electronic music producer based in Salt Lake City, Utah. <em>I study Multi-Disciplinary Design at the University of Utah and graduate in Spring 2027.</em></p>
         <p>I have experience in 3D modeling, graphic design and prepress, and I like exploring ideas across mediums, from wearables and speakers to merch. I especially love installation design. <em>My design philosophy is centered on efficiency and function, thoughtfully paired with beauty.</em></p>
-        <p>I’m outgoing and always up to connect with new people. <em>I’m also one half of the electronic duo AUXO., where I produce the records, play the shows and run the visual side.</em></p>
+        <p>I’m outgoing and always up to connect with new people. <em>I’m also one half of the electronic duo <a href="/">AUXO.</a>, where I produce the records, play the shows and run the visual side.</em></p>
       </div>
       <ul class="about-facts">
         <li><span>Based in</span><div>Salt Lake City, Utah</div></li>
@@ -1595,5 +1605,15 @@
     else if (current && e.key === 'Escape') closeProject(false);
   });
   </script>
+<script>
+  /* click the lopapeysa 8 times and the music link appears under it */
+  (() => {
+    const wrap = document.getElementById('loom-wrap'), link = document.getElementById('loom-secret');
+    if (!wrap || !link) return;
+    let n = 0;
+    const scroll = document.querySelector('.scroll');
+    wrap.addEventListener('click', () => { if (++n >= 8) { link.classList.add('on'); if (scroll) scroll.style.visibility = 'hidden'; } });
+  })();
+</script>
 </body>
 </html>
