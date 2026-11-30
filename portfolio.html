@@ -1687,33 +1687,30 @@
   })();
 </script>
 <script>
-  /* page-flip when a project opens, soft thud when it closes (same sounds as the Sound Playground study) */
+  /* click sounds: real hits from the Lopapeysa soundtrack (same hits as clicking the pattern) */
   (() => {
-    let AC = null, OUT = null;
-    const ac = () => { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); OUT = AC.createGain(); OUT.gain.value = .55; OUT.connect(AC.destination); } catch (e) { AC = null; } } if (AC && AC.state === 'suspended') AC.resume(); return AC; };
-    const env = (g, t0, a, d, peak) => { g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + a); g.gain.exponentialRampToValueAtTime(0.0001, t0 + a + d); };
-    const osc = (type, f, t0, dur, peak) => { const c = ac(); if (!c) return null; const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0); env(g, t0, .005, dur, peak); o.connect(g); g.connect(OUT); o.start(t0); o.stop(t0 + dur + .05); return o; };
-    const noise = (c, sec, shape) => { const b = c.createBuffer(1, Math.floor(c.sampleRate * sec), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * shape(i / d.length); return b; };
-    const flip = first => {
-      const c = ac(); if (!c) return; const t = c.currentTime, len = .42;
-      const src = c.createBufferSource(); src.buffer = noise(c, len, x => Math.pow(Math.sin(Math.PI * Math.min(1, x * 1.15)), 1.6) * (.55 + .45 * Math.sin(x * Math.PI * 9 + Math.random() * .6)));
-      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .7; bp.frequency.setValueAtTime(900, t); bp.frequency.exponentialRampToValueAtTime(3800, t + len * .8);
-      const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 350; const g = c.createGain(); g.gain.value = first ? .5 : .42;
-      src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(OUT); src.start(t);
-      const tap = c.createBufferSource(); tap.buffer = noise(c, .05, x => Math.pow(1 - x, 3));
-      const tf = c.createBiquadFilter(); tf.type = 'lowpass'; tf.frequency.value = 1800; const tg = c.createGain(); tg.gain.value = .35; tap.connect(tf); tf.connect(tg); tg.connect(OUT); tap.start(t + len * .82);
-      if (first) { const o = osc('sine', 110, t, .18, .25); if (o) o.frequency.exponentialRampToValueAtTime(70, t + .15); }
+    const HITS = [0.31,0.44,0.55,0.68,0.95,1.15,1.34,1.5,1.59,1.75,1.88,2.08,2.25,2.46,2.55,2.71,2.8,2.91,3.09,6.03,6.13,6.23,6.37,6.51,6.65,6.8,6.95,7.06,9.4,9.5,9.59,9.77,9.87,10.29,10.51,10.71,10.91,11.18,11.32,11.44,11.54,11.65,11.8,11.96,12.1,12.21,12.34];
+    let ac = null, buf = null, n = 0;
+    const ready = () => {
+      if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return Promise.resolve(null); ac = new AC();
+        buf = fetch('/bendavieportfolio/images/lopapeysa-sound.m4a').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).catch(() => null); }
+      if (ac.state === 'suspended') ac.resume();
+      return buf;
     };
-    const thud = () => {
-      const c = ac(); if (!c) return; const t = c.currentTime; const o = osc('sine', 95, t, .16, .35); if (o) o.frequency.exponentialRampToValueAtTime(55, t + .14);
-      const n = c.createBufferSource(); n.buffer = noise(c, .08, x => Math.pow(1 - x, 2)); const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1200; const g = c.createGain(); g.gain.value = .4; n.connect(f); f.connect(g); g.connect(OUT); n.start(t);
-    };
+    // play one hit; rate < 1 makes it a little lower for closing
+    const hit = (rate = 1, vol = .9) => ready().then(b => {
+      if (!b) return;
+      const at = ac.currentTime, st = Math.max(0, HITS[n++ % HITS.length] - 0.015);
+      const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = b; src.playbackRate.value = rate;
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at + 0.006); g.gain.setTargetAtTime(0, at + 0.14, 0.05);
+      src.connect(g).connect(ac.destination); src.start(at, st, 0.4);
+    });
     const grid = document.getElementById('grid'), proj = document.getElementById('project');
-    if (grid) grid.addEventListener('click', e => { if (e.target.closest('button')) flip(true); });
-    if (proj) proj.addEventListener('click', e => { const b = e.target.closest('button'); if (b && /next project/i.test(b.textContent)) flip(false); });
-    ['p-close', 'r-close'].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener('click', thud); });
-    const rl = document.getElementById('resume-link'); if (rl) rl.addEventListener('click', () => flip(true));
-    addEventListener('keydown', e => { if (e.key === 'Escape' && (proj && proj.classList.contains('open') || location.hash === '#resume')) thud(); });
+    if (grid) grid.addEventListener('click', e => { if (e.target.closest('button')) hit(); });
+    if (proj) proj.addEventListener('click', e => { const b = e.target.closest('button'); if (b && /next project/i.test(b.textContent)) hit(); });
+    ['p-close', 'r-close'].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener('click', () => hit(.82, .8)); });
+    const rl = document.getElementById('resume-link'); if (rl) rl.addEventListener('click', () => hit());
+    addEventListener('keydown', e => { if (e.key === 'Escape' && (proj && proj.classList.contains('open') || location.hash === '#resume')) hit(.82, .8); });
   })();
 </script>
 </body>
