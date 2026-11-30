@@ -141,8 +141,7 @@ html.rest header > *:not(#star){transition:opacity .9s ease}
 <h1 class="sr">AUXO.</h1>
 <img id="star" class="logo" src="v2/logos/auxo-star.svg" alt="AUXO. star logo" draggable="false">
 <p><i>we invented music</i><br>
-<small>ben davie + austin cannon // st. george -&gt; salt lake city // slcdnb records inc</small><br>
-<small>(u can drag the logo around)</small></p>
+<small>ben davie + austin cannon // st. george -&gt; salt lake city // slcdnb records inc</small></p>
 </header>
 
 <img class="hero" src="v2/photos/hero.jpg" alt="Ben with his arms out and Austin sitting cross-legged in a green field below red rock cliffs">
@@ -167,7 +166,6 @@ html.rest header > *:not(#star){transition:opacity .9s ease}
 <hr>
 
 <h2 id="listen">listen</h2>
-<p>our songs play from the deck in the bottom corner. hit play, skip with the arrows, and grab the record to scratch it.</p>
 <p><b>4LOVE - official music video</b></p>
 <div class="video"><iframe id="mv" title="4LOVE - AUXO. [Official Music Video]"
   src="https://www.youtube.com/embed/yZAhxB0i4Cw?enablejsapi=1&rel=0"
@@ -236,8 +234,7 @@ html.rest header > *:not(#star){transition:opacity .9s ease}
 
 <center>
 <small>© AUXO. // slcdnb records inc</small><br>
-<small>you are visitor # <button class="counter" id="counter" title="click me">000420</button></small><br>
-<small>psst. there are secrets on this page</small>
+<small>you are visitor # <button class="counter" id="counter">000420</button></small><br>
 <p id="secret" class="box">u found it. ben + austin, making little funny songs since 2019. <span class="mark">ur so la.</span></p>
 </center>
 
@@ -288,7 +285,6 @@ html.rest header > *:not(#star){transition:opacity .9s ease}
       <button type="button" id="playbtn" aria-label="Play">&#9654;</button>
       <button type="button" id="next" aria-label="Next song">&#9197;</button>
     </div>
-    <small>grab the record to scratch</small>
   </div>
 </div>
 
@@ -697,7 +693,7 @@ $("star").addEventListener("click", function(){
 $("star").addEventListener("dblclick", function(){ this.classList.remove("spin"); void this.offsetWidth; this.classList.add("spin"); });
 var count = 420;
 $("counter").addEventListener("click", function(){ count++; this.textContent = String(count).padStart(6, "0"); if (count === 444) starRain(); });
-console.log("%cAUXO.", "font:900 40px Times;color:#0000ee", "\nhey nerd. try typing auxo, drop or love on the page. or the konami code.");
+console.log("%cAUXO.", "font:900 40px Times;color:#0000ee");
 </script>
 <script>
 // star first, then the rest of the page comes in
