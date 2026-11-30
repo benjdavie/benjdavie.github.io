@@ -27,9 +27,9 @@ html.slc{ --bg:#000; --text:#fff; --link:#7fd4ff; --visited:#d0a8ff; --line:#fff
 body{
   background:var(--bg);
   color:var(--text);
-  font-family:"DM Mono", monospace;
-  font-size:14px;
-  line-height:1.6;
+  font-family:"Neue Haas Grotesk Display Pro","Helvetica Neue","Cabinet Grotesk",Helvetica,Arial,sans-serif;
+  font-size:17px;
+  line-height:1.45;
   margin:16px auto;
   padding:0 16px;
   max-width:760px;
@@ -40,7 +40,7 @@ a:focus-visible,button:focus-visible{outline:2px dotted var(--text);outline-offs
 h2{font-family:"Neue Haas Grotesk Display Pro","Helvetica Neue","Cabinet Grotesk",sans-serif;font-weight:300;font-size:34px;letter-spacing:-.01em;margin:34px 0 10px}
 hr{border:0;border-top:2px solid var(--line);margin:24px 0}
 img{max-width:100%;height:auto}
-small{font-size:12px}
+small{font-size:13px}
 .mark{background:var(--hilite);color:#000}
 .nav a{margin-right:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -76,10 +76,10 @@ iframe{border:1px solid var(--line);width:100%;background:#fff}
 /* the song */
 /* the logo is the player: an ASCII AUXO. with the EQ inside it; grab the O to scratch */
 #star{display:inline-block;margin:0 auto;font:500 10px/1 "DM Mono",monospace;letter-spacing:0;white-space:pre;color:var(--text);user-select:none;-webkit-user-select:none;touch-action:none;outline:none;text-align:left}
-#star.on-o{cursor:grab}#star.grab{cursor:grabbing}
+#star{cursor:grab}#star.grab{cursor:grabbing}
 #star:focus-visible{outline:2px dotted var(--text);outline-offset:6px}
 html.slc #star{filter:none}
-#star{cursor:pointer}
+
 body.shake{animation:shake .45s ease-out}
 @keyframes shake{
   0%{transform:translate(0,0)} 15%{transform:translate(-16px,10px) rotate(-1deg)} 30%{transform:translate(14px,-12px) rotate(1deg)}
@@ -471,32 +471,35 @@ platter.addEventListener("dblclick", function(e){
 });
 paintUI();
 
-// scratching: grab the record and move it back and forth
-function angle(e){ var c = oCenter(); return Math.atan2(e.clientY - c[1], e.clientX - c[0]); }
-var aPrev = 0, tPrev = 0, vel = 0;
+// scratching: grab anywhere on the logo and drag left / right (a plain click still plays / pauses)
+var xPrev = 0, tPrev = 0, vel = 0, downX = null, downId = null;
 platter.addEventListener("pointerdown", function(e){
-  if (!isOHit(e)) return;
-  e.preventDefault(); e.stopPropagation();
+  if (e.button > 0) return;
+  e.preventDefault();
+  downX = e.clientX; downId = e.pointerId; xPrev = e.clientX; tPrev = e.timeStamp;
+});
+function beginScratch(e){
   if (!ensureCtx()) return;
   started = true;
   platter.setPointerCapture(e.pointerId); platter.classList.add("grab");
-  aPrev = angle(e); tPrev = e.timeStamp; vel = 0; lastMove = performance.now();
+  vel = 0; lastMove = performance.now();
   wasPlaying = playing; scratching = true;
   load(cur).then(function(){ if (scratching) { if (!src) startSrc(1, .0001); else setRate(.0001); } });
-});
+}
 platter.addEventListener("pointermove", function(e){
-  if (!scratching || !bufs[cur]) return;
-  var a = angle(e), da = a - aPrev;
-  if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
-  var dt = Math.max((e.timeStamp - tPrev) / 1000, .004);
-  aPrev = a; tPrev = e.timeStamp; lastMove = performance.now();
-  spin += da;
-  var v = (da / (2 * Math.PI)) * ROT / dt;          // seconds of audio per second
+  if (downX === null || e.pointerId !== downId) return;
+  if (!scratching) { if (Math.abs(e.clientX - downX) < 5) return; beginScratch(e); }
+  if (!bufs[cur]) return;
+  var dx = e.clientX - xPrev, dt = Math.max((e.timeStamp - tPrev) / 1000, .004);
+  xPrev = e.clientX; tPrev = e.timeStamp; lastMove = performance.now();
+  // dragging across the whole logo = about 2.5 seconds of audio
+  var v = (dx / platter.getBoundingClientRect().width) * 2.5 / dt;
   vel = vel * .5 + v * .5;
   var dir = vel >= 0 ? 1 : -1, r = Math.min(Math.abs(vel), 4);
   if (dir !== srcDir || !src) startSrc(dir, r); else setRate(r);
 });
 function letGo(){
+  downX = null;
   if (!scratching) return;
   scratching = false; justScratched = true; setTimeout(function(){ justScratched = false; }, 400); platter.classList.remove("grab");
   if (wasPlaying) { playing = true; startSrc(1, 1); } else stopSrc();
@@ -590,7 +593,6 @@ function oCenter(){
   var r = platter.getBoundingClientRect();
   return [r.left + (oBox[2] + oBox[3] + 1) / 2 / COLS * r.width, r.top + (oBox[0] + oBox[1] + 1) / 2 / ROWS * r.height];
 }
-platter.addEventListener("pointermove", function(e){ if (!scratching) platter.classList.toggle("on-o", isOHit(e)); });
 var LOUD = "@#%*", QUIET = ":";
 function drawAscii(levels){
   if (!logoMask) return;
