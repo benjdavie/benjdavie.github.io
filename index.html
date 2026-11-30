@@ -21,7 +21,7 @@
   --link:#0000ee;
   --visited:#551a8b;
   --hilite:#ffff00;
-  --on:#ff1f6b;      /* the color the text turns while the song is playing */
+  --on:#5a9216;      /* the color the text turns while the song is playing */
   --line:#000000;
 }
 html.slc{ --bg:#000; --text:#fff; --link:#7fd4ff; --visited:#d0a8ff; --line:#fff; }
@@ -627,7 +627,7 @@ function sky(on){}
 var everPlayed = false, waveFrom = null, waveRaf = 0;
 function wave(on){
   var css = getComputedStyle(document.documentElement);
-  var ON = css.getPropertyValue("--on").trim() || "#ff1f6b", OFF = css.getPropertyValue("--text").trim() || "#000";
+  var ON = css.getPropertyValue("--on").trim() || "#5a9216", OFF = css.getPropertyValue("--text").trim() || "#000";
   var r = platter.getBoundingClientRect();
   var o = waveFrom || [r.left + r.width / 2, r.top + r.height / 2]; waveFrom = null;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
