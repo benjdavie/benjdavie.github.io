@@ -257,7 +257,7 @@ var RELEASES = [
 ];
 
 /* SHOWS. they move from upcoming to past by themselves.
-   poster: the show flyer. pics: { src: "v2/photos/x.jpg", by: "who took it" } */
+   poster: the show flyer. link: a page about the show. watch: a video of the set. pics: { src: "v2/photos/x.jpg", by: "who took it" } */
 var SHOWS = [
   { date: "2026-12-02", title: "Netsylph album release party", venue: "International", city: "Salt Lake City, UT" },
   { date: "2026-12-12", title: "AUXO.", venue: "International", city: "Salt Lake City, UT",
@@ -285,6 +285,10 @@ var SHOWS = [
             { src: "v2/photos/slug-3.jpg", by: "Jess Gruneisen / SLUG Magazine" } ] },
   { date: "2024-06-18", title: "AUXO.", venue: "Kilby Court", city: "Salt Lake City, UT",
     w: "LUCY, Mongoose Theatre", poster: "v2/photos/poster-2024-06-18-kilby.jpg" },
+  { date: "2023-12-29", title: "Limewire.zone Session 8", venue: "MF9 HQ", city: "Orem, UT",
+    w: "DJ Fora, ://Terminal, CAPS LOCK, SLC JR", link: "https://limewire.zone/session8/", watch: "https://www.youtube.com/watch?v=ocz1brclLcQ" },
+  { date: "2023-06-22", title: "Limewire.zone Session 17", venue: "MF9 HQ", city: "Orem, UT",
+    w: "Jiggy J, ://Terminal, SLC JR", link: "https://limewire.zone/session17/", watch: "https://www.youtube.com/watch?v=wP8THU8IPP8" },
   { date: "2023-02-18", title: "True Bliss Exhibition", venue: "Kilby Court", city: "Salt Lake City, UT",
     w: "Isaiah Hardt, Pale Dream, ANGELBOY, Faith" }
 ];
@@ -350,6 +354,7 @@ function row(s, isUp){
     (isUp ? '<span class="mark"><b>' + esc(s.title) + '</b></span>' : esc(s.title)) +
     (s.w ? ' <small>w/ ' + esc(s.w) + '</small>' : '') +
     '<br><small>' + esc(s.venue) + ', ' + esc(s.city) + '</small>' +
+    (s.link || s.watch ? '<br><small>' + [s.link ? '<a href="' + esc(s.link) + '">info</a>' : '', s.watch ? '<a href="' + esc(s.watch) + '">watch the set</a>' : ''].filter(Boolean).join(" | ") + '</small>' : '') +
     (isUp && s.tickets ? '<br><a href="' + esc(s.tickets) + '"><b>GET TICKETS</b></a>' : '') +
     (pics.length ? '<div class="pics">' + pics.map(fig).join("") + '</div>' : '') +
     '</td></tr>';
