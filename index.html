@@ -21,15 +21,16 @@
   --link:#0000ee;
   --visited:#551a8b;
   --hilite:#ffff00;
+  --on:#ff1f6b;      /* the color the text turns while the song is playing */
   --line:#000000;
 }
 html.slc{ --bg:#000; --text:#fff; --link:#7fd4ff; --visited:#d0a8ff; --line:#fff; }
 body{
   background:var(--bg);
   color:var(--text);
-  font-family:"DM Mono", monospace;
-  font-size:14px;
-  line-height:1.6;
+  font-family:"Neue Haas Grotesk Display Pro","Helvetica Neue","Cabinet Grotesk",Helvetica,Arial,sans-serif;
+  font-size:17px;
+  line-height:1.45;
   margin:16px auto;
   padding:0 16px;
   max-width:760px;
@@ -40,7 +41,7 @@ a:focus-visible,button:focus-visible{outline:2px dotted var(--text);outline-offs
 h2{font-family:"Neue Haas Grotesk Display Pro","Helvetica Neue","Cabinet Grotesk",sans-serif;font-weight:300;font-size:34px;letter-spacing:-.01em;margin:34px 0 10px}
 hr{border:0;border-top:2px solid var(--line);margin:24px 0}
 img{max-width:100%;height:auto}
-small{font-size:12px}
+small{font-size:13px}
 .mark{background:var(--hilite);color:#000}
 .nav a{margin-right:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -76,10 +77,10 @@ iframe{border:1px solid var(--line);width:100%;background:#fff}
 /* the song */
 /* the logo is the player: an ASCII AUXO. with the EQ inside it; grab the O to scratch */
 #star{display:inline-block;margin:0 auto;font:500 10px/1 "DM Mono",monospace;letter-spacing:0;white-space:pre;color:var(--text);user-select:none;-webkit-user-select:none;touch-action:none;outline:none;text-align:left}
-#star.on-o{cursor:grab}#star.grab{cursor:grabbing}
+#star{cursor:grab}#star.grab{cursor:grabbing}
 #star:focus-visible{outline:2px dotted var(--text);outline-offset:6px}
 html.slc #star{filter:none}
-#star{cursor:pointer}
+
 body.shake{animation:shake .45s ease-out}
 @keyframes shake{
   0%{transform:translate(0,0)} 15%{transform:translate(-16px,10px) rotate(-1deg)} 30%{transform:translate(14px,-12px) rotate(1deg)}
@@ -143,10 +144,6 @@ html.rest header > *:not(#star){transition:opacity .9s ease}
 <h2 id="shows">shows</h2>
 <p><b>upcoming:</b></p>
 <div id="upcoming"></div>
-<p style="margin-top:20px"><b>past shows:</b> <small>(click posters + pics to make them big)</small></p>
-<div id="past"></div>
-<p style="margin-top:14px"><b>other pics:</b></p>
-<div class="pics" id="other-pics"></div>
 
 <hr>
 
@@ -190,6 +187,14 @@ html.rest header > *:not(#star){transition:opacity .9s ease}
 
 <h2 id="press">press</h2>
 <ul id="press-list"></ul>
+
+<hr>
+
+<h2 id="past-shows">past shows</h2>
+<p><small>(click posters + pics to make them big)</small></p>
+<div id="past"></div>
+<p style="margin-top:14px"><b>other pics:</b></p>
+<div class="pics" id="other-pics"></div>
 
 <hr>
 
@@ -442,11 +447,11 @@ function play(){
   var i = cur;
   return load(i).then(function(){
     if (i !== cur) return;
-    playing = true; startSrc(1, 1); paintUI();
+    playing = true; everPlayed = true; startSrc(1, 1); paintUI(); wave(true);
     load((cur + 1) % TRACKS.length);   // get the next song ready
   }).catch(function(){});
 }
-function pause(){ playing = false; stopSrc(); paintUI(); }
+function pause(){ var was = playing; playing = false; stopSrc(); paintUI(); if (was) wave(false); }
 function skip(d){
   stopSrc(); cur = (cur + d + TRACKS.length) % TRACKS.length; pos = 0; lastPos = 0; spin = 0;
   sky(false); paintUI();
@@ -456,7 +461,7 @@ function seek(t){ pos = Math.max(0, t); lastPos = pos; if (playing) startSrc(1, 
 // click the logo to play / pause, double-click it to skip (a scratch is never a click)
 var clickTimer = null, justScratched = false;
 platter.addEventListener("click", function(e){
-  e.stopPropagation();
+  e.stopPropagation(); waveFrom = [e.clientX, e.clientY];
   if (justScratched) { justScratched = false; return; }
   ensureCtx(); started = true;
   if (clickTimer) return;
@@ -471,32 +476,35 @@ platter.addEventListener("dblclick", function(e){
 });
 paintUI();
 
-// scratching: grab the record and move it back and forth
-function angle(e){ var c = oCenter(); return Math.atan2(e.clientY - c[1], e.clientX - c[0]); }
-var aPrev = 0, tPrev = 0, vel = 0;
+// scratching: grab anywhere on the logo and drag left / right (a plain click still plays / pauses)
+var xPrev = 0, tPrev = 0, vel = 0, downX = null, downId = null;
 platter.addEventListener("pointerdown", function(e){
-  if (!isOHit(e)) return;
-  e.preventDefault(); e.stopPropagation();
+  if (e.button > 0) return;
+  e.preventDefault();
+  downX = e.clientX; downId = e.pointerId; xPrev = e.clientX; tPrev = e.timeStamp;
+});
+function beginScratch(e){
   if (!ensureCtx()) return;
   started = true;
   platter.setPointerCapture(e.pointerId); platter.classList.add("grab");
-  aPrev = angle(e); tPrev = e.timeStamp; vel = 0; lastMove = performance.now();
+  vel = 0; lastMove = performance.now();
   wasPlaying = playing; scratching = true;
   load(cur).then(function(){ if (scratching) { if (!src) startSrc(1, .0001); else setRate(.0001); } });
-});
+}
 platter.addEventListener("pointermove", function(e){
-  if (!scratching || !bufs[cur]) return;
-  var a = angle(e), da = a - aPrev;
-  if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
-  var dt = Math.max((e.timeStamp - tPrev) / 1000, .004);
-  aPrev = a; tPrev = e.timeStamp; lastMove = performance.now();
-  spin += da;
-  var v = (da / (2 * Math.PI)) * ROT / dt;          // seconds of audio per second
+  if (downX === null || e.pointerId !== downId) return;
+  if (!scratching) { if (Math.abs(e.clientX - downX) < 5) return; beginScratch(e); }
+  if (!bufs[cur]) return;
+  var dx = e.clientX - xPrev, dt = Math.max((e.timeStamp - tPrev) / 1000, .004);
+  xPrev = e.clientX; tPrev = e.timeStamp; lastMove = performance.now();
+  // dragging across the whole logo = about 2.5 seconds of audio
+  var v = (dx / platter.getBoundingClientRect().width) * 2.5 / dt;
   vel = vel * .5 + v * .5;
   var dir = vel >= 0 ? 1 : -1, r = Math.min(Math.abs(vel), 4);
   if (dir !== srcDir || !src) startSrc(dir, r); else setRate(r);
 });
 function letGo(){
+  downX = null;
   if (!scratching) return;
   scratching = false; justScratched = true; setTimeout(function(){ justScratched = false; }, 400); platter.classList.remove("grab");
   if (wasPlaying) { playing = true; startSrc(1, 1); } else stopSrc();
@@ -590,7 +598,6 @@ function oCenter(){
   var r = platter.getBoundingClientRect();
   return [r.left + (oBox[2] + oBox[3] + 1) / 2 / COLS * r.width, r.top + (oBox[0] + oBox[1] + 1) / 2 / ROWS * r.height];
 }
-platter.addEventListener("pointermove", function(e){ if (!scratching) platter.classList.toggle("on-o", isOHit(e)); });
 var LOUD = "@#%*", QUIET = ":";
 function drawAscii(levels){
   if (!logoMask) return;
@@ -615,6 +622,41 @@ function bands(){
   return [avg(1, 8), avg(8, 60), avg(60, L * .6 | 0)];
 }
 function sky(on){}
+/* play / pause shockwave: a ring of color rolls out from where you clicked.
+   the logo stays colored while the song plays; the rest of the page flashes as the ring passes */
+var everPlayed = false, waveFrom = null, waveRaf = 0;
+function wave(on){
+  var css = getComputedStyle(document.documentElement);
+  var ON = css.getPropertyValue("--on").trim() || "#ff1f6b", OFF = css.getPropertyValue("--text").trim() || "#000";
+  var r = platter.getBoundingClientRect();
+  var o = waveFrom || [r.left + r.width / 2, r.top + r.height / 2]; waveFrom = null;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NEW = on ? ON : "", OLD = on ? OFF : ON;
+  cancelAnimationFrame(waveRaf);
+  if (reduce) { platter.style.background = ""; platter.style.color = NEW; return; }
+  // the logo: a growing circle of the new color, clipped to the letters
+  var ox = o[0] - r.left, oy = o[1] - r.top;
+  var far = Math.max(Math.hypot(ox, oy), Math.hypot(r.width - ox, oy), Math.hypot(ox, r.height - oy), Math.hypot(r.width - ox, r.height - oy));
+  var t0 = performance.now(), SPEED = 1.6;   // px per ms
+  platter.style.webkitBackgroundClip = platter.style.backgroundClip = "text";
+  platter.style.color = "transparent";
+  (function grow(now){
+    var R = (now - t0) * SPEED, nc = NEW || OFF;
+    if (R > far + 20) { platter.style.background = ""; platter.style.webkitBackgroundClip = platter.style.backgroundClip = ""; platter.style.color = NEW; return; }
+    platter.style.background = "radial-gradient(circle at " + ox + "px " + oy + "px," + nc + " " + Math.max(0, R - 26) + "px," + (on ? "#ffe600" : "#999") + " " + Math.max(0, R - 10) + "px," + nc + " " + R + "px," + OLD + " " + R + "px)";
+    platter.style.webkitBackgroundClip = platter.style.backgroundClip = "text";
+    waveRaf = requestAnimationFrame(grow);
+  })(t0);
+  // the rest of the page: each bit of text flashes the color when the ring reaches it
+  var H = innerHeight;
+  document.querySelectorAll("header *:not(#star), h2, p, a, b, small, td, li, i, figcaption").forEach(function(el){
+    if (!el.animate) return;
+    var b = el.getBoundingClientRect();
+    if (b.bottom < -50 || b.top > H + 50 || !b.width) return;
+    var d = Math.hypot(b.left + b.width / 2 - o[0], b.top + b.height / 2 - o[1]);
+    el.animate([{ color: on ? ON : "#888" }, { color: on ? ON : "#888", offset: .35 }, {}], { duration: 650, delay: d / SPEED, easing: "ease-out" });
+  });
+}
 var lastFrame = performance.now();
 (function tick(now){
   requestAnimationFrame(tick);
@@ -637,7 +679,7 @@ var lastFrame = performance.now();
       colLevels[q] = target > colLevels[q] ? target : colLevels[q] - dt * 1.4;   // fast up, slow fall
     }
     drawAscii(colLevels);
-  } else if (colLevels[0] !== -1) { colLevels.fill(0); drawAscii(null); colLevels[0] = -1; }
+  } else if (!everPlayed && colLevels[0] !== -1) { colLevels.fill(0); drawAscii(null); colLevels[0] = -1; }   // paused: the EQ just freezes where it was
 })(performance.now());
 
 /* ---------- easter eggs ---------- */
