@@ -94,14 +94,18 @@ iframe{border:1px solid var(--line);width:100%;background:#fff}
 .deck-btns button:focus-visible,.platter:focus-visible{outline:2px dotted #000;outline-offset:2px}
 body{padding-bottom:130px}
 @media (max-width:560px){.deck{left:8px;right:8px;bottom:8px;padding:6px}.platter{width:64px;height:64px}.deck-info{flex:1}}
-/* speakers on the sides, only when there's room */
-.spk{position:fixed;top:50%;width:150px;height:250px;margin-top:-125px;border:3px solid var(--text);background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:space-evenly;z-index:0;pointer-events:none}
-.spk.l{left:calc((100vw - 760px)/4 - 75px)}.spk.r{right:calc((100vw - 760px)/4 - 75px)}
-.spk .tw{width:38px;height:38px;border-radius:50%;border:3px solid var(--text);background:radial-gradient(circle,var(--text) 0 22%,transparent 24%)}
-.spk .wf{width:112px;height:112px;border-radius:50%;border:3px solid var(--text);display:flex;align-items:center;justify-content:center}
-.spk .cone{width:76%;height:76%;border-radius:50%;background:repeating-radial-gradient(circle,var(--text) 0 1.5px,transparent 1.5px 7px);border:2px solid var(--text);will-change:transform}
-.spk .cone::after{content:"";display:block;width:30%;height:30%;margin:35%;border-radius:50%;background:var(--text)}
-@media (min-width:1180px){.spk{display:flex}}
+/* speaker stacks on the sides: hidden until the drop, then they slide in from the edges (wide screens only) */
+.spk{position:fixed;top:50%;width:min(190px,calc((100vw - 760px)/2 - 40px));display:none;grid-template-columns:1fr 1fr;gap:10px;align-items:center;justify-items:center;z-index:0;pointer-events:none;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.spk.l{left:calc((100vw - 760px)/4 - min(95px,(100vw - 760px)/4 - 20px));transform:translate(calc(-100% - 50vw),-50%)}
+.spk.r{right:calc((100vw - 760px)/4 - min(95px,(100vw - 760px)/4 - 20px));transform:translate(calc(100% + 50vw),-50%)}
+.spk.on{transform:translate(0,-50%)}
+.spk svg{display:block;width:100%;height:auto;overflow:visible;will-change:transform}
+.spk .wide{grid-column:span 2}
+.spk .big{width:86%}.spk .sm{width:62%}
+.spk .lo{transform:scale(calc(1 + var(--lo,0) * .16))}
+.spk .mid{transform:scale(calc(1 + var(--mid,0) * .14))}
+.spk .hi{transform:scale(calc(1 + var(--hi,0) * .22))}
+@media (min-width:1180px) and (min-height:620px){.spk{display:grid}}
 body.shake{animation:shake .45s ease-out}
 @keyframes shake{
   0%{transform:translate(0,0)} 15%{transform:translate(-16px,10px) rotate(-1deg)} 30%{transform:translate(14px,-12px) rotate(1deg)}
@@ -129,9 +133,9 @@ html.boot body > *:not(header):not(script):not(audio):not(dialog),
 html.boot header > *:not(#star){opacity:0}
 html.rest body > *:not(header):not(script):not(audio):not(dialog),
 html.rest header > *:not(#star){transition:opacity .9s ease}
-/* floaty points behind the page, come in on the drop */
+/* dot-matrix star behind the page, comes in on the drop */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
-#fx.on{opacity:.3}
+#fx.on{opacity:.5}
 </style>
 </head>
 <body>
@@ -241,8 +245,30 @@ html.rest header > *:not(#star){transition:opacity .9s ease}
 </center>
 
 <canvas id="fx" aria-hidden="true"></canvas>
-<div class="spk l" aria-hidden="true"><span class="tw"></span><span class="wf"><span class="cone"></span></span></div>
-<div class="spk r" aria-hidden="true"><span class="tw"></span><span class="wf"><span class="cone"></span></span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="g-cone"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#0b0b0b"/></radialGradient>
+  <linearGradient id="g-horn" x1="0" x2="1"><stop offset="0" stop-color="#6e6e6e"/><stop offset=".5" stop-color="#1c1c1c"/><stop offset="1" stop-color="#6e6e6e"/></linearGradient>
+  <pattern id="p-mesh" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><circle cx="2.25" cy="2.25" r="1" fill="#2f7fc9"/></pattern>
+  <symbol id="d-woof" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#2a2a2a"/><circle cx="50" cy="50" r="41" fill="#0f0f0f"/><circle cx="50" cy="50" r="37" fill="url(#g-cone)"/><circle cx="50" cy="50" r="14" fill="#1b1b1b" stroke="#3a3a3a" stroke-width="1.5"/></symbol>
+  <symbol id="d-plate" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#ececec" stroke="#d4d4d4"/><g fill="#222"><circle cx="50" cy="9" r="2.2"/><circle cx="50" cy="91" r="2.2"/><circle cx="9" cy="50" r="2.2"/><circle cx="91" cy="50" r="2.2"/></g><circle cx="50" cy="50" r="27" fill="#1d1d1d"/><circle cx="50" cy="50" r="21" fill="url(#g-cone)"/><g stroke="#dcdcdc" stroke-width="5.5" stroke-linecap="round"><path d="M50 50 L50 28"/><path d="M50 50 L69 61"/><path d="M50 50 L31 61"/></g><circle cx="50" cy="50" r="6" fill="#dcdcdc"/></symbol>
+  <symbol id="d-dome" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#e5602b"/><circle cx="50" cy="50" r="36" fill="#f07a40" stroke="#c94c1c" stroke-width="2"/><circle cx="50" cy="50" r="22" fill="#d6531f"/><circle cx="44" cy="44" r="6" fill="#f59a68"/></symbol>
+  <symbol id="d-mesh" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#eef08a"/><circle cx="50" cy="50" r="43" fill="#e4e4e4"/><circle cx="50" cy="50" r="39" fill="#64aee6"/><circle cx="50" cy="50" r="39" fill="url(#p-mesh)"/><circle cx="50" cy="50" r="39" fill="none" stroke="#3f8fd4" stroke-width="1.5"/></symbol>
+  <symbol id="d-horn" viewBox="0 0 140 80"><rect width="140" height="80" rx="3" fill="#9b9b9b"/><rect x="6" y="6" width="128" height="68" fill="#262626"/><polygon points="6,6 70,36 70,44 6,74" fill="#4a4a4a"/><polygon points="134,6 70,36 70,44 134,74" fill="#3d3d3d"/><polygon points="6,6 134,6 70,36" fill="url(#g-horn)"/><polygon points="6,74 134,74 70,44" fill="#333"/><g fill="#d0d0d0"><circle cx="3" cy="3" r="1.2"/><circle cx="137" cy="3" r="1.2"/><circle cx="3" cy="77" r="1.2"/><circle cx="137" cy="77" r="1.2"/><circle cx="70" cy="3" r="1.2"/><circle cx="70" cy="77" r="1.2"/></g></symbol>
+</defs></svg>
+<div class="spk l" aria-hidden="true">
+  <svg class="wide big lo" viewBox="0 0 100 100"><use href="#d-plate"/></svg>
+  <svg class="sm hi" viewBox="0 0 100 100"><use href="#d-dome"/></svg><svg class="mid" viewBox="0 0 100 100"><use href="#d-mesh"/></svg>
+  <svg class="wide hi" viewBox="0 0 140 80"><use href="#d-horn"/></svg>
+  <svg class="lo" viewBox="0 0 100 100"><use href="#d-woof"/></svg><svg class="sm hi" viewBox="0 0 100 100"><use href="#d-dome"/></svg>
+  <svg class="mid" viewBox="0 0 100 100"><use href="#d-mesh"/></svg><svg class="mid" viewBox="0 0 100 100"><use href="#d-mesh"/></svg>
+</div>
+<div class="spk r" aria-hidden="true">
+  <svg class="wide big lo" viewBox="0 0 100 100"><use href="#d-plate"/></svg>
+  <svg class="sm hi" viewBox="0 0 100 100"><use href="#d-dome"/></svg><svg class="mid" viewBox="0 0 100 100"><use href="#d-mesh"/></svg>
+  <svg class="wide hi" viewBox="0 0 140 80"><use href="#d-horn"/></svg>
+  <svg class="lo" viewBox="0 0 100 100"><use href="#d-woof"/></svg><svg class="sm hi" viewBox="0 0 100 100"><use href="#d-dome"/></svg>
+  <svg class="mid" viewBox="0 0 100 100"><use href="#d-mesh"/></svg><svg class="mid" viewBox="0 0 100 100"><use href="#d-mesh"/></svg>
+</div>
 <div class="deck" id="deck" role="region" aria-label="AUXO. player">
   <div class="platter" id="platter" tabindex="0" role="slider" aria-label="Record: drag to scratch, arrow keys to nudge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <div class="vinyl" id="vinyl"><span class="mark"></span><span class="lbl" id="deck-lbl"></span></div>
@@ -580,12 +606,25 @@ document.addEventListener("keydown", firstTouch);
 // one big shake on the downbeat of the drop
 function shake(){ document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake"); }
 
-/* floaty points + speakers, driven by the music */
-var fx = $("fx"), g = fx.getContext("2d"), dots = [];
-var cones = Array.prototype.slice.call(document.querySelectorAll(".spk .cone"));
-function sizeFX(){ var d = Math.min(window.devicePixelRatio || 1, 2); fx.width = innerWidth * d; fx.height = innerHeight * d; }
+/* dot-matrix star + speaker stacks, driven by the music */
+var fx = $("fx"), g = fx.getContext("2d"), DPR = 1;
+var spks = Array.prototype.slice.call(document.querySelectorAll(".spk"));
+function sizeFX(){ DPR = Math.min(window.devicePixelRatio || 1, 2); fx.width = innerWidth * DPR; fx.height = innerHeight * DPR; }
 sizeFX(); addEventListener("resize", sizeFX);
-for (var n = 0; n < 90; n++) dots.push({ x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 3.5, s: .015 + Math.random() * .04, w: Math.random() * 6.28, band: n % 3 });
+// turn the star logo into a grid of dots
+var cells = [], MW = 84, MH = 46;
+(function(){
+  var im = new Image();
+  im.onload = function(){
+    var c = document.createElement("canvas"); c.width = MW; c.height = MH;
+    var x = c.getContext("2d"); x.drawImage(im, 0, 0, MW, MH);
+    var a = x.getImageData(0, 0, MW, MH).data;
+    for (var yy = 0; yy < MH; yy++) for (var xx = 0; xx < MW; xx++) if (a[(yy * MW + xx) * 4 + 3] > 110) cells.push([xx - MW / 2, yy - MH / 2]);
+  };
+  im.src = "v2/logos/auxo-star.svg";
+})();
+var specks = [], SPECK = ["#ff3b3b", "#22c55e", "#facc15", "#3b82f6"];
+for (var n = 0; n < 16; n++) specks.push({ x: Math.random(), y: Math.random(), c: SPECK[n % 4], t: Math.random() * 6 });
 function bands(){
   if (!analyser) return [0, 0, 0];
   analyser.getByteFrequencyData(bins);
@@ -612,18 +651,39 @@ var lastFrame = performance.now();
   var live = (playing || scratching) && pos >= drop && !calm;
   sky(live);
   var b = bands();
-  cones.forEach(function(c){ c.style.transform = calm ? "" : "scale(" + (1 + b[0] * .14) + ")"; });
+  spks.forEach(function(sp){
+    sp.classList.toggle("on", live);
+    sp.style.setProperty("--lo", calm ? 0 : b[0].toFixed(3)); sp.style.setProperty("--mid", calm ? 0 : b[1].toFixed(3)); sp.style.setProperty("--hi", calm ? 0 : b[2].toFixed(3));
+  });
   if (!live && !fx.classList.contains("on")) return;
-  var W = fx.width, H = fx.height, ink = getComputedStyle(document.body).color;
-  g.clearRect(0, 0, W, H); g.fillStyle = ink;
-  for (var k = 0; k < dots.length; k++) {
-    var d = dots[k], e = b[d.band];
-    d.y -= d.s * dt * (1 + e * 3);
-    d.w += dt * (.6 + d.band * .3);
-    if (d.y < -.05) { d.y = 1.05; d.x = Math.random(); }
-    var x = (d.x + Math.sin(d.w) * .015) * W, y = d.y * H, r = d.r * (1 + e * 2.6) * (W / innerWidth);
-    g.globalAlpha = .35 + e * .65;
-    g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+  var W = fx.width, H = fx.height, ink = getComputedStyle(document.body).color, t = now / 1000;
+  g.clearRect(0, 0, W, H);
+  // the star glides around slowly, breathes with the bass
+  var cx = W * (.5 + .26 * Math.sin(t * .11) + .07 * Math.sin(t * .41)),
+      cy = H * (.46 + .2 * Math.sin(t * .083 + 1) + .05 * Math.sin(t * .29)),
+      rot = .22 * Math.sin(t * .17),
+      sp = Math.min(W, H) / (MW * 1.35) * (1 + b[0] * .2),
+      dot = sp * .42 * (1 + b[2] * .7),
+      cs = Math.cos(rot), sn = Math.sin(rot);
+  g.fillStyle = ink;
+  for (var k = 0; k < cells.length; k++) {
+    var px = cells[k][0] * sp, py = cells[k][1] * sp;
+    var jx = (Math.random() - .5) * b[1] * sp * .5, jy = (Math.random() - .5) * b[1] * sp * .5;   // shimmer on the mids
+    g.fillRect(cx + px * cs - py * sn + jx - dot / 2, cy + px * sn + py * cs + jy - dot / 2, dot, dot);
+  }
+  // guide lines that track the star
+  var hw = MW / 2 * sp, hh = MH / 2 * sp;
+  g.strokeStyle = ink; g.lineWidth = DPR; g.globalAlpha = .55;
+  g.beginPath();
+  g.moveTo(0, cy - hh); g.lineTo(W, cy - hh); g.moveTo(0, cy + hh); g.lineTo(W, cy + hh);
+  g.moveTo(cx - hw, 0); g.lineTo(cx - hw, H); g.moveTo(cx + hw, 0); g.lineTo(cx + hw, H);
+  g.stroke();
+  // little colored specks that twinkle on the highs
+  for (var m = 0; m < specks.length; m++) {
+    var q = specks[m]; q.t += dt * (1 + b[2] * 4);
+    if (q.t > 6.28) { q.t = 0; q.x = Math.random(); q.y = Math.random(); }
+    g.globalAlpha = Math.max(0, Math.sin(q.t)) * (.5 + b[2]);
+    g.fillStyle = q.c; g.fillRect(q.x * W, q.y * H, 2.5 * DPR, 2.5 * DPR);
   }
   g.globalAlpha = 1;
 })(performance.now());
