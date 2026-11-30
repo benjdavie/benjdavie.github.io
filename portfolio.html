@@ -1205,7 +1205,9 @@
     const hero = projects[slug].hero ? [projects[slug].hero] : [];
     const media = projects[slug].media.filter(m => !hero.includes(m));
     const lead = [...media.filter(isVideo), media.find(isModel)].filter(Boolean);
-    return [...hero, ...own.map(o => o[1]), ...lead, ...media.filter(m => !lead.includes(m))];
+    // the clicked photo stays on top so the zoom from the grid lands on the same picture; a hero video sits right under it
+    const ownSrc = own.map(o => o[1]);
+    return [...ownSrc.slice(0, 1), ...hero, ...ownSrc.slice(1), ...lead, ...media.filter(m => !lead.includes(m))];
   }
 
   function fill(slug, tileIdx) {
