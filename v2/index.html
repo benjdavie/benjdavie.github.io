@@ -78,10 +78,6 @@ body.shake{animation:shake .45s ease-out}
   0%{transform:translate(0,0)} 15%{transform:translate(-16px,10px) rotate(-1deg)} 30%{transform:translate(14px,-12px) rotate(1deg)}
   45%{transform:translate(-10px,6px)} 60%{transform:translate(7px,-5px)} 80%{transform:translate(-3px,2px)} 100%{transform:translate(0,0)}
 }
-/* drop a 90s sky gif in photos/ named sky.gif. it tiles like an old geocities page */
-html.skymode{background:#87ceeb url(photos/sky.gif) repeat fixed}
-html.skymode body{background:rgba(255,255,255,.88);padding:12px;outline:2px solid #000}
-html.skymode.slc body{background:rgba(0,0,0,.85)}
 .falling{position:fixed;top:-80px;z-index:90;pointer-events:none;width:90px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
 #secret{display:none}
@@ -396,15 +392,13 @@ function firstTouch(e){
 document.addEventListener("pointerdown", firstTouch);
 document.addEventListener("keydown", firstTouch);
 
-// one big shake on the downbeat of the drop, then the sky comes in
+// one big shake on the downbeat of the drop
 function shake(){ document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake"); }
-function sky(on){ document.documentElement.classList.toggle("skymode", on); }
 (function tick(){
   requestAnimationFrame(tick);
   if (song.paused) return;
   var t = song.currentTime;
-  if (lastT < DROP_AT && t >= DROP_AT) { if (!calm) shake(); sky(true); }
-  if (t < DROP_AT && lastT >= DROP_AT) sky(false);     // song looped or got rewound
+  if (lastT < DROP_AT && t >= DROP_AT && !calm) shake();
   lastT = t;
 })();
 
