@@ -75,7 +75,33 @@ iframe{border:1px solid var(--line);width:100%;background:#fff}
 .counter{font-family:"Courier New",monospace;background:#000;color:#0f0;padding:1px 6px;letter-spacing:2px;cursor:pointer;border:0;font-size:13px}
 
 /* the song */
-#playbtn{position:fixed;right:12px;bottom:12px;z-index:60;font:bold 15px "Times New Roman",serif;background:var(--hilite);color:#000;border:2px solid #000;padding:8px 12px;cursor:pointer}
+/* the deck (bottom right): drag the record to scratch, skip with the arrows */
+.deck{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--hilite);color:#000;border:2px solid #000;padding:8px 10px 8px 8px;font-family:"Times New Roman",serif;box-shadow:4px 4px 0 #000}
+.platter{width:84px;height:84px;border-radius:50%;background:#222;border:2px solid #000;padding:3px;cursor:grab;touch-action:none;flex:none}
+.platter.grab{cursor:grabbing}
+.vinyl{width:100%;height:100%;border-radius:50%;position:relative;background:repeating-radial-gradient(circle,#111 0 2px,#2a2a2a 2px 3px);will-change:transform}
+.vinyl img,.vinyl .lbl{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;object-fit:cover;background:var(--hilite);border:1px solid #000}
+.vinyl .lbl{display:flex;align-items:center;justify-content:center}
+.vinyl .lbl img{position:static;width:80%;height:auto;margin:0;border:0;border-radius:0;background:none}
+.vinyl::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#000}
+.vinyl .mark{position:absolute;left:50%;top:4%;width:2px;height:14%;margin-left:-1px;background:#fff;opacity:.7}
+.deck-info{display:flex;flex-direction:column;gap:2px;min-width:118px}
+.deck-info b{font-size:16px;line-height:1.1}
+.deck-info small{font-size:12px}
+.deck-btns{display:flex;gap:4px;margin:3px 0 1px}
+.deck-btns button{font:bold 14px "Times New Roman",serif;background:#fff;color:#000;border:2px solid #000;padding:2px 8px;cursor:pointer;line-height:1.2}
+.deck-btns button:hover{background:#000;color:var(--hilite)}
+.deck-btns button:focus-visible,.platter:focus-visible{outline:2px dotted #000;outline-offset:2px}
+body{padding-bottom:130px}
+@media (max-width:560px){.deck{left:8px;right:8px;bottom:8px;padding:6px}.platter{width:64px;height:64px}.deck-info{flex:1}}
+/* speakers on the sides, only when there's room */
+.spk{position:fixed;top:50%;width:150px;height:250px;margin-top:-125px;border:3px solid var(--text);background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:space-evenly;z-index:0;pointer-events:none}
+.spk.l{left:calc((100vw - 760px)/4 - 75px)}.spk.r{right:calc((100vw - 760px)/4 - 75px)}
+.spk .tw{width:38px;height:38px;border-radius:50%;border:3px solid var(--text);background:radial-gradient(circle,var(--text) 0 22%,transparent 24%)}
+.spk .wf{width:112px;height:112px;border-radius:50%;border:3px solid var(--text);display:flex;align-items:center;justify-content:center}
+.spk .cone{width:76%;height:76%;border-radius:50%;background:repeating-radial-gradient(circle,var(--text) 0 1.5px,transparent 1.5px 7px);border:2px solid var(--text);will-change:transform}
+.spk .cone::after{content:"";display:block;width:30%;height:30%;margin:35%;border-radius:50%;background:var(--text)}
+@media (min-width:1180px){.spk{display:flex}}
 body.shake{animation:shake .45s ease-out}
 @keyframes shake{
   0%{transform:translate(0,0)} 15%{transform:translate(-16px,10px) rotate(-1deg)} 30%{transform:translate(14px,-12px) rotate(1deg)}
@@ -103,9 +129,9 @@ html.boot body > *:not(header):not(script):not(audio):not(dialog),
 html.boot header > *:not(#star){opacity:0}
 html.rest body > *:not(header):not(script):not(audio):not(dialog),
 html.rest header > *:not(#star){transition:opacity .9s ease}
-/* faded EQ behind the page, comes in on the drop */
-#eq{position:fixed;left:0;right:0;bottom:0;width:100%;height:45vh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
-#eq.on{opacity:.16}
+/* floaty points behind the page, come in on the drop */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+#fx.on{opacity:.3}
 </style>
 </head>
 <body>
@@ -140,7 +166,7 @@ html.rest header > *:not(#star){transition:opacity .9s ease}
 <hr>
 
 <h2 id="listen">listen</h2>
-<p>4LOVE is playing on this page. hit the yellow button (bottom right) if it isn't.</p>
+<p>our songs play from the deck in the bottom corner. hit play, skip with the arrows, and grab the record to scratch it.</p>
 <p><b>4LOVE - official music video</b></p>
 <div class="video"><iframe id="mv" title="4LOVE - AUXO. [Official Music Video]"
   src="https://www.youtube.com/embed/yZAhxB0i4Cw?enablejsapi=1&rel=0"
@@ -214,9 +240,24 @@ html.rest header > *:not(#star){transition:opacity .9s ease}
 <p id="secret" class="box">u found it. ben + austin, making little funny songs since 2019. <span class="mark">ur so la.</span></p>
 </center>
 
-<canvas id="eq" aria-hidden="true"></canvas>
-<button id="playbtn" type="button" aria-pressed="false">&#9654; play 4LOVE</button>
-<audio id="song" src="v2/audio/4love.mp3" preload="auto" loop></audio>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="spk l" aria-hidden="true"><span class="tw"></span><span class="wf"><span class="cone"></span></span></div>
+<div class="spk r" aria-hidden="true"><span class="tw"></span><span class="wf"><span class="cone"></span></span></div>
+<div class="deck" id="deck" role="region" aria-label="AUXO. player">
+  <div class="platter" id="platter" tabindex="0" role="slider" aria-label="Record: drag to scratch, arrow keys to nudge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="vinyl" id="vinyl"><span class="mark"></span><span class="lbl" id="deck-lbl"></span></div>
+  </div>
+  <div class="deck-info">
+    <b id="deck-title">4LOVE</b>
+    <small id="deck-time">0:00</small>
+    <div class="deck-btns">
+      <button type="button" id="prev" aria-label="Previous song">&#9198;</button>
+      <button type="button" id="playbtn" aria-label="Play">&#9654;</button>
+      <button type="button" id="next" aria-label="Next song">&#9197;</button>
+    </div>
+    <small>grab the record to scratch</small>
+  </div>
+</div>
 
 <dialog id="lightbox"><img alt=""><div class="credit" id="lb-credit"></div></dialog>
 
@@ -226,8 +267,13 @@ html.rest header > *:not(#star){transition:opacity .9s ease}
 /* SPOTIFY: artist page > share > copy link. paste the part after /artist/ */
 var SPOTIFY_ARTIST_ID = "0KPOZlGMffk62BFPmkTwUS";
 
-/* when the bass drops in 4LOVE (seconds) */
-var DROP_AT = 31.15;
+/* SONGS on the deck. drop = second the beat drops (page shakes, points float in).
+   art = picture in the middle of the record (leave out for the star logo) */
+var TRACKS = [
+  { title: "4LOVE", src: "v2/audio/4love.mp3", drop: 31.15, art: "v2/covers/4love.jpg" },
+  { title: "bodies (slow)", src: "v2/audio/bodies-slow.mp3", drop: 94.45 },
+  { title: "JUG DNB", src: "v2/audio/jug-dnb.mp3", drop: 4.95 }
+];
 
 /* MUSIC (newest first). links go to apple music */
 var AM = "https://music.apple.com/us/album/";
@@ -397,70 +443,190 @@ document.querySelectorAll(".logo").forEach(function(el){
   el.addEventListener("pointercancel", stop);
 });
 
-/* ---------- the song + the drop ---------- */
-var song = $("song"), btn = $("playbtn"), started = false, lastT = 0;
+/* ---------- the deck: playlist, scratching, the drop ---------- */
 var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var ctx = null, master = null, analyser = null, bins = null;
+var bufs = {}, revs = {}, loading = {};
+var cur = 0, pos = 0, playing = false, started = false;
+var src = null, srcDir = 1, srcRate = 1, lastCtxT = 0, lastPos = 0;
+var scratching = false, wasPlaying = false, lastMove = 0, spin = 0;
+var btn = $("playbtn"), vinyl = $("vinyl"), platter = $("platter");
+var ROT = 1.8;   // seconds of audio per full turn of the record (33 rpm)
 
-function setBtn(){ var on = !song.paused; btn.innerHTML = on ? "&#10074;&#10074; pause 4LOVE" : "&#9654; play 4LOVE"; btn.setAttribute("aria-pressed", on); }
-var ctx = null, analyser = null, bins = null;
-function startGraph(){
-  if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
-  try {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    var src = ctx.createMediaElementSource(song);
-    analyser = ctx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = .8;
-    src.connect(analyser); analyser.connect(ctx.destination);
-    bins = new Uint8Array(analyser.frequencyBinCount);
-  } catch (err) { ctx = null; analyser = null; }
+function ensureCtx(){
+  if (!ctx) {
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = .9;
+      analyser = ctx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = .82;
+      master.connect(analyser); analyser.connect(ctx.destination);
+      bins = new Uint8Array(analyser.frequencyBinCount);
+      lastCtxT = ctx.currentTime;
+    } catch (err) { ctx = null; }
+  }
+  if (ctx && ctx.state === "suspended") ctx.resume();
+  return ctx;
 }
-function play(){ startGraph(); return song.play().then(setBtn, setBtn); }
-btn.addEventListener("click", function(e){ e.stopPropagation(); started = true; if (song.paused) play(); else { song.pause(); setBtn(); } });
-song.addEventListener("pause", setBtn); song.addEventListener("play", setBtn);
+function load(i){
+  if (bufs[i]) return Promise.resolve(bufs[i]);
+  if (!loading[i]) loading[i] = fetch(TRACKS[i].src).then(function(r){ return r.arrayBuffer(); })
+    .then(function(a){ return new Promise(function(ok, no){ ctx.decodeAudioData(a, ok, no); }); })
+    .then(function(b){ bufs[i] = b; return b; });
+  return loading[i];
+}
+function reversed(i){
+  if (revs[i]) return revs[i];
+  var b = bufs[i], r = ctx.createBuffer(b.numberOfChannels, b.length, b.sampleRate);
+  for (var c = 0; c < b.numberOfChannels; c++) { var s = b.getChannelData(c), d = r.getChannelData(c), n = s.length; for (var k = 0; k < n; k++) d[k] = s[n - 1 - k]; }
+  return (revs[i] = r);
+}
+function dur(){ return bufs[cur] ? bufs[cur].duration : 0; }
+function stopSrc(){ if (src) { src.onended = null; try { src.stop(); } catch (e) {} src.disconnect(); src = null; } }
+function startSrc(dir, rate){
+  stopSrc();
+  if (!bufs[cur]) return;
+  var b = dir > 0 ? bufs[cur] : reversed(cur), d = b.duration;
+  var off = dir > 0 ? pos : d - pos;
+  off = Math.min(Math.max(off, 0), d - .01);
+  var s = ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = rate; s.connect(master);
+  s.start(0, off); src = s; srcDir = dir; srcRate = rate;
+  s.onended = function(){ if (src === s && playing && !scratching && dir > 0) skip(1); };
+}
+function setRate(r){ srcRate = r; if (src) src.playbackRate.setValueAtTime(Math.max(r, .0001), ctx.currentTime); }
+function fmt(t){ t = Math.max(0, t | 0); return (t / 60 | 0) + ":" + ("0" + t % 60).slice(-2); }
+function paintUI(){
+  $("deck-title").textContent = TRACKS[cur].title;
+  var a = TRACKS[cur].art;
+  $("deck-lbl").innerHTML = a ? '<img src="' + a + '" alt="">' : '<img src="v2/logos/auxo-star.svg" alt="">';
+  btn.innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
+  btn.setAttribute("aria-label", playing ? "Pause" : "Play");
+}
+function play(){
+  if (!ensureCtx()) return Promise.resolve();
+  started = true;
+  var i = cur;
+  return load(i).then(function(){
+    if (i !== cur) return;
+    playing = true; startSrc(1, 1); paintUI();
+    load((cur + 1) % TRACKS.length);   // get the next song ready
+  }).catch(function(){});
+}
+function pause(){ playing = false; stopSrc(); paintUI(); }
+function skip(d){
+  stopSrc(); cur = (cur + d + TRACKS.length) % TRACKS.length; pos = 0; lastPos = 0; spin = 0;
+  sky(false); paintUI();
+  if (playing) { playing = false; play(); }
+}
+function seek(t){ pos = Math.max(0, t); lastPos = pos; if (playing) startSrc(1, 1); }
+btn.addEventListener("click", function(e){ e.stopPropagation(); if (playing) pause(); else play(); });
+$("next").addEventListener("click", function(e){ e.stopPropagation(); started = true; ensureCtx(); if (!playing) { skip(1); play(); } else skip(1); });
+$("prev").addEventListener("click", function(e){ e.stopPropagation(); started = true; ensureCtx();
+  if (pos > 3) { seek(0); if (!playing) play(); } else if (!playing) { skip(-1); play(); } else skip(-1); });
+paintUI();
 
-// when the music video starts, pause the background 4LOVE so they don't play over each other
+// scratching: grab the record and move it back and forth
+function angle(e){ var r = platter.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)); }
+var aPrev = 0, tPrev = 0, vel = 0;
+platter.addEventListener("pointerdown", function(e){
+  e.preventDefault(); e.stopPropagation();
+  if (!ensureCtx()) return;
+  started = true;
+  platter.setPointerCapture(e.pointerId); platter.classList.add("grab");
+  aPrev = angle(e); tPrev = e.timeStamp; vel = 0; lastMove = performance.now();
+  wasPlaying = playing; scratching = true;
+  load(cur).then(function(){ if (scratching) { if (!src) startSrc(1, .0001); else setRate(.0001); } });
+});
+platter.addEventListener("pointermove", function(e){
+  if (!scratching || !bufs[cur]) return;
+  var a = angle(e), da = a - aPrev;
+  if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
+  var dt = Math.max((e.timeStamp - tPrev) / 1000, .004);
+  aPrev = a; tPrev = e.timeStamp; lastMove = performance.now();
+  spin += da;
+  var v = (da / (2 * Math.PI)) * ROT / dt;          // seconds of audio per second
+  vel = vel * .5 + v * .5;
+  var dir = vel >= 0 ? 1 : -1, r = Math.min(Math.abs(vel), 4);
+  if (dir !== srcDir || !src) startSrc(dir, r); else setRate(r);
+});
+function letGo(){
+  if (!scratching) return;
+  scratching = false; platter.classList.remove("grab");
+  if (wasPlaying) { playing = true; startSrc(1, 1); } else stopSrc();
+  paintUI();
+}
+platter.addEventListener("pointerup", letGo);
+platter.addEventListener("pointercancel", letGo);
+platter.addEventListener("keydown", function(e){   // keyboard nudge
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); ensureCtx(); seek(pos + (e.key === "ArrowRight" ? 5 : -5)); }
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (playing) pause(); else play(); }
+});
+
+// when the music video starts, pause the deck so they don't play over each other
 window.onYouTubeIframeAPIReady = function(){
   new YT.Player("mv", { events: { onStateChange: function(e){
-    if (e.data === YT.PlayerState.PLAYING) { started = true; song.pause(); }
+    if (e.data === YT.PlayerState.PLAYING) { started = true; if (playing) pause(); }
   } } });
 };
 (function(){ var t = document.createElement("script"); t.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(t); })();
 
-// browsers block sound until you touch the page, so it starts on your first click / key
-song.play().then(function(){ started = true; setBtn(); }).catch(function(){});
+// browsers block sound until you touch the page, so the deck starts on your first click / key
 function firstTouch(e){
-  startGraph();
-  if (started || e.target === btn) return;
-  started = true; play();
+  if (started || (e.target.closest && e.target.closest("#deck, iframe"))) return;
+  play();
 }
 document.addEventListener("pointerdown", firstTouch);
 document.addEventListener("keydown", firstTouch);
 
 // one big shake on the downbeat of the drop
 function shake(){ document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake"); }
-var eq = $("eq"), g = eq.getContext("2d"), BARS = 48;
-function sizeEQ(){ var d = Math.min(window.devicePixelRatio || 1, 2); eq.width = eq.clientWidth * d; eq.height = eq.clientHeight * d; }
-sizeEQ(); window.addEventListener("resize", sizeEQ);
-function drawEQ(){
-  if (!analyser) return;
+
+/* floaty points + speakers, driven by the music */
+var fx = $("fx"), g = fx.getContext("2d"), dots = [];
+var cones = Array.prototype.slice.call(document.querySelectorAll(".spk .cone"));
+function sizeFX(){ var d = Math.min(window.devicePixelRatio || 1, 2); fx.width = innerWidth * d; fx.height = innerHeight * d; }
+sizeFX(); addEventListener("resize", sizeFX);
+for (var n = 0; n < 90; n++) dots.push({ x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 3.5, s: .015 + Math.random() * .04, w: Math.random() * 6.28, band: n % 3 });
+function bands(){
+  if (!analyser) return [0, 0, 0];
   analyser.getByteFrequencyData(bins);
-  var W = eq.width, H = eq.height, gap = W / BARS, bw = gap * .62, ink = getComputedStyle(document.body).color;
-  g.clearRect(0, 0, W, H); g.fillStyle = ink;
-  for (var i = 0; i < BARS; i++) {
-    var k = Math.floor(Math.pow(i / BARS, 1.6) * (bins.length * .85));   // more bars for the lows
-    var h = Math.max(2, (bins[k] / 255) * H);
-    g.fillRect(i * gap + (gap - bw) / 2, H - h, bw, h);
-  }
+  var L = bins.length, avg = function(a, b){ var t = 0; for (var k = a; k < b; k++) t += bins[k]; return t / (b - a) / 255; };
+  return [avg(1, 8), avg(8, 60), avg(60, L * .6 | 0)];
 }
-(function tick(){
+function sky(on){ fx.classList.toggle("on", !!on); }
+var lastFrame = performance.now();
+(function tick(now){
   requestAnimationFrame(tick);
-  var dropped = !song.paused && song.currentTime >= DROP_AT && !calm && !!analyser;
-  eq.classList.toggle("on", dropped);
-  if (dropped) drawEQ();
-  if (song.paused) return;
-  var t = song.currentTime;
-  if (lastT < DROP_AT && t >= DROP_AT && !calm) shake();
-  lastT = t;
-})();
+  var dt = Math.min((now - lastFrame) / 1000, .1); lastFrame = now;
+  // keep track of where we are in the song
+  if (ctx) { var ct = ctx.currentTime, cdt = ct - lastCtxT; lastCtxT = ct; if (src) pos = Math.min(Math.max(pos + cdt * srcDir * srcRate, 0), dur()); }
+  if (scratching && performance.now() - lastMove > 70) { vel *= .5; if (Math.abs(vel) < .05) setRate(.0001); }
+  // record turns with the music
+  if (!scratching && src) spin += srcDir * srcRate * dt * (2 * Math.PI / ROT);
+  vinyl.style.transform = "rotate(" + spin + "rad)";
+  $("deck-time").textContent = fmt(pos) + (dur() ? " / " + fmt(dur()) : "");
+  platter.setAttribute("aria-valuenow", dur() ? Math.round(pos / dur() * 100) : 0);
+  // the drop
+  var drop = TRACKS[cur].drop;
+  if (playing && !scratching && lastPos < drop && pos >= drop && !calm) shake();
+  lastPos = pos;
+  var live = (playing || scratching) && pos >= drop && !calm;
+  sky(live);
+  var b = bands();
+  cones.forEach(function(c){ c.style.transform = calm ? "" : "scale(" + (1 + b[0] * .14) + ")"; });
+  if (!live && !fx.classList.contains("on")) return;
+  var W = fx.width, H = fx.height, ink = getComputedStyle(document.body).color;
+  g.clearRect(0, 0, W, H); g.fillStyle = ink;
+  for (var k = 0; k < dots.length; k++) {
+    var d = dots[k], e = b[d.band];
+    d.y -= d.s * dt * (1 + e * 3);
+    d.w += dt * (.6 + d.band * .3);
+    if (d.y < -.05) { d.y = 1.05; d.x = Math.random(); }
+    var x = (d.x + Math.sin(d.w) * .015) * W, y = d.y * H, r = d.r * (1 + e * 2.6) * (W / innerWidth);
+    g.globalAlpha = .35 + e * .65;
+    g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+  }
+  g.globalAlpha = 1;
+})(performance.now());
 
 /* ---------- easter eggs ---------- */
 var typed = "";
@@ -472,7 +638,7 @@ document.addEventListener("keydown", function(e){
   if (keys.join(",") === KONAMI) document.documentElement.classList.toggle("slc");     // konami code = slcdnb mode
   if (e.key.length === 1) typed = (typed + e.key.toLowerCase()).slice(-10);
   if (typed.endsWith("auxo")) starRain();                                              // type "auxo"
-  if (typed.endsWith("drop")) { song.currentTime = Math.max(0, DROP_AT - 4); started = true; play(); } // type "drop"
+  if (typed.endsWith("drop")) { ensureCtx(); seek(Math.max(0, TRACKS[cur].drop - 4)); if (!playing) play(); } // type "drop"
   if (typed.endsWith("love")) document.querySelectorAll(".disco img").forEach(function(i){ i.classList.add("spin"); setTimeout(function(){ i.classList.remove("spin"); }, 900); });
 });
 function starRain(){
