@@ -9,6 +9,7 @@
 <meta property="og:description" content="we invented music">
 <meta property="og:image" content="https://auxo.love/v2/photos/hero.jpg">
 <link rel="icon" href="v2/logos/auxo-shield.png">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('boot');</script>
 <style>
 /* colors up here. shows / music / merch / press are in the script at the bottom */
 :root{
@@ -97,6 +98,13 @@ dialog img{max-height:78vh;display:block}
 @media (prefers-reduced-motion:reduce){
   body.shake,.spin,.falling{animation:none}
 }
+/* intro: the star logo fades in on its own, then everything else */
+html.boot #star{opacity:0;animation:star-in 1.1s ease .15s forwards}
+@keyframes star-in{to{opacity:1}}
+html.boot body > *:not(header):not(script):not(audio):not(dialog),
+html.boot header > *:not(#star){opacity:0}
+html.rest body > *:not(header):not(script):not(audio):not(dialog),
+html.rest header > *:not(#star){transition:opacity .9s ease}
 </style>
 </head>
 <body>
@@ -457,6 +465,15 @@ $("star").addEventListener("dblclick", function(){ this.classList.remove("spin")
 var count = 420;
 $("counter").addEventListener("click", function(){ count++; this.textContent = String(count).padStart(6, "0"); if (count === 444) starRain(); });
 console.log("%cAUXO.", "font:900 40px Times;color:#0000ee", "\nhey nerd. try typing auxo, drop or love on the page. or the konami code.");
+</script>
+<script>
+// star first, then the rest of the page comes in
+(function(){
+  var h = document.documentElement;
+  if (!h.classList.contains('boot')) return;
+  setTimeout(function(){ h.classList.add('rest'); h.classList.remove('boot'); }, 1300);
+  setTimeout(function(){ h.classList.remove('rest'); }, 2400);
+})();
 </script>
 </body>
 </html>
