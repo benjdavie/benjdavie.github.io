@@ -103,6 +103,9 @@ html.boot body > *:not(header):not(script):not(audio):not(dialog),
 html.boot header > *:not(#star){opacity:0}
 html.rest body > *:not(header):not(script):not(audio):not(dialog),
 html.rest header > *:not(#star){transition:opacity .9s ease}
+/* faded EQ behind the page, comes in on the drop */
+#eq{position:fixed;left:0;right:0;bottom:0;width:100%;height:45vh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+#eq.on{opacity:.16}
 </style>
 </head>
 <body>
@@ -211,6 +214,7 @@ html.rest header > *:not(#star){transition:opacity .9s ease}
 <p id="secret" class="box">u found it. ben + austin, making little funny songs since 2019. <span class="mark">ur so la.</span></p>
 </center>
 
+<canvas id="eq" aria-hidden="true"></canvas>
 <button id="playbtn" type="button" aria-pressed="false">&#9654; play 4LOVE</button>
 <audio id="song" src="v2/audio/4love.mp3" preload="auto" loop></audio>
 
@@ -394,7 +398,18 @@ var song = $("song"), btn = $("playbtn"), started = false, lastT = 0;
 var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function setBtn(){ var on = !song.paused; btn.innerHTML = on ? "&#10074;&#10074; pause 4LOVE" : "&#9654; play 4LOVE"; btn.setAttribute("aria-pressed", on); }
-function play(){ return song.play().then(setBtn, setBtn); }
+var ctx = null, analyser = null, bins = null;
+function startGraph(){
+  if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var src = ctx.createMediaElementSource(song);
+    analyser = ctx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = .8;
+    src.connect(analyser); analyser.connect(ctx.destination);
+    bins = new Uint8Array(analyser.frequencyBinCount);
+  } catch (err) { ctx = null; analyser = null; }
+}
+function play(){ startGraph(); return song.play().then(setBtn, setBtn); }
 btn.addEventListener("click", function(e){ e.stopPropagation(); started = true; if (song.paused) play(); else { song.pause(); setBtn(); } });
 song.addEventListener("pause", setBtn); song.addEventListener("play", setBtn);
 
@@ -409,6 +424,7 @@ window.onYouTubeIframeAPIReady = function(){
 // browsers block sound until you touch the page, so it starts on your first click / key
 song.play().then(function(){ started = true; setBtn(); }).catch(function(){});
 function firstTouch(e){
+  startGraph();
   if (started || e.target === btn) return;
   started = true; play();
 }
@@ -417,8 +433,25 @@ document.addEventListener("keydown", firstTouch);
 
 // one big shake on the downbeat of the drop
 function shake(){ document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake"); }
+var eq = $("eq"), g = eq.getContext("2d"), BARS = 48;
+function sizeEQ(){ var d = Math.min(window.devicePixelRatio || 1, 2); eq.width = eq.clientWidth * d; eq.height = eq.clientHeight * d; }
+sizeEQ(); window.addEventListener("resize", sizeEQ);
+function drawEQ(){
+  if (!analyser) return;
+  analyser.getByteFrequencyData(bins);
+  var W = eq.width, H = eq.height, gap = W / BARS, bw = gap * .62, ink = getComputedStyle(document.body).color;
+  g.clearRect(0, 0, W, H); g.fillStyle = ink;
+  for (var i = 0; i < BARS; i++) {
+    var k = Math.floor(Math.pow(i / BARS, 1.6) * (bins.length * .85));   // more bars for the lows
+    var h = Math.max(2, (bins[k] / 255) * H);
+    g.fillRect(i * gap + (gap - bw) / 2, H - h, bw, h);
+  }
+}
 (function tick(){
   requestAnimationFrame(tick);
+  var dropped = !song.paused && song.currentTime >= DROP_AT && !calm && !!analyser;
+  eq.classList.toggle("on", dropped);
+  if (dropped) drawEQ();
   if (song.paused) return;
   var t = song.currentTime;
   if (lastT < DROP_AT && t >= DROP_AT && !calm) shake();
