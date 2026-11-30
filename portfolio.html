@@ -323,6 +323,11 @@
       font-family: var(--mono);
     }
     .p-bar button:hover { color: var(--muted); }
+    /* big, easy-to-hit close button on project + resume pages */
+    .big-close { display: flex; align-items: center; gap: .55em; padding: 4px 0 4px 16px; margin: -4px 0; font-size: .72rem; letter-spacing: .18em; }
+    .big-close .bx { font-family: var(--display); font-weight: 300; font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: .8; letter-spacing: 0; transition: transform .25s ease; }
+    .big-close:hover .bx { transform: rotate(90deg); }
+    .big-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
     .p-body {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -541,7 +546,7 @@
   <div id="project" role="dialog" aria-modal="true" aria-labelledby="p-title">
     <div class="p-bar">
       <span class="p-name" id="p-name"></span>
-      <button type="button" class="label" id="p-close">✕&nbsp;&nbsp;Close</button>
+      <button type="button" class="label big-close" id="p-close" aria-label="Close and go back"><span class="bx" aria-hidden="true">✕</span><span>Close</span></button>
     </div>
     <div class="p-body">
       <div class="p-gallery" id="p-gallery"></div>
@@ -562,7 +567,7 @@
   <div id="resume" role="dialog" aria-modal="true" aria-labelledby="r-title">
     <div class="p-bar">
       <span class="p-name">Resume</span>
-      <button type="button" class="label" id="r-close">✕&nbsp;&nbsp;Close</button>
+      <button type="button" class="label big-close" id="r-close" aria-label="Close and go back"><span class="bx" aria-hidden="true">✕</span><span>Close</span></button>
     </div>
     <div class="r-body">
       <aside class="r-side">
@@ -1679,6 +1684,36 @@
       arrange(list);
       if (++n >= 8 && link) { link.classList.add('on'); if (scroll) scroll.style.visibility = 'hidden'; }
     });
+  })();
+</script>
+<script>
+  /* page-flip when a project opens, soft thud when it closes (same sounds as the Sound Playground study) */
+  (() => {
+    let AC = null, OUT = null;
+    const ac = () => { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); OUT = AC.createGain(); OUT.gain.value = .55; OUT.connect(AC.destination); } catch (e) { AC = null; } } if (AC && AC.state === 'suspended') AC.resume(); return AC; };
+    const env = (g, t0, a, d, peak) => { g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + a); g.gain.exponentialRampToValueAtTime(0.0001, t0 + a + d); };
+    const osc = (type, f, t0, dur, peak) => { const c = ac(); if (!c) return null; const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0); env(g, t0, .005, dur, peak); o.connect(g); g.connect(OUT); o.start(t0); o.stop(t0 + dur + .05); return o; };
+    const noise = (c, sec, shape) => { const b = c.createBuffer(1, Math.floor(c.sampleRate * sec), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * shape(i / d.length); return b; };
+    const flip = first => {
+      const c = ac(); if (!c) return; const t = c.currentTime, len = .42;
+      const src = c.createBufferSource(); src.buffer = noise(c, len, x => Math.pow(Math.sin(Math.PI * Math.min(1, x * 1.15)), 1.6) * (.55 + .45 * Math.sin(x * Math.PI * 9 + Math.random() * .6)));
+      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .7; bp.frequency.setValueAtTime(900, t); bp.frequency.exponentialRampToValueAtTime(3800, t + len * .8);
+      const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 350; const g = c.createGain(); g.gain.value = first ? .5 : .42;
+      src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(OUT); src.start(t);
+      const tap = c.createBufferSource(); tap.buffer = noise(c, .05, x => Math.pow(1 - x, 3));
+      const tf = c.createBiquadFilter(); tf.type = 'lowpass'; tf.frequency.value = 1800; const tg = c.createGain(); tg.gain.value = .35; tap.connect(tf); tf.connect(tg); tg.connect(OUT); tap.start(t + len * .82);
+      if (first) { const o = osc('sine', 110, t, .18, .25); if (o) o.frequency.exponentialRampToValueAtTime(70, t + .15); }
+    };
+    const thud = () => {
+      const c = ac(); if (!c) return; const t = c.currentTime; const o = osc('sine', 95, t, .16, .35); if (o) o.frequency.exponentialRampToValueAtTime(55, t + .14);
+      const n = c.createBufferSource(); n.buffer = noise(c, .08, x => Math.pow(1 - x, 2)); const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1200; const g = c.createGain(); g.gain.value = .4; n.connect(f); f.connect(g); g.connect(OUT); n.start(t);
+    };
+    const grid = document.getElementById('grid'), proj = document.getElementById('project');
+    if (grid) grid.addEventListener('click', e => { if (e.target.closest('button')) flip(true); });
+    if (proj) proj.addEventListener('click', e => { const b = e.target.closest('button'); if (b && /next project/i.test(b.textContent)) flip(false); });
+    ['p-close', 'r-close'].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener('click', thud); });
+    const rl = document.getElementById('resume-link'); if (rl) rl.addEventListener('click', () => flip(true));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && (proj && proj.classList.contains('open') || location.hash === '#resume')) thud(); });
   })();
 </script>
 </body>
