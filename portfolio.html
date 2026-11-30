@@ -317,6 +317,7 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
+    .p-bar { overflow-x: clip; }
     .p-bar .p-name { font-family: var(--display); font-weight: 400; font-size: 1rem; letter-spacing: -0.01em; }
     .p-bar button {
       background: none; border: 0; cursor: pointer; color: var(--ink);
@@ -1478,8 +1479,17 @@
   }
 
   /* the big X slides in from the left when a page opens, and back out to the left when it closes */
-  const xIn = el => { const x = el.querySelector('.big-close'); if (x) x.getAnimations().forEach(a => a.cancel()); if (x && !reduce) x.animate([{ transform: 'translateX(-90px)' }, { transform: 'none' }], { duration: 560, delay: 250, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); };
-  const xOut = el => { const x = el.querySelector('.big-close'); if (x && !reduce) x.animate([{ transform: 'none' }, { transform: 'translateX(-90px)' }], { duration: 380, easing: 'cubic-bezier(.6,0,.8,.3)', fill: 'forwards' }); };
+  /* the big X never fades: it waits off-screen to the right until the page is fully in, then slides in slowly;
+     on close it slides back out to the right before the page fades */
+  const xIn = el => {
+    const x = el.querySelector('.big-close'); if (!x) return;
+    x.getAnimations().forEach(a => a.cancel());
+    if (!reduce) x.animate([{ transform: 'translateX(calc(100% + var(--edge) + 20px))' }, { transform: 'none' }], { duration: 1100, delay: 700, easing: 'cubic-bezier(.16,.84,.3,1)', fill: 'backwards' });
+  };
+  const xOut = el => {
+    const x = el.querySelector('.big-close'); if (!x || reduce) return Promise.resolve();
+    return x.animate([{ transform: 'none' }, { transform: 'translateX(calc(100% + var(--edge) + 20px))' }], { duration: 420, easing: 'cubic-bezier(.6,0,.8,.3)', fill: 'forwards' }).finished.catch(() => {});
+  };
 
   async function openProject(slug, tileIdx, animate) {
     if (busy || current) return;
@@ -1545,7 +1555,7 @@
       target.style.visibility = 'hidden';
       flight = fly(from, to, (target.tagName === 'IMG' && target.src) || '/bendavieportfolio/images/' + tiles[tileIdx][0], target.tagName === 'IMG' ? null : tilePos[tiles[tileIdx][0]], 750);
     }
-    xOut(pane);
+    await xOut(pane);
     await pane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: 'ease', fill: 'forwards' }).finished;
     pane.classList.remove('open');
     pane.style.opacity = '0';
@@ -1607,7 +1617,7 @@
     if (!resumeOpen) return;
     resumeOpen = false;
     if (!fromHistory && location.hash) history.pushState({}, '', location.pathname + location.search);
-    xOut(rPane);
+    await xOut(rPane);
     await rPane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 0 : 350, easing: 'ease', fill: 'forwards' }).finished;
     rPane.classList.remove('open');
     rPane.getAnimations().forEach(a => a.cancel());
