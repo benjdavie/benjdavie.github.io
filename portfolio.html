@@ -281,6 +281,8 @@
     .contact ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; font-size: 0.75rem; letter-spacing: 0.12em; }
     .contact a { text-decoration: none; border-bottom: 1px solid currentColor; }
     .contact a:hover { color: var(--muted); }
+    .ai-note { padding: 0 var(--edge) var(--edge); max-width: 68ch; font-size: 0.62rem; line-height: 1.7; letter-spacing: 0.02em; color: var(--muted); }
+    .ai-note span { display: block; margin-bottom: 6px; font-size: 0.52rem; letter-spacing: 0.2em; text-transform: uppercase; }
     footer { padding: 0 var(--edge) var(--edge); font-size: 0.52rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 
     /* ---------- Project landing page ---------- */
@@ -516,6 +518,7 @@
   </section>
 
   <footer>© 2026 Ben Davie. All rights reserved.</footer>
+  <p class="ai-note"><span>About this site</span>I designed this portfolio and built it with help from Claude, an AI assistant, which wrote most of the code and helped draft some of the text. All of the projects, photos, designs, music and ideas are my own work and my collaborators’, who are credited on each project.</p>
 
   <!-- Project landing page -->
   <div id="project" role="dialog" aria-modal="true" aria-labelledby="p-title">
