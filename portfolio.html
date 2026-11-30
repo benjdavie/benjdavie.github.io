@@ -304,9 +304,8 @@
     #project {
       position: fixed; inset: 0; z-index: 50;
       background: var(--bg);
-      overflow-y: auto;
+      overflow-y: auto; overflow-x: hidden;
       visibility: hidden;
-      opacity: 0;
     }
     #project.open { visibility: visible; }
     .p-bar {
@@ -382,8 +381,8 @@
       font-family: var(--mono);
     }
     .p-next:hover { color: var(--ink); }
-    .p-reveal { opacity: 0; transform: translateY(14px); }
-    .p-reveal.in { opacity: 1; transform: none; transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    /* no fades: project + resume pages slide in as one sheet, everything already in place */
+    .p-reveal { opacity: 1; transform: none; }
     @media (max-width: 800px) {
       .p-body { grid-template-columns: 1fr; }
       .p-info { position: static; order: -1; }
@@ -395,7 +394,7 @@
     #resume {
       position: fixed; inset: 0; z-index: 55;
       background: var(--bg); overflow-y: auto;
-      visibility: hidden; opacity: 0;
+      visibility: hidden;
     }
     #resume.open { visibility: visible; }
     .r-body {
@@ -1477,6 +1476,15 @@
     }
   }
 
+  /* pages slide in from the right as one solid sheet and slide back out; nothing fades */
+  const EASE = 'cubic-bezier(.7,0,.2,1)';
+  const slideIn = el => {
+    const x = el.querySelector('.big-close');
+    if (x) x.animate([{ transform: 'translateX(-70px)' }, { transform: 'none' }], { duration: 520, delay: 300, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    return el.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], { duration: 620, easing: EASE }).finished;
+  };
+  const slideOut = el => el.animate([{ transform: 'none' }, { transform: 'translateX(100%)' }], { duration: 520, easing: EASE, fill: 'forwards' }).finished;
+
   async function openProject(slug, tileIdx, animate) {
     if (busy || current) return;
     busy = true;
@@ -1485,89 +1493,39 @@
     if (animate) history.pushState({ slug }, '', '#' + slug);
     document.body.classList.add('locked');
     fill(slug, tileIdx);
+    pane.scrollTop = 0;
     pane.classList.add('open');
-
-    if (!animate || reduce) {
-      pane.style.opacity = '1';
-      lis.forEach((li, i) => li.style.opacity = '0');
-      revealInfo(0);
-      busy = false;
-      return;
-    }
-
-    const tile = lis[tileIdx];
-    const from = tile.getBoundingClientRect();
-    const target = gal.firstElementChild;
-    target.style.visibility = 'hidden';
-    await waitImg(target);
-    const to = target.getBoundingClientRect();
-
-    scatter(tileIdx, true);
-    loomLift(true);
-    tile.style.opacity = '0';
-    pane.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: 250, easing: 'ease', fill: 'forwards' });
-    revealInfo(650);
-    const flyer = await fly(from, to, tiles[tileIdx] && '/bendavieportfolio/images/' + tiles[tileIdx][0], tilePos[tiles[tileIdx][0]], 850);
-    target.style.visibility = '';
-    flyer.remove();
-    pane.style.opacity = '1';
-    pane.getAnimations().forEach(a => a.cancel());
+    if (animate && !reduce) await slideIn(pane);
     busy = false;
   }
 
   async function closeProject(fromHistory) {
     if (busy || !current) return;
     busy = true;
-    const { tile: tileIdx } = current;
     current = null;
     if (!fromHistory && location.hash) history.pushState({}, '', location.pathname + location.search);
-
-    const target = gal.firstElementChild;
-    const tile = lis[tileIdx];
-    // put this project's square back in its slot (hidden) so we can fly to it
-    tile.style.transition = 'none';
-    tile.style.transform = '';
-    tile.style.opacity = '0';
-    void tile.offsetWidth;
-    const to = tile.getBoundingClientRect();
-    const fromVisible = target && target.getBoundingClientRect().bottom > 0 && !reduce;
-
-    pane.querySelectorAll('.p-reveal').forEach(el => el.classList.remove('in'));
-    loomLift(false);
-    let flight = Promise.resolve(null);
-    if (fromVisible) {
-      const from = target.getBoundingClientRect();
-      target.style.visibility = 'hidden';
-      flight = fly(from, to, (target.tagName === 'IMG' && target.src) || '/bendavieportfolio/images/' + tiles[tileIdx][0], target.tagName === 'IMG' ? null : tilePos[tiles[tileIdx][0]], 750);
-    }
-    await pane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: 'ease', fill: 'forwards' }).finished;
+    if (!reduce) await slideOut(pane);
     pane.classList.remove('open');
-    pane.style.opacity = '0';
     pane.getAnimations().forEach(a => a.cancel());
-    document.body.classList.remove('locked');
-
-    // bring the other squares back
-    scatter(tileIdx, false);
-    const flyer = await flight;
-    if (!fromVisible) tile.style.transition = 'opacity .5s ease';
-    tile.style.opacity = '';
-    if (flyer) flyer.remove();
-    lis.forEach(li => { if (!li.style.transform) li.style.opacity = ''; });
-    setTimeout(() => lis.forEach(li => { li.style.transition = ''; }), 1600);
+    if (!document.getElementById('resume').classList.contains('open')) document.body.classList.remove('locked');
     busy = false;
   }
 
-  function switchProject(slug) {
-    if (!current) return;
+  // next project: this page slides off to the left, the next one slides in from the right
+  async function switchProject(slug) {
+    if (!current || busy) return;
+    busy = true;
     const tileIdx = tiles.findIndex(t => t[1] === slug);
     current = { slug, tile: tileIdx };
     history.replaceState({ slug }, '', '#' + slug);
-    gal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished.then(() => {
-      fill(slug, tileIdx);
-      gal.getAnimations().forEach(a => a.cancel());
-      gal.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease' });
-      revealInfo(0);
-    });
+    // the sheet stays put (so the home page never peeks through); only the content slides
+    const body = pane.querySelector('.p-body');
+    if (!reduce) await body.animate([{ transform: 'none' }, { transform: 'translateX(-100%)' }], { duration: 460, easing: EASE, fill: 'forwards' }).finished;
+    fill(slug, tileIdx);
+    pane.scrollTop = 0;
+    body.getAnimations().forEach(a => a.cancel());
+    if (!reduce) await body.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], { duration: 560, easing: EASE }).finished;
+    busy = false;
   }
 
   document.getElementById('p-close').addEventListener('click', () => closeProject(false));
@@ -1590,17 +1548,13 @@
     document.body.classList.add('locked');
     rPane.scrollTop = 0;
     rPane.classList.add('open');
-    rPane.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 0 : 450, easing: 'ease', fill: 'forwards' });
-    rPane.querySelectorAll('.p-reveal').forEach((el, k) => {
-      el.classList.remove('in');
-      setTimeout(() => el.classList.add('in'), reduce ? 0 : 150 + Math.min(k, 16) * 45);
-    });
+    if (!reduce) slideIn(rPane);
   }
   async function closeResume(fromHistory) {
     if (!resumeOpen) return;
     resumeOpen = false;
     if (!fromHistory && location.hash) history.pushState({}, '', location.pathname + location.search);
-    await rPane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 0 : 350, easing: 'ease', fill: 'forwards' }).finished;
+    if (!reduce) await slideOut(rPane);
     rPane.classList.remove('open');
     rPane.getAnimations().forEach(a => a.cancel());
     if (!current) document.body.classList.remove('locked');
