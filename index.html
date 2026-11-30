@@ -101,11 +101,12 @@ dialog img{max-height:78vh;display:block}
   body.shake,.spin,.falling{animation:none}
 }
 /* intro: the star logo fades in on its own, then everything else */
+html.boot #star{opacity:0;animation:star-in 1.6s ease .15s forwards}
 @keyframes star-in{to{opacity:1}}
 html.boot body > *:not(header):not(script):not(audio):not(dialog),
 html.boot header > *:not(#star){opacity:0}
 html.rest body > *:not(header):not(script):not(audio):not(dialog),
-html.rest header > *:not(#star){transition:opacity .9s ease}
+html.rest header > *:not(#star){transition:opacity 1.8s ease}
 /* little EQ that sits on top of the deck */
 </style>
 </head>
@@ -676,6 +677,7 @@ var lastFrame = performance.now();
   var b = bands();
   // EQ inside the ASCII logo: each column of letters fills up from the bottom with its part of the song
   if (analyser && (playing || scratching)) {
+    if (colLevels[0] === -1) colLevels.fill(1);   // start full and let the EQ sink in, so the logo never blinks out
     for (var q = 0; q < COLS; q++) {
       var bi = 2 + Math.floor(Math.pow(q / COLS, 1.6) * (bins.length * .7));
       var target = Math.min(1, bins[bi] / 235);
@@ -724,8 +726,8 @@ console.log("%cAUXO.", "font:900 40px Times;color:#0000ee");
 (function(){
   var h = document.documentElement;
   if (!h.classList.contains('boot')) return;
-  setTimeout(function(){ h.classList.add('rest'); h.classList.remove('boot'); }, 600);
-  setTimeout(function(){ h.classList.remove('rest'); }, 2400);
+  setTimeout(function(){ h.classList.add('rest'); h.classList.remove('boot'); }, 1900);
+  setTimeout(function(){ h.classList.remove('rest'); }, 3900);
 })();
 </script>
 </body>
