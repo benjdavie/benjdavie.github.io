@@ -21,7 +21,6 @@
   --line:#000000;
 }
 html.slc{ --bg:#000; --text:#fff; --link:#7fd4ff; --visited:#d0a8ff; --line:#fff; }
-html.slc .logo{filter:invert(1)}
 body{
   background:var(--bg);
   color:var(--text);
@@ -45,9 +44,6 @@ small{font-size:13px}
 
 /* logos you can drag around */
 header{position:relative;text-align:center;padding-top:8px}
-.logo{cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;position:relative;z-index:5}
-.logo.dragging{cursor:grabbing;z-index:50}
-#star{width:min(520px,92%)}
 .spin{animation:spin .8s linear}
 @keyframes spin{to{rotate:360deg}}
 
@@ -75,28 +71,12 @@ iframe{border:1px solid var(--line);width:100%;background:#fff}
 .counter{font-family:"Courier New",monospace;background:#000;color:#0f0;padding:1px 6px;letter-spacing:2px;cursor:pointer;border:0;font-size:13px}
 
 /* the song */
-/* the logo is the player: grab the O to scratch, controls underneath */
-#star{width:min(520px,92%);height:auto;display:inline-block}
-#logo-o{transform-box:fill-box;transform-origin:center;cursor:grab;touch-action:none;outline:none}
-#logo-o.grab{cursor:grabbing}
-#logo-o:focus-visible path{stroke:#0000ee;stroke-width:12}
-.player{display:flex;flex-direction:column;align-items:center;gap:4px;margin:2px 0 6px}
-.pbtns{display:flex;gap:6px}
-.pbtns button{font:bold 15px "Times New Roman",serif;background:#fff;color:#000;border:2px solid #000;padding:3px 12px;cursor:pointer;line-height:1.2}
-.pbtns button:hover{background:#000;color:var(--hilite)}
-.pbtns button:focus-visible{outline:2px dotted var(--text);outline-offset:2px}
-.pnow{font-size:15px}
-.pnow small{font-family:"Courier New",monospace}
-/* thrift-store speaker stacks drawn in wobbly ink: hidden until the drop, then they slide in from the edges (wide screens only) */
-.spk{position:fixed;top:50%;width:min(180px,calc((100vw - 760px)/2 - 40px));display:none;flex-direction:column;align-items:center;gap:0;z-index:0;pointer-events:none;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.spk.l{left:calc((100vw - 760px)/4 - min(90px,(100vw - 760px)/4 - 20px));transform:translate(calc(-100% - 50vw),-50%)}
-.spk.r{right:calc((100vw - 760px)/4 - min(90px,(100vw - 760px)/4 - 20px));transform:translate(calc(100% + 50vw),-50%)}
-.spk.on{transform:translate(0,-50%)}
-.spk svg{display:block;overflow:visible;filter:url(#wobble)}
-.spk .cab{transform:translateY(calc(var(--lo,0) * -5px)) rotate(var(--tilt,0deg))}
-.spk .cone{transform-box:fill-box;transform-origin:center;transform:scale(calc(1 + var(--lo,0) * .18))}
-.spk .tw{transform-box:fill-box;transform-origin:center;transform:scale(calc(1 + var(--hi,0) * .3))}
-@media (min-width:1180px) and (min-height:620px){.spk{display:flex}}
+/* the logo is the player: an ASCII AUXO. with the EQ inside it; grab the O to scratch */
+#star{display:inline-block;margin:0 auto;font:bold 10px/1 "Courier New",Courier,monospace;letter-spacing:0;white-space:pre;color:var(--text);user-select:none;-webkit-user-select:none;touch-action:none;outline:none;text-align:left}
+#star.on-o{cursor:grab}#star.grab{cursor:grabbing}
+#star:focus-visible{outline:2px dotted var(--text);outline-offset:6px}
+html.slc #star{filter:none}
+#star{cursor:pointer}
 body.shake{animation:shake .45s ease-out}
 @keyframes shake{
   0%{transform:translate(0,0)} 15%{transform:translate(-16px,10px) rotate(-1deg)} 30%{transform:translate(14px,-12px) rotate(1deg)}
@@ -125,40 +105,14 @@ html.boot header > *:not(#star){opacity:0}
 html.rest body > *:not(header):not(script):not(audio):not(dialog),
 html.rest header > *:not(#star){transition:opacity .9s ease}
 /* little EQ that sits on top of the deck */
-#deckeq{width:min(300px,80vw);height:40px;display:block;pointer-events:none}
-html.slc #deckeq{filter:invert(1)}
 </style>
 </head>
 <body>
 
 <header>
 <h1 class="sr">AUXO.</h1>
-<svg id="star" class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="280 540 1510 830" role="img" aria-label="AUXO.">
-  
-  <defs>
-    <style>
-      #star .st0 {
-        fill: #231f20;
-      }
-    </style>
-  </defs>
-  <path class="st0" d="M1765.84,1270.17c-4.16-.14-37.97-.91-37.98-3.58l42.98-22.2h0s-76.63-.01-76.63-.01c-2.57,0-41.72,19.88-46.11,22.64-1.26.79-3.18,1.37-3.3,3.13l63.73,28.12,62.3-26.69c.34-2.48-3.27-1.35-4.99-1.41ZM1759.39,1247.26h0s0,0,0,0h0ZM1707.71,1295.28l-55.74-25.13c-.59-3.23.16-2.27,1.82-3.17,4.77-2.59,38.18-19.72,40.43-19.72h0c-2.25,0-35.66,17.13-40.43,19.72-1.66.9-2.41-.06-1.82,3.17l55.74,25.13h0Z"/>
-  <polygon class="st0" points="573.47 698.7 573.47 698.7 573.47 698.7 573.47 698.7"/>
-  <polygon class="st0" points="573.47 698.7 573.49 698.75 573.5 698.72 573.47 698.7"/>
-  <path class="st0" d="M1462.89,810.44l-249.91,137.03-138.36-90.44,11.59-39.43-23.6,31.24-45.13-28.37,23.74,54.42-.45,5.31-174.4,242.43-87.91-202.67,187.45-119.55-341.36,35.85-51.06-137.51-60.07,149.71-219.2,23.58,151.61,147.08-54.21,145.07,126.54-78.56,297.39,271.91-136.03-373.19,80.17-52.17,14.61,180.89,42.69,39.65-60.16-40.8-4.29-1.44,149.65,248.5,155.39-448.29,49.5,114.56.36,6.1-138.64,341.97,204.82-293.6,327.96,264.94-244.82-314.56,206.13-219.66ZM624.86,845.69c-2.11-7.33-8.01-5.21-13.87-4.8,5.87-.4,11.76-2.54,13.87,4.8ZM516.19,847.64l104.55-10.01-104.55,10.02h0ZM610.24,840.93c-30.13,1.49-61.31,8.5-91.7,9.59,30.38-1.1,61.57-8.11,91.7-9.59ZM448.85,1015.23l-150.36-141.08,213.4-22.18h0l-.38,1,.38-1-213.39,22.18,150.35,141.07h0ZM451.63,1020.32l-1.1-4.02,64.93-164.37h0l-64.93,164.37,1.1,4.02,66.93,60.63-66.93-60.63ZM811.22,1351.81l-290.73-269.24h0s290.73,269.24,290.73,269.24ZM757.54,929.3l-3.58-64.45,24.85,51.38h0s-24.84-51.38-24.84-51.38l3.58,64.45h0ZM836.22,1170l-74.4-51.64,74.4,51.64,5.09.64-5.09-.64ZM756.83,879.2v-.03s109.55,249.18,109.55,249.18l-109.55-249.15ZM1482.96,1326.02l-.03-.02-225.75-292.79,225.78,292.81ZM1053.97,904.83l-1.59-3.8,1.59,3.8h0ZM980.26,1351.81h0s2.22-5.48,2.22-5.48l-2.22,5.48ZM984.34,1346l189.97-270.59h0s-189.98,270.59-189.98,270.59ZM1023.22,827.61l189.52,122.9,235.85-128.62-235.86,128.63-189.51-122.91Z"/>
-  <g id="logo-o" tabindex="0" role="slider" aria-label="Record" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><path class="st0" d="M1515.37,839.2v-.02l-159.41,222.61,80.44,93.82c12.55-29.8,21.82-61.56,34.97-91.09.76-1.71-.67-2.59,3-2.01l22.95,109.61c-.5,14.86-9.57,28.25-12.63,42.73l81.37,96.87,170.3-305.64-220.99-166.88Z"/><circle cx="1545" cy="1070" r="215" fill="transparent"/></g>
-  <polygon class="st0" points="1515.37 839.18 1515.37 839.18 1515.37 839.18 1515.37 839.18"/>
-</svg>
-<div class="player" id="deck" role="region" aria-label="AUXO. player">
-  <div class="pbtns">
-    <button type="button" id="prev" aria-label="Previous song">&#9198;</button>
-    <button type="button" id="playbtn" aria-label="Play">&#9654;</button>
-    <button type="button" id="next" aria-label="Next song">&#9197;</button>
-  </div>
-  <div class="pnow"><b id="deck-title">4LOVE</b> <small id="deck-time">0:00</small></div>
-  <canvas id="deckeq" aria-hidden="true"></canvas>
-</div>
-<p><i>we invented music</i><br>
+<pre id="star" role="button" aria-label="AUXO. Click to play or pause, double-click to skip." tabindex="0"></pre>
+<p><i id="tagline">we invented music</i><br>
 <small>ben davie + austin cannon // st. george -&gt; salt lake city // slcdnb records inc</small></p>
 </header>
 
@@ -256,40 +210,6 @@ html.slc #deckeq{filter:invert(1)}
 <p id="secret" class="box">u found it. ben + austin, making little funny songs since 2019. <span class="mark">ur so la.</span></p>
 </center>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
-  <symbol id="s-tower" viewBox="0 0 120 210"><g fill="none" stroke="#000" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M8 6 L112 4 L114 204 L6 206 Z" fill="#ffff00"/>
-    <path d="M14 12 L106 11" stroke-width="1.6"/>
-    <g class="tw"><circle cx="60" cy="36" r="12" fill="#fff"/><circle cx="60" cy="36" r="4" fill="#000"/></g>
-    <g class="cone"><circle cx="60" cy="92" r="36" fill="#fff"/><circle cx="60" cy="92" r="26"/><circle cx="60" cy="92" r="11" fill="#000"/></g>
-    <g class="cone"><circle cx="60" cy="160" r="28" fill="#fff"/><circle cx="60" cy="160" r="19"/><circle cx="60" cy="160" r="8" fill="#000"/></g>
-    <path d="M22 196 L98 195" stroke-width="1.6" stroke-dasharray="4 5"/>
-  </g></symbol>
-  <symbol id="s-shelf" viewBox="0 0 110 90"><g fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M6 8 L104 6 L102 84 L8 86 Z" fill="#fff"/>
-    <g class="cone"><circle cx="40" cy="47" r="25"/><circle cx="40" cy="47" r="15"/><circle cx="40" cy="47" r="5" fill="#000"/></g>
-    <g class="tw"><circle cx="84" cy="30" r="9"/><circle cx="84" cy="30" r="3" fill="#000"/></g>
-    <path d="M76 52 h18 M76 60 h18 M76 68 h18" stroke-width="2"/>
-  </g>
-    <rect x="58" y="-2" width="16" height="30" fill="#d9d9d9" opacity=".75" transform="rotate(24 66 13)"/>
-  </symbol>
-  <symbol id="s-crate" viewBox="0 0 130 80"><g fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M5 6 L126 8 L124 76 L7 74 Z" fill="#fff"/>
-    <g class="cone"><circle cx="27" cy="40" r="18" fill="#ffff00"/><circle cx="27" cy="40" r="9"/></g>
-    <g class="cone"><circle cx="103" cy="40" r="18" fill="#ffff00"/><circle cx="103" cy="40" r="9"/></g>
-  </g><text x="65" y="45" text-anchor="middle" font-family="Times New Roman,serif" font-weight="bold" font-size="14">AUXO.</text></symbol>
-</defs></svg>
-<div class="spk l" aria-hidden="true">
-  <svg class="cab" style="--tilt:-4deg;width:62%" viewBox="0 0 110 90"><use href="#s-shelf"/></svg>
-  <svg class="cab" style="--tilt:2deg;width:88%;margin-top:-4px" viewBox="0 0 120 210"><use href="#s-tower"/></svg>
-  <svg class="cab" style="--tilt:-2deg;width:70%;margin-top:-6px" viewBox="0 0 130 80"><use href="#s-crate"/></svg>
-</div>
-<div class="spk r" aria-hidden="true">
-  <svg class="cab" style="--tilt:5deg;width:62%" viewBox="0 0 110 90"><use href="#s-shelf"/></svg>
-  <svg class="cab" style="--tilt:-3deg;width:88%;margin-top:-4px" viewBox="0 0 120 210"><use href="#s-tower"/></svg>
-  <svg class="cab" style="--tilt:3deg;width:70%;margin-top:-6px" viewBox="0 0 130 80"><use href="#s-crate"/></svg>
-</div>
 <dialog id="lightbox"><img alt=""><div class="credit" id="lb-credit"></div></dialog>
 
 <script>
@@ -302,6 +222,7 @@ var SPOTIFY_ARTIST_ID = "0KPOZlGMffk62BFPmkTwUS";
    art = picture in the middle of the record (leave out for the star logo) */
 var TRACKS = [
   { title: "4LOVE", src: "v2/audio/4love.mp3", drop: 31.15, art: "v2/covers/4love.jpg" },
+  { title: "TELL ME THAT U UUUU GLUKKKK", src: "v2/audio/tell-me.mp3", drop: 132.7 },
   { title: "bodies (slow)", src: "v2/audio/bodies-slow.mp3", drop: 94.45 },
   { title: "JUG DNB", src: "v2/audio/jug-dnb.mp3", drop: 4.95 }
 ];
@@ -457,23 +378,6 @@ document.addEventListener("click", function(e){
   } else if (e.target.closest("dialog")) lb.close();
 });
 
-/* ---------- drag the logos ---------- */
-document.querySelectorAll(".logo").forEach(function(el){
-  var x = 0, y = 0, sx, sy, moved;
-  el.addEventListener("pointerdown", function(e){
-    if (e.target.closest && e.target.closest("#logo-o")) return;   // the O is the record
-    e.preventDefault(); el.setPointerCapture(e.pointerId);
-    sx = e.clientX - x; sy = e.clientY - y; moved = false; el.classList.add("dragging");
-  });
-  el.addEventListener("pointermove", function(e){
-    if (!el.classList.contains("dragging")) return;
-    x = e.clientX - sx; y = e.clientY - sy; moved = true;
-    el.style.translate = x + "px " + y + "px";
-  });
-  function stop(){ el.classList.remove("dragging"); el.dataset.moved = moved ? "1" : ""; }
-  el.addEventListener("pointerup", stop);
-  el.addEventListener("pointercancel", stop);
-});
 
 /* ---------- the deck: playlist, scratching, the drop ---------- */
 var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -482,7 +386,7 @@ var bufs = {}, revs = {}, loading = {};
 var cur = 0, pos = 0, playing = false, started = false;
 var src = null, srcDir = 1, srcRate = 1, lastCtxT = 0, lastPos = 0;
 var scratching = false, wasPlaying = false, lastMove = 0, spin = 0;
-var btn = $("playbtn"), vinyl = $("logo-o"), platter = $("logo-o");
+var platter = $("star");
 var ROT = 1.8;   // seconds of audio per full turn of the record (33 rpm)
 
 function ensureCtx(){
@@ -527,9 +431,7 @@ function startSrc(dir, rate){
 function setRate(r){ srcRate = r; if (src) src.playbackRate.setValueAtTime(Math.max(r, .0001), ctx.currentTime); }
 function fmt(t){ t = Math.max(0, t | 0); return (t / 60 | 0) + ":" + ("0" + t % 60).slice(-2); }
 function paintUI(){
-  $("deck-title").textContent = TRACKS[cur].title;
-  btn.innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
-  btn.setAttribute("aria-label", playing ? "Pause" : "Play");
+  platter.setAttribute("aria-label", "AUXO. " + (playing ? "Playing " + TRACKS[cur].title + ". Click to pause" : "Click to play") + ", double-click to skip.");
 }
 function play(){
   if (!ensureCtx()) return Promise.resolve();
@@ -548,16 +450,29 @@ function skip(d){
   if (playing) { playing = false; play(); }
 }
 function seek(t){ pos = Math.max(0, t); lastPos = pos; if (playing) startSrc(1, 1); }
-btn.addEventListener("click", function(e){ e.stopPropagation(); if (playing) pause(); else play(); });
-$("next").addEventListener("click", function(e){ e.stopPropagation(); started = true; ensureCtx(); if (!playing) { skip(1); play(); } else skip(1); });
-$("prev").addEventListener("click", function(e){ e.stopPropagation(); started = true; ensureCtx();
-  if (pos > 3) { seek(0); if (!playing) play(); } else if (!playing) { skip(-1); play(); } else skip(-1); });
+// click the logo to play / pause, double-click it to skip (a scratch is never a click)
+var clickTimer = null, justScratched = false;
+platter.addEventListener("click", function(e){
+  e.stopPropagation();
+  if (justScratched) { justScratched = false; return; }
+  ensureCtx(); started = true;
+  if (clickTimer) return;
+  clickTimer = setTimeout(function(){ clickTimer = null; if (playing) pause(); else play(); }, 260);
+});
+platter.addEventListener("dblclick", function(e){
+  e.preventDefault(); e.stopPropagation();
+  if (justScratched) { justScratched = false; return; }
+  clearTimeout(clickTimer); clickTimer = null;
+  ensureCtx(); started = true;
+  if (!playing) { skip(1); play(); } else skip(1);
+});
 paintUI();
 
 // scratching: grab the record and move it back and forth
-function angle(e){ var r = platter.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)); }
+function angle(e){ var c = oCenter(); return Math.atan2(e.clientY - c[1], e.clientX - c[0]); }
 var aPrev = 0, tPrev = 0, vel = 0;
 platter.addEventListener("pointerdown", function(e){
+  if (!isOHit(e)) return;
   e.preventDefault(); e.stopPropagation();
   if (!ensureCtx()) return;
   started = true;
@@ -580,7 +495,7 @@ platter.addEventListener("pointermove", function(e){
 });
 function letGo(){
   if (!scratching) return;
-  scratching = false; platter.classList.remove("grab");
+  scratching = false; justScratched = true; setTimeout(function(){ justScratched = false; }, 400); platter.classList.remove("grab");
   if (wasPlaying) { playing = true; startSrc(1, 1); } else stopSrc();
   paintUI();
 }
@@ -589,6 +504,7 @@ platter.addEventListener("pointercancel", letGo);
 platter.addEventListener("keydown", function(e){   // keyboard nudge
   if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); ensureCtx(); seek(pos + (e.key === "ArrowRight" ? 5 : -5)); }
   if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (playing) pause(); else play(); }
+  if (e.key === "n" || e.key === "N") { e.preventDefault(); ensureCtx(); if (!playing) { skip(1); play(); } else skip(1); }
 });
 
 // when the music video starts, pause the deck so they don't play over each other
@@ -601,7 +517,7 @@ window.onYouTubeIframeAPIReady = function(){
 
 // browsers block sound until you touch the page, so the deck starts on your first click / key
 function firstTouch(e){
-  if (started || (e.target.closest && e.target.closest("#deck, #logo-o, iframe"))) return;
+  if (started || (e.target.closest && e.target.closest("#star, iframe"))) return;
   play();
 }
 document.addEventListener("pointerdown", firstTouch);
@@ -610,13 +526,77 @@ document.addEventListener("keydown", firstTouch);
 // one big shake on the downbeat of the drop
 function shake(){ document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake"); }
 
-/* deck EQ + speakers, driven by the music */
-var fx = $("deckeq"), g = fx.getContext("2d"), DPR = 1, EQBARS = 22;
-// the "." from the AUXO. logo, stacked up like level meters
-var DOT = new Path2D("M1765.84,1270.17c-4.16-.14-37.97-.91-37.98-3.58l42.98-22.2h0s-76.63-.01-76.63-.01c-2.57,0-41.72,19.88-46.11,22.64-1.26.79-3.18,1.37-3.3,3.13l63.73,28.12,62.3-26.69c.34-2.48-3.27-1.35-4.99-1.41ZM1759.39,1247.26h0s0,0,0,0h0ZM1707.71,1295.28l-55.74-25.13c-.59-3.23.16-2.27,1.82-3.17,4.77-2.59,38.18-19.72,40.43-19.72h0c-2.25,0-35.66,17.13-40.43,19.72-1.66.9-2.41-.06-1.82,3.17l55.74,25.13h0Z"), DOT_X = 1644.8, DOT_Y = 1244.38, DOT_W = 126.05, DOT_H = 53.89;
-var spks = Array.prototype.slice.call(document.querySelectorAll(".spk"));
-function sizeFX(){ DPR = Math.min(window.devicePixelRatio || 1, 2); fx.width = fx.clientWidth * DPR; fx.height = fx.clientHeight * DPR; }
-sizeFX(); addEventListener("resize", sizeFX);
+/* ---------- ASCII AUXO. with the EQ inside it ---------- */
+var COLS = 110, ROWS = 36, CH = 0.6;           // CH = width of a character / its height
+var logoMask = null, oMask = null, colTop = [], colBot = [], oBox = null;
+function maskFrom(svgText){
+  return new Promise(function(ok){
+    var im = new Image();
+    im.onload = function(){
+      var SS = 4, c = document.createElement("canvas"); c.width = COLS * SS; c.height = ROWS * SS;
+      var x = c.getContext("2d"); x.drawImage(im, 0, 0, c.width, c.height);
+      var a = x.getImageData(0, 0, c.width, c.height).data, m = [];
+      for (var r = 0; r < ROWS; r++) { m.push([]); for (var q = 0; q < COLS; q++) {
+        var t = 0; for (var yy = 0; yy < SS; yy++) for (var xx = 0; xx < SS; xx++) t += a[(((r * SS + yy) * c.width) + q * SS + xx) * 4 + 3];
+        m[r].push(t / (SS * SS) > 70);
+      } }
+      ok(m);
+    };
+    svgText = svgText.replace("<svg ", '<svg preserveAspectRatio="none" width="' + COLS * 4 + '" height="' + ROWS * 4 + '" ');
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+  });
+}
+fetch("v2/logos/auxo-star.svg").then(function(r){ return r.text(); }).then(function(full){
+  var onlyO = full.replace(/<path[^>]*d="M(?!1515\.37)[^"]*"[^>]*\/>/g, "").replace(/<polygon[^>]*\/>/g, "");
+  return Promise.all([maskFrom(full), maskFrom(onlyO)]);
+}).then(function(ms){
+  logoMask = ms[0]; oMask = ms[1];
+  for (var q = 0; q < COLS; q++) { colTop[q] = ROWS; colBot[q] = -1; for (var r = 0; r < ROWS; r++) if (logoMask[r][q]) { colTop[q] = Math.min(colTop[q], r); colBot[q] = r; } }
+  var r0 = ROWS, r1 = -1, c0 = COLS, c1 = -1;
+  for (var r = 0; r < ROWS; r++) for (var q = 0; q < COLS; q++) if (oMask[r][q]) { r0 = Math.min(r0, r); r1 = Math.max(r1, r); c0 = Math.min(c0, q); c1 = Math.max(c1, q); }
+  oBox = [r0, r1, c0, c1];
+  drawAscii(null); sizeAscii();
+});
+// fit the art to the page width
+function sizeAscii(){
+  var w = Math.min(520, platter.parentElement.clientWidth);
+  platter.style.fontSize = "10px";
+  var natural = platter.scrollWidth || COLS * CH * 10;
+  platter.style.fontSize = (10 * w / natural).toFixed(2) + "px";
+}
+addEventListener("resize", sizeAscii);
+function cellAt(e){
+  var r = platter.getBoundingClientRect();
+  return [Math.floor((e.clientY - r.top) / r.height * ROWS), Math.floor((e.clientX - r.left) / r.width * COLS)];
+}
+// is the pointer on the O (a little forgiving around the edges)?
+window.isOHit = function(e){
+  if (!oBox) return false;
+  var c = cellAt(e);
+  return c[0] >= oBox[0] - 1 && c[0] <= oBox[1] + 1 && c[1] >= oBox[2] - 1 && c[1] <= oBox[3] + 1 && (oMask[Math.max(0, Math.min(ROWS - 1, c[0]))] || [])[Math.max(0, Math.min(COLS - 1, c[1]))] !== undefined;
+};
+function oCenter(){
+  var r = platter.getBoundingClientRect();
+  return [r.left + (oBox[2] + oBox[3] + 1) / 2 / COLS * r.width, r.top + (oBox[0] + oBox[1] + 1) / 2 / ROWS * r.height];
+}
+platter.addEventListener("pointermove", function(e){ if (!scratching) platter.classList.toggle("on-o", isOHit(e)); });
+var LOUD = "@#%*", QUIET = ":";
+function drawAscii(levels){
+  if (!logoMask) return;
+  var out = "";
+  for (var r = 0; r < ROWS; r++) {
+    for (var q = 0; q < COLS; q++) {
+      if (!logoMask[r][q]) { out += " "; continue; }
+      if (!levels) { out += "#"; continue; }
+      var h = colBot[q] - colTop[q] + 1, fromBottom = (colBot[q] - r + 1) / h, lv = levels[q];
+      if (fromBottom <= lv) out += LOUD[Math.min(3, Math.floor((lv - fromBottom) * 6))] ;
+      else out += QUIET;
+    }
+    out += "\n";
+  }
+  platter.textContent = out;
+}
+var colLevels = new Array(COLS).fill(0);
 function bands(){
   if (!analyser) return [0, 0, 0];
   analyser.getByteFrequencyData(bins);
@@ -631,11 +611,6 @@ var lastFrame = performance.now();
   // keep track of where we are in the song
   if (ctx) { var ct = ctx.currentTime, cdt = ct - lastCtxT; lastCtxT = ct; if (src) pos = Math.min(Math.max(pos + cdt * srcDir * srcRate, 0), dur()); }
   if (scratching && performance.now() - lastMove > 70) { vel *= .5; if (Math.abs(vel) < .05) setRate(.0001); }
-  // record turns with the music
-  if (!scratching && src) spin += srcDir * srcRate * dt * (2 * Math.PI / ROT);
-  vinyl.style.transform = "rotate(" + spin + "rad)";
-  $("deck-time").textContent = fmt(pos) + (dur() ? " / " + fmt(dur()) : "");
-  platter.setAttribute("aria-valuenow", dur() ? Math.round(pos / dur() * 100) : 0);
   // the drop
   var drop = TRACKS[cur].drop;
   if (playing && !scratching && lastPos < drop && pos >= drop && !calm) shake();
@@ -643,25 +618,15 @@ var lastFrame = performance.now();
   var live = (playing || scratching) && pos >= drop && !calm;
   sky(live);
   var b = bands();
-  spks.forEach(function(sp){
-    sp.classList.toggle("on", live);
-    sp.style.setProperty("--lo", calm ? 0 : b[0].toFixed(3)); sp.style.setProperty("--mid", calm ? 0 : b[1].toFixed(3)); sp.style.setProperty("--hi", calm ? 0 : b[2].toFixed(3));
-  });
-  // EQ bars on top of the deck
-  var W = fx.width, H = fx.height, gap = W / EQBARS, dw = gap * .92, sc = dw / DOT_W, dh = DOT_H * sc, step = dh * 1.3, rows = Math.floor(H / step);
-  g.clearRect(0, 0, W, H);
-  if (!analyser || !(playing || scratching)) return;
-  g.fillStyle = "#000";
-  for (var k = 0; k < EQBARS; k++) {
-    var bi = 2 + Math.floor(Math.pow(k / EQBARS, 1.7) * (bins.length * .7));
-    var n = Math.max(1, Math.round(bins[bi] / 255 * rows));
-    for (var r = 0; r < n; r++) {
-      g.save();
-      g.translate(k * gap + (gap - dw) / 2 - DOT_X * sc, H - (r + 1) * step + (step - dh) / 2 - DOT_Y * sc);
-      g.scale(sc, sc); g.fill(DOT); g.restore();
+  // EQ inside the ASCII logo: each column of letters fills up from the bottom with its part of the song
+  if (analyser && (playing || scratching)) {
+    for (var q = 0; q < COLS; q++) {
+      var bi = 2 + Math.floor(Math.pow(q / COLS, 1.6) * (bins.length * .7));
+      var target = Math.min(1, bins[bi] / 235);
+      colLevels[q] = target > colLevels[q] ? target : colLevels[q] - dt * 1.4;   // fast up, slow fall
     }
-  }
-  g.globalAlpha = 1;
+    drawAscii(colLevels);
+  } else if (colLevels[0] !== -1) { colLevels.fill(0); drawAscii(null); colLevels[0] = -1; }
 })(performance.now());
 
 /* ---------- easter eggs ---------- */
@@ -690,14 +655,10 @@ function starRain(){
     setTimeout(function(n){ return function(){ n.remove(); }; }(s), 5200);
   }
 }
-var shieldClicks = 0;
-$("star").addEventListener("click", function(){
-  if (this.dataset.moved) return;
-  shieldClicks++;
-  this.classList.remove("spin"); void this.offsetWidth; this.classList.add("spin");
-  if (shieldClicks >= 5) { $("secret").style.display = "block"; $("secret").scrollIntoView({ behavior: "smooth", block: "center" }); }
+var tagClicks = 0;
+$("tagline").addEventListener("click", function(){
+  if (++tagClicks >= 5) { $("secret").style.display = "block"; $("secret").scrollIntoView({ behavior: "smooth", block: "center" }); }
 });
-$("star").addEventListener("dblclick", function(){ this.classList.remove("spin"); void this.offsetWidth; this.classList.add("spin"); });
 var count = 420;
 $("counter").addEventListener("click", function(){ count++; this.textContent = String(count).padStart(6, "0"); if (count === 444) starRain(); });
 console.log("%cAUXO.", "font:900 40px Times;color:#0000ee");
