@@ -21,7 +21,7 @@
   --link:#0000ee;
   --visited:#551a8b;
   --hilite:#ffff00;
-  --on:#5a9216;      /* the color the text turns while the song is playing */
+  --on:#5a9216;      /* color while playing, if a song in TRACKS has no color: of its own */
   --line:#000000;
 }
 html.slc{ --bg:#000; --text:#fff; --link:#7fd4ff; --visited:#d0a8ff; --line:#fff; }
@@ -229,10 +229,10 @@ var SPOTIFY_ARTIST_ID = "0KPOZlGMffk62BFPmkTwUS";
 /* SONGS on the deck. drop = second the beat drops (page shakes, points float in).
    art = picture in the middle of the record (leave out for the star logo) */
 var TRACKS = [
-  { title: "4LOVE", src: "v2/audio/4love.mp3", drop: 31.15, art: "v2/covers/4love.jpg" },
-  { title: "TELL ME THAT U UUUU GLUKKKK", src: "v2/audio/tell-me.mp3", drop: 132.7 },
-  { title: "bodies (slow)", src: "v2/audio/bodies-slow.mp3", drop: 94.45 },
-  { title: "JUG DNB", src: "v2/audio/jug-dnb.mp3", drop: 4.95 }
+  { title: "4LOVE", src: "v2/audio/4love.mp3", drop: 31.15, art: "v2/covers/4love.jpg", color: "#5a9216" },
+  { title: "TELL ME THAT U UUUU GLUKKKK", src: "v2/audio/tell-me.mp3", drop: 132.7, color: "#2a4bff" },
+  { title: "bodies (slow)", src: "v2/audio/bodies-slow.mp3", drop: 94.45, color: "#ff1f6b" },
+  { title: "JUG DNB", src: "v2/audio/jug-dnb.mp3", drop: 4.95, color: "#ff6a00" }
 ];
 
 /* MUSIC (newest first). links go to apple music */
@@ -624,14 +624,14 @@ function bands(){
 function sky(on){}
 /* play / pause shockwave: a ring of color rolls out from where you clicked.
    the logo stays colored while the song plays; the rest of the page flashes as the ring passes */
-var everPlayed = false, waveFrom = null, waveRaf = 0;
+var everPlayed = false, shownColor = "", waveFrom = null, waveRaf = 0;
 function wave(on){
   var css = getComputedStyle(document.documentElement);
-  var ON = css.getPropertyValue("--on").trim() || "#5a9216", OFF = css.getPropertyValue("--text").trim() || "#000";
+  var ON = TRACKS[cur].color || css.getPropertyValue("--on").trim() || "#5a9216", OFF = css.getPropertyValue("--text").trim() || "#000";
   var r = platter.getBoundingClientRect();
   var o = waveFrom || [r.left + r.width / 2, r.top + r.height / 2]; waveFrom = null;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var NEW = on ? ON : "", OLD = on ? OFF : ON;
+  var NEW = on ? ON : "", OLD = shownColor || OFF; shownColor = NEW;
   cancelAnimationFrame(waveRaf);
   if (reduce) { platter.style.background = ""; platter.style.color = NEW; return; }
   // the logo: a growing circle of the new color, clipped to the letters
