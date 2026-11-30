@@ -130,6 +130,13 @@
     .can-blend .loom-wrap.flying { mix-blend-mode: darken; }
     .loom-wrap:not(.flying) .loom-name { display: none; }
     .loom-wrap:not(.flying) { pointer-events: auto; cursor: pointer; }
+    /* Artist / Designer / Product Developer sort the grid */
+    .role { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    .role:hover, .role[aria-pressed="true"] { color: var(--ink); }
+    .role[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .35em; }
+    .role:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .grid li { transition: opacity .4s ease; }
+    .grid li.dim { opacity: .28; }
     /* secret: click the lopapeysa a bunch and a link to the music page shows up under it */
     .loom-secret {
       position: absolute; right: 0; top: calc(100% + .35rem); pointer-events: auto;
@@ -473,8 +480,8 @@
       </nav>
     </div>
     <div class="hero">
-      <h1>Ben <em>Davie</em></h1>
-      <p class="roles label">Artist · Designer · Product Developer</p>
+      <h1>Ben Davie</h1>
+      <p class="roles label"><button type="button" class="role" data-role="artist" aria-pressed="false">Artist</button> · <button type="button" class="role" data-role="designer" aria-pressed="false">Designer</button> · <button type="button" class="role" data-role="product" aria-pressed="false">Product Developer</button></p>
     </div>
     <span class="scroll">Scroll ↓</span>
     <div class="loom-slot" id="loom-slot" aria-hidden="true">
@@ -559,7 +566,7 @@
     </div>
     <div class="r-body">
       <aside class="r-side">
-        <h2 id="r-title" class="p-reveal">Benjamin <em>Davie</em></h2>
+        <h2 id="r-title" class="p-reveal">Benjamin Davie</h2>
         <p class="r-role label p-reveal">Designer · Visual Artist · Soft Goods · Product Developer</p>
         <a class="r-mail p-reveal" href="mailto:benjidavie@gmail.com">benjidavie@gmail.com</a><br>
         <a class="r-download label p-reveal" href="/bendavieportfolio/ben-davie-resume.pdf" download="Benjamin_Davie_Resume.pdf">Download PDF&nbsp;&nbsp;↓</a>
@@ -809,6 +816,7 @@
   tiles.forEach(([file, slug, alt], n) => {
     const li = document.createElement('li');
     li.className = 'pending';
+    li.dataset.slug = slug;
     const num = String(order.indexOf(slug) + 1).padStart(2, '0');
     li.innerHTML = `<button type="button" aria-label="Open ${projects[slug].title.replace(/<[^>]+>/g, '')}"><img src="/bendavieportfolio/images/${file}" alt="${alt}"><span class="cap" aria-hidden="true"><span class="cap-title">${projects[slug].title}</span><span class="cap-num">${num}</span></span></button>`;
     if (tilePos[file]) li.querySelector('img').style.objectPosition = tilePos[file];
@@ -1606,13 +1614,50 @@
   });
   </script>
 <script>
-  /* click the lopapeysa 8 times and the music link appears under it */
+  /* sort the grid by role, shuffle it from the lopapeysa, and the secret music link */
   (() => {
-    const wrap = document.getElementById('loom-wrap'), link = document.getElementById('loom-secret');
-    if (!wrap || !link) return;
+    const grid = document.getElementById('grid');
+    if (!grid) return;
+    const ROLES = {
+      artist:   ['auxo', 'live-set', 'shaped-by-water', 'design-clinic', 'deep-map', 'dream-catcher', 'stone-chords', 'capital-story', 'angel-tech', 'barriers'],
+      designer: ['the-grit', 'plus-money', 'auxo', 'airbnb-redesign', 'kyote-flowstate', 'elevator-carryall', 'angel-tech', 'capital-story', 'desk-lamp'],
+      product:  ['keyboard-redesign', 'lost-toy-speaker', 'pojilnir', 'twinthesizer', 'desk-lamp', 'elevator-carryall', 'kyote-flowstate', 'angel-tech', 'barriers']
+    };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const original = [...grid.children];
+    const buttons = [...document.querySelectorAll('.role')];
+
+    // move tiles to a new order and glide them there
+    const arrange = list => {
+      const before = new Map(list.map(li => [li, li.getBoundingClientRect()]));
+      list.forEach(li => grid.appendChild(li));
+      if (calm) return;
+      list.forEach(li => {
+        const a = before.get(li), b = li.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+        if (dx || dy) li.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      });
+    };
+    const setRole = role => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === role)));
+      const picks = role ? ROLES[role] : null;
+      original.forEach(li => li.classList.toggle('dim', !!picks && !picks.includes(li.dataset.slug)));
+      if (!picks) return arrange(original);
+      arrange([...original.filter(li => picks.includes(li.dataset.slug)), ...original.filter(li => !picks.includes(li.dataset.slug))]);
+    };
+    let current = null;
+    buttons.forEach(b => b.addEventListener('click', () => { current = current === b.dataset.role ? null : b.dataset.role; setRole(current); }));
+
+    // click the lopapeysa: shuffle the grid. click it 8 times: the music link shows up
+    const wrap = document.getElementById('loom-wrap'), link = document.getElementById('loom-secret'), scroll = document.querySelector('.scroll');
+    if (!wrap) return;
     let n = 0;
-    const scroll = document.querySelector('.scroll');
-    wrap.addEventListener('click', () => { if (++n >= 8) { link.classList.add('on'); if (scroll) scroll.style.visibility = 'hidden'; } });
+    wrap.addEventListener('click', () => {
+      if (current) { current = null; buttons.forEach(b => b.setAttribute('aria-pressed', 'false')); original.forEach(li => li.classList.remove('dim')); }
+      const list = [...grid.children];
+      for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+      arrange(list);
+      if (++n >= 8 && link) { link.classList.add('on'); if (scroll) scroll.style.visibility = 'hidden'; }
+    });
   })();
 </script>
 </body>
