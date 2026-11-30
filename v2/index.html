@@ -7,9 +7,10 @@
 <meta name="description" content="AUXO. - ben davie + austin cannon. drum and bass from utah. music, shows, merch.">
 <meta property="og:title" content="AUXO.">
 <meta property="og:description" content="we invented music">
-<meta property="og:image" content="https://f4.bcbits.com/img/0033688224_10.jpg">
+<meta property="og:image" content="https://auxo.love/v2/photos/auxo-bandcamp.jpg">
+<link rel="icon" href="logos/auxo-shield.png">
 <style>
-/* i made this myself lol. colors up here, shows + merch are at the bottom */
+/* colors up here. shows / music / merch / press are in the script at the bottom */
 :root{
   --bg:#ffffff;
   --text:#000000;
@@ -18,6 +19,8 @@
   --hilite:#ffff00;
   --line:#000000;
 }
+html.slc{ --bg:#000; --text:#fff; --link:#7fd4ff; --visited:#d0a8ff; --line:#fff; }
+html.slc .logo{filter:invert(1)}
 body{
   background:var(--bg);
   color:var(--text);
@@ -29,56 +32,95 @@ body{
 }
 a{color:var(--link)}
 a:visited{color:var(--visited)}
-a:focus-visible{outline:2px dotted var(--text);outline-offset:2px}
-h1{font-size:64px;margin:6px 0 0;letter-spacing:2px}
+a:focus-visible,button:focus-visible{outline:2px dotted var(--text);outline-offset:2px}
 h2{font-size:26px;margin:30px 0 8px;text-decoration:underline}
 hr{border:0;border-top:2px solid var(--line);margin:24px 0}
 img{max-width:100%;height:auto}
 small{font-size:13px}
-.mark{background:var(--hilite)}
+.mark{background:var(--hilite);color:#000}
 .nav a{margin-right:10px}
-.tilt{display:inline-block;transform:rotate(-2deg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* logos you can drag around */
+header{position:relative;text-align:center;padding-top:8px}
+.logo{cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;position:relative;z-index:5}
+.logo.dragging{cursor:grabbing;z-index:50}
+#star{width:min(520px,92%)}
+#shield{width:64px;position:absolute;right:0;top:0}
+.spin{animation:spin .8s linear}
+@keyframes spin{to{rotate:360deg}}
+
 table{border-collapse:collapse;width:100%}
 td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
 td.d{white-space:nowrap;width:1%}
-.photos img{height:110px;width:auto;border:1px solid var(--line);margin:4px 4px 0 0;cursor:pointer}
 .band td{width:50%;padding:4px}
 .band img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.credit{font-size:12px;font-style:italic}
+.pics{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pics figure{margin:0}
+.pics img{height:110px;width:auto;border:1px solid var(--line);cursor:zoom-in;display:block}
+.pics figcaption{font-size:11px;font-style:italic;max-width:200px}
+.disco{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.disco a{text-decoration:none}
+.disco img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);display:block}
+.disco b{text-decoration:underline}
 .merch td{text-align:center;width:33%}
 .merch img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);display:block}
 iframe{border:1px solid var(--line);width:100%;background:#fff}
 .box{border:2px dashed var(--line);padding:10px;margin:10px 0}
-.counter{font-family:"Courier New",monospace;background:#000;color:#0f0;padding:1px 6px;letter-spacing:2px}
-dialog{border:2px solid #000;padding:6px;max-width:92vw}
+.counter{font-family:"Courier New",monospace;background:#000;color:#0f0;padding:1px 6px;letter-spacing:2px;cursor:pointer;border:0;font-size:13px}
+
+/* the song */
+#playbtn{position:fixed;right:12px;bottom:12px;z-index:60;font:bold 15px "Times New Roman",serif;background:var(--hilite);color:#000;border:2px solid #000;padding:8px 12px;cursor:pointer}
+body.shake{animation:shake .12s linear}
+@keyframes shake{
+  0%{transform:translate(0,0)} 25%{transform:translate(var(--sx),calc(var(--sx) * -1)) rotate(.4deg)}
+  50%{transform:translate(calc(var(--sx) * -1),var(--sx))} 75%{transform:translate(var(--sx),var(--sx)) rotate(-.4deg)}
+  100%{transform:translate(0,0)}
+}
+.flash{position:fixed;inset:0;background:var(--hilite);z-index:100;pointer-events:none;animation:flash .5s ease-out forwards}
+@keyframes flash{from{opacity:.9}to{opacity:0}}
+.falling{position:fixed;top:-80px;z-index:90;pointer-events:none;width:90px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+#secret{display:none}
+
+dialog{border:2px solid #000;padding:6px;max-width:92vw;background:#fff;color:#000}
 dialog::backdrop{background:rgba(0,0,0,.7)}
-dialog img{max-height:82vh}
+dialog img{max-height:78vh;display:block}
 @media (max-width:560px){
-  h1{font-size:46px}
+  .disco{grid-template-columns:repeat(2,1fr)}
   .merch td{display:block;width:auto;border-bottom:0}
   .merch tr td:last-child{border-bottom:1px solid var(--line)}
+  #shield{width:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  body.shake,.spin,.falling{animation:none}
 }
 </style>
 </head>
 <body>
 
-<center>
-<h1>AUXO.</h1>
-<i>we invented music</i><br>
-<small>ben davie + austin cannon // st. george -&gt; salt lake city // slcdnb records inc</small>
-</center>
+<header>
+<h1 class="sr">AUXO.</h1>
+<img id="star" class="logo" src="logos/auxo-star.svg" alt="AUXO. star logo" draggable="false">
+<img id="shield" class="logo" src="logos/auxo-shield.png" alt="AUXO. shield logo" draggable="false">
+<p><i>we invented music</i><br>
+<small>ben davie + austin cannon // st. george -&gt; salt lake city // slcdnb records inc</small><br>
+<small>(u can drag the logos around)</small></p>
+</header>
 
-<table class="band" style="margin-top:16px">
+<table class="band">
 <tr>
-<td><img src="photos/auxo-band.jpg" alt="Ben and Austin by a lake with city buildings behind them"></td>
-<td><img src="photos/auxo-bandcamp.jpg" alt="Ben and Austin in a backyard, Austin in an AUXO shirt"></td>
+<td><img src="photos/auxo-band.jpg" alt="Ben and Austin by a lake with city buildings behind them"><div class="credit">photo: ben davie</div></td>
+<td><img src="photos/auxo-bandcamp.jpg" alt="Ben and Austin in a backyard, Austin in an AUXO shirt"><div class="credit">photo: ben davie</div></td>
 </tr>
 </table>
-<center><small>pics by ben</small></center>
 
 <hr>
 
 <p class="nav">
 <a href="#listen">listen</a>
+<a href="#music">music</a>
 <a href="#shows">shows</a>
 <a href="#merch">merch</a>
 <a href="#press">press</a>
@@ -93,32 +135,39 @@ dialog img{max-height:82vh}
 <hr>
 
 <h2 id="listen">listen</h2>
+<p>4LOVE is playing on this page. hit the yellow button (bottom right) if it isn't. wait for the drop.</p>
 <div id="player-slot"></div>
 <p><a href="https://ffm.to/circa">stream on spotify / apple / everywhere</a></p>
 
-<h2>latest track</h2>
+<h2>latest</h2>
 <table>
 <tr>
-<td style="width:40%"><img src="https://f4.bcbits.com/img/a0101982355_10.jpg" alt="Sequel cover art"></td>
+<td style="width:40%"><img src="covers/sequel-remix.jpg" alt="sequel remix cover"></td>
 <td>
-<b style="font-size:22px">SEQUEL</b><br>
-<small>out july 6, 2026</small>
-<p>new one. go listen.</p>
-<iframe title="Sequel by AUXO." style="height:120px"
-  src="https://bandcamp.com/EmbeddedPlayer/track=1041657441/size=large/bgcol=ffffff/linkcol=0000ee/tracklist=false/artwork=none/transparent=true/"
-  loading="lazy" seamless></iframe>
-<p><a href="https://benauxo.bandcamp.com/track/sequel">buy it on bandcamp</a></p>
+<b style="font-size:22px">sequel (feat. Colin Muir) [Remix]</b><br>
+<small>out sept 4, 2026</small>
+<p>the remix of sequel w/ colin muir.</p>
+<p><a href="https://music.apple.com/us/album/sequel-feat-colin-muir-remix-single/6804237805">listen</a> |
+<a href="https://benauxo.bandcamp.com/track/sequel">og version on bandcamp</a></p>
 </td>
 </tr>
 </table>
 
 <hr>
 
+<h2 id="music">music</h2>
+<p>everything we've put out. click a cover to listen.</p>
+<div class="disco" id="disco"></div>
+
+<hr>
+
 <h2 id="shows">shows</h2>
 <p><b>upcoming:</b></p>
 <div id="upcoming"></div>
-<p style="margin-top:20px"><b>past shows:</b> <small>(click pics to make them big)</small></p>
+<p style="margin-top:20px"><b>past shows:</b> <small>(click posters + pics to make them big)</small></p>
 <div id="past"></div>
+<p style="margin-top:14px"><b>other pics:</b></p>
+<div class="pics" id="other-pics"></div>
 
 <hr>
 
@@ -146,31 +195,81 @@ dialog img{max-height:82vh}
 <hr>
 
 <center>
-<small>made by hand by ben. last updated <span id="updated"></span>.</small><br>
-<small>you are visitor # <span class="counter">000420</span></small>
+<small>© AUXO. // slcdnb records inc</small><br>
+<small>you are visitor # <button class="counter" id="counter" title="click me">000420</button></small><br>
+<small>psst. there are secrets on this page</small>
+<p id="secret" class="box">u found it. ben + austin, making little funny songs since 2019. <span class="mark">ur so la.</span></p>
 </center>
 
-<dialog id="lightbox"><img alt=""></dialog>
+<button id="playbtn" type="button" aria-pressed="false">&#9654; play 4LOVE</button>
+<audio id="song" src="audio/4love.mp3" preload="auto" loop></audio>
+
+<dialog id="lightbox"><img alt=""><div class="credit" id="lb-credit"></div></dialog>
 
 <script>
-/* ======== EDIT STUFF HERE ========
+/* ======== EDIT STUFF HERE ======== */
 
-   SPOTIFY: open your artist page in spotify > share > copy link.
-   paste the part after /artist/ below. until then it shows AUXILIARY from bandcamp. */
+/* SPOTIFY: artist page > share > copy link. paste the part after /artist/ */
 var SPOTIFY_ARTIST_ID = "";
 
-/* SHOWS: one line per show. they move from upcoming to past by themselves.
-   pics: put them in a "photos" folder next to this file, like
-   photos: ["photos/kilby-1.jpg", "photos/kilby-2.jpg"] */
+/* when the bass drops in 4LOVE (seconds) */
+var DROP_AT = 31.15;
+
+/* MUSIC (newest first). links go to apple music */
+var AM = "https://music.apple.com/us/album/";
+var RELEASES = [
+  { t: "sequel (feat. Colin Muir) [Remix]", y: "2026", kind: "single", img: "covers/sequel-remix.jpg", url: AM + "6804237805" },
+  { t: "4LOVE", y: "2026", kind: "single", img: "covers/4love.jpg", url: AM + "6798562407" },
+  { t: "sequel", y: "2026", kind: "single", img: "covers/sequel.jpg", url: AM + "6774435918" },
+  { t: "i wanna send u a message <3", y: "2025", kind: "single", img: "covers/iwannasend.jpg", url: AM + "1846904217" },
+  { t: "FALL IN LOVE", y: "2025", kind: "single", img: "covers/fallinlove.jpg", url: AM + "1825812878" },
+  { t: "CAN'T ERASE", y: "2025", kind: "single", img: "covers/canterase.jpg", url: AM + "1811617227" },
+  { t: "Sodaboba (Sprit Remix)", y: "2025", kind: "single", img: "covers/sodaboba-remix.jpg", url: AM + "1796943469" },
+  { t: "Ultra-Lightweight", y: "2024", kind: "single", img: "covers/ultralightweight.jpg", url: AM + "1777041240" },
+  { t: "CIRCA", y: "2024", kind: "album", img: "covers/circa.jpg", url: AM + "1757032583" },
+  { t: "Believe (xoxometagirl feat. AUXO.)", y: "2024", kind: "feature", img: "covers/believe.jpg", url: AM + "1735348883" },
+  { t: "AUXILIARY", y: "2023", kind: "album", img: "covers/auxiliary.jpg", url: AM + "1707617771" },
+  { t: "Ur So La", y: "2023", kind: "single", img: "covers/ursola.jpg", url: AM + "1696865265" },
+  { t: "DC", y: "2023", kind: "single", img: "covers/dc.jpg", url: AM + "1668667731" },
+  { t: "Auxogen", y: "2022", kind: "single", img: "covers/auxogen.jpg", url: AM + "1645642444" },
+  { t: "4X4", y: "2022", kind: "single", img: "covers/4x4.jpg", url: AM + "1609787811" },
+  { t: "Auxo EP", y: "2021", kind: "EP", img: "covers/auxo-ep.jpg", url: AM + "1588491792" }
+];
+
+/* SHOWS. they move from upcoming to past by themselves.
+   poster: the show flyer. pics: { src: "photos/x.jpg", by: "who took it" } */
 var SHOWS = [
   { date: "2027-05-15", title: "KILBY BLOCK PARTY", venue: "Utah State Fairpark", city: "Salt Lake City, UT",
-    tickets: "https://kilbyblockparty.com", photos: [] },
-  { date: "2026-09-24", title: "SLUG Localized", venue: "Kilby Court", city: "Salt Lake City, UT", photos: [] },
-  { date: "2025-12-13", title: "w/ crimcore", venue: "Kilby Court", city: "Salt Lake City, UT", photos: [] },
-  { date: "2025-10-19", title: "Fortune Sound Club", venue: "Fortune Sound Club", city: "Vancouver, BC", photos: [] },
-  { date: "2025-10-17", title: "Fortune Sound Club", venue: "Fortune Sound Club", city: "Vancouver, BC", photos: [] },
-  { date: "2025-02-28", title: "Kilby Court", venue: "Kilby Court", city: "Salt Lake City, UT", photos: [] },
-  { date: "2024-09-19", title: "SLUG Localized w/ Olivia Bigelow + kimmi", venue: "Kilby Court", city: "Salt Lake City, UT", photos: [] }
+    tickets: "https://www.24tix.com/events/5dpxtzzcsnd6fexhkhshl464cm" },
+  { date: "2026-11-21", title: "SLC Celebration of Electronic Music", venue: "The Urban Lounge", city: "Salt Lake City, UT",
+    w: "Nash Hawkins, Modern Youth, Kill Safe, Guru Slim, Collin Muir, Bobo", poster: "photos/poster-2026-11-21-urban.jpg" },
+  { date: "2026-09-24", title: "SLUG Localized", venue: "Kilby Court", city: "Salt Lake City, UT" },
+  { date: "2026-07-18", title: "Hurtado", venue: "Kilby Court", city: "Salt Lake City, UT",
+    w: "earlybird", poster: "photos/poster-2026-07-18-hurtado.jpg" },
+  { date: "2026-02-27", title: "Wilbere (sold out!)", venue: "Kilby Court", city: "Salt Lake City, UT",
+    w: "coopdiggitydawg13", poster: "photos/poster-2026-02-27-wilbere.jpg" },
+  { date: "2025-12-13", title: "AUXO.", venue: "Kilby Court", city: "Salt Lake City, UT",
+    w: "fossil0000, crimcore", poster: "photos/poster-2025-12-13-kilby.jpg" },
+  { date: "2025-10-19", title: "Fortune Sound Club", venue: "Fortune Sound Club", city: "Vancouver, BC" },
+  { date: "2025-10-17", title: "Fortune Sound Club", venue: "Fortune Sound Club", city: "Vancouver, BC" },
+  { date: "2025-02-28", title: "AUXO.", venue: "Kilby Court", city: "Salt Lake City, UT" },
+  { date: "2024-11-01", title: "Slater", venue: "Kilby Court", city: "Salt Lake City, UT",
+    w: "Rinse & Repeat", poster: "photos/poster-2024-11-01-slater.jpg" },
+  { date: "2024-09-19", title: "SLUG Localized", venue: "Kilby Court", city: "Salt Lake City, UT",
+    w: "Olivia Bigelow, kimmi",
+    pics: [ { src: "photos/slug-1.jpg", by: "Jess Gruneisen / SLUG Magazine" },
+            { src: "photos/slug-2.jpg", by: "Jess Gruneisen / SLUG Magazine" },
+            { src: "photos/slug-3.jpg", by: "Jess Gruneisen / SLUG Magazine" } ] },
+  { date: "2024-06-18", title: "AUXO.", venue: "Kilby Court", city: "Salt Lake City, UT",
+    w: "LUCY, Mongoose Theatre", poster: "photos/poster-2024-06-18-kilby.jpg" },
+  { date: "2023-02-18", title: "True Bliss Exhibition", venue: "Kilby Court", city: "Salt Lake City, UT",
+    w: "Isaiah Hardt, Pale Dream, ANGELBOY, Faith" }
+];
+
+/* pics that aren't tied to a date */
+var OTHER_PICS = [
+  { src: "photos/timemachine.jpg", by: "@culture.breach (Sheaden Stevens)", cap: "live at Time Machine Skate Shop, SLC" },
+  { src: "photos/dan-davie.jpg", by: "Dan Davie", cap: "baby ben making beats" }
 ];
 
 /* MERCH */
@@ -180,22 +279,33 @@ var MERCH = [
   { name: "CIRCA (clear CD)", price: "$10", note: "only 15 made!! art by me",
     img: "https://f4.bcbits.com/img/0038678432_10.jpg", url: "https://benauxo.bandcamp.com/album/circa" },
   { name: "AUXILIARY CD", price: "$10", note: "limited cd",
-    img: "https://f4.bcbits.com/img/a0531269590_10.jpg", url: "https://benauxo.bandcamp.com/album/auxiliary" }
+    img: "covers/auxiliary.jpg", url: "https://benauxo.bandcamp.com/album/auxiliary" }
 ];
 
 /* PRESS */
 var PRESS = [
-  { outlet: "SLUG Magazine", title: "Localized: AUXO", date: "sept 2024",
-    url: "https://www.slugmag.com/music/interviews/localized/localized-auxo/" }
+  { outlet: "K-UTE Radio", title: "AUXO: A Tale of Two Cities", by: "Lauren Smith", date: "oct 2025",
+    url: "https://kuteradio.org/kuteblog/auxo-a-tale-of-two-cities/" },
+  { outlet: "SLUG Magazine", title: "Localized: AUXO", by: "", date: "sept 2024",
+    url: "https://www.slugmag.com/music/interviews/localized/localized-auxo/" },
+  { outlet: "Provo Music Magazine", title: "Electronic Week: 10+ Utah Electronic Artists You Need to Know", by: "Zack Halisky", date: "july 2024",
+    url: "https://provomusicmagazine.com/2024/07/25/electronic-week-10-utah-electronic-artists-you-need-to-know/" },
+  { outlet: "KRCL", title: "Kilby Block Party drops 2027 lineup", by: "", date: "oct 2026", url: "https://krcl.org/blog/kilby-block-party-drops-2027-line-up/" }
 ];
 /* ======== stop editing (unless u know what ur doing) ======== */
 
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function $(id){ return document.getElementById(id); }
 
 // player
-document.getElementById("player-slot").innerHTML = SPOTIFY_ARTIST_ID
+$("player-slot").innerHTML = SPOTIFY_ARTIST_ID
   ? '<iframe title="AUXO. on Spotify" style="height:380px" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/artist/' + encodeURIComponent(SPOTIFY_ARTIST_ID) + '"></iframe>'
   : '<iframe title="AUXILIARY by AUXO." style="height:470px" loading="lazy" seamless src="https://bandcamp.com/EmbeddedPlayer/album=890939904/size=large/bgcol=ffffff/linkcol=0000ee/artwork=small/transparent=true/"></iframe>';
+
+// music
+$("disco").innerHTML = RELEASES.map(function(r){
+  return '<a href="' + esc(r.url) + '"><img src="' + esc(r.img) + '" alt="' + esc(r.t) + ' cover" loading="lazy"><b>' + esc(r.t) + '</b><br><small>' + esc(r.y) + ' ' + esc(r.kind) + '</small></a>';
+}).join("");
 
 // shows
 var today = new Date(); today.setHours(0,0,0,0);
@@ -203,41 +313,149 @@ function day(d){ return new Date(d + "T12:00:00"); }
 function nice(d){ return day(d).toLocaleDateString("en-US", { month:"numeric", day:"numeric", year:"2-digit" }); }
 var up = SHOWS.filter(function(s){ return day(s.date) >= today; }).sort(function(a,b){ return a.date < b.date ? -1 : 1; });
 var past = SHOWS.filter(function(s){ return day(s.date) < today; }).sort(function(a,b){ return a.date < b.date ? 1 : -1; });
-
+function fig(p){ return '<figure><img src="' + esc(p.src) + '" alt="' + esc(p.cap || "AUXO. photo") + '" data-by="' + esc(p.by || "") + '" loading="lazy">' +
+  '<figcaption>' + (p.cap ? esc(p.cap) + '. ' : '') + (p.by ? 'photo: ' + esc(p.by) : '') + '</figcaption></figure>'; }
 function row(s, isUp){
-  var pics = (s.photos || []).map(function(p){ return '<img src="' + esc(p) + '" alt="' + esc(s.title) + '" loading="lazy">'; }).join("");
+  var pics = (s.poster ? [{ src: s.poster, cap: "poster" }] : []).concat(s.pics || []);
   return '<tr><td class="d"><b>' + nice(s.date) + '</b></td><td>' +
     (isUp ? '<span class="mark"><b>' + esc(s.title) + '</b></span>' : esc(s.title)) +
+    (s.w ? ' <small>w/ ' + esc(s.w) + '</small>' : '') +
     '<br><small>' + esc(s.venue) + ', ' + esc(s.city) + '</small>' +
     (isUp && s.tickets ? '<br><a href="' + esc(s.tickets) + '"><b>GET TICKETS</b></a>' : '') +
-    (pics ? '<div class="photos">' + pics + '</div>' : '') +
+    (pics.length ? '<div class="pics">' + pics.map(fig).join("") + '</div>' : '') +
     '</td></tr>';
 }
-document.getElementById("upcoming").innerHTML = up.length
+$("upcoming").innerHTML = up.length
   ? '<table>' + up.map(function(s){ return row(s, true); }).join("") + '</table>'
   : '<p>nothing right now. follow <a href="https://www.instagram.com/benauxo/">@benauxo</a> for dates</p>';
-document.getElementById("past").innerHTML = '<table>' + past.map(function(s){ return row(s, false); }).join("") + '</table>';
-if (!up.length) document.getElementById("next-show").style.display = "none";
+$("past").innerHTML = '<table>' + past.map(function(s){ return row(s, false); }).join("") + '</table>';
+$("other-pics").innerHTML = OTHER_PICS.map(fig).join("");
+if (!up.length) $("next-show").style.display = "none";
 
 // merch
-document.getElementById("merch-row").innerHTML = MERCH.map(function(m){
+$("merch-row").innerHTML = MERCH.map(function(m){
   return '<td><a href="' + esc(m.url) + '"><img src="' + esc(m.img) + '" alt="' + esc(m.name) + '" loading="lazy"></a>' +
     '<p><a href="' + esc(m.url) + '"><b>' + esc(m.name) + '</b></a><br>' + esc(m.price) + '<br><small>' + esc(m.note) + '</small></p></td>';
 }).join("");
 
 // press
-document.getElementById("press-list").innerHTML = PRESS.map(function(p){
-  return '<li><a href="' + esc(p.url) + '">' + esc(p.title) + '</a> - ' + esc(p.outlet) + ' <small>(' + esc(p.date) + ')</small></li>';
+$("press-list").innerHTML = PRESS.map(function(p){
+  return '<li><a href="' + esc(p.url) + '">' + esc(p.title) + '</a> - ' + esc(p.outlet) + (p.by ? ', by ' + esc(p.by) : '') + ' <small>(' + esc(p.date) + ')</small></li>';
 }).join("");
 
-document.getElementById("updated").textContent = new Date(document.lastModified).toLocaleDateString("en-US");
-
 // big pics
-var lb = document.getElementById("lightbox");
+var lb = $("lightbox");
 document.addEventListener("click", function(e){
-  if (e.target.matches(".photos img")) { lb.querySelector("img").src = e.target.src; lb.showModal(); }
-  else if (e.target.closest("dialog")) lb.close();
+  if (e.target.matches(".pics img")) {
+    lb.querySelector("img").src = e.target.src;
+    $("lb-credit").textContent = e.target.dataset.by ? "photo: " + e.target.dataset.by : "";
+    lb.showModal();
+  } else if (e.target.closest("dialog")) lb.close();
 });
+
+/* ---------- drag the logos ---------- */
+document.querySelectorAll(".logo").forEach(function(el){
+  var x = 0, y = 0, sx, sy, moved;
+  el.addEventListener("pointerdown", function(e){
+    e.preventDefault(); el.setPointerCapture(e.pointerId);
+    sx = e.clientX - x; sy = e.clientY - y; moved = false; el.classList.add("dragging");
+  });
+  el.addEventListener("pointermove", function(e){
+    if (!el.classList.contains("dragging")) return;
+    x = e.clientX - sx; y = e.clientY - sy; moved = true;
+    el.style.translate = x + "px " + y + "px";
+  });
+  function stop(){ el.classList.remove("dragging"); el.dataset.moved = moved ? "1" : ""; }
+  el.addEventListener("pointerup", stop);
+  el.addEventListener("pointercancel", stop);
+});
+
+/* ---------- the song + the drop ---------- */
+var song = $("song"), btn = $("playbtn"), started = false, ctx, analyser, bins, lastT = 0;
+var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function setBtn(){ var on = !song.paused; btn.innerHTML = on ? "&#10074;&#10074; pause 4LOVE" : "&#9654; play 4LOVE"; btn.setAttribute("aria-pressed", on); }
+function startAudioGraph(){
+  if (ctx) return;
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var src = ctx.createMediaElementSource(song);
+    analyser = ctx.createAnalyser(); analyser.fftSize = 512;
+    analyser.smoothingTimeConstant = 0.3; analyser.minDecibels = -70; analyser.maxDecibels = -5;
+    src.connect(analyser); analyser.connect(ctx.destination);
+    bins = new Uint8Array(analyser.frequencyBinCount);
+  } catch (err) { ctx = null; }
+}
+function play(){ startAudioGraph(); if (ctx && ctx.state === "suspended") ctx.resume(); return song.play().then(setBtn, setBtn); }
+btn.addEventListener("click", function(e){ e.stopPropagation(); started = true; if (song.paused) play(); else { song.pause(); setBtn(); } });
+song.addEventListener("pause", setBtn); song.addEventListener("play", setBtn);
+
+// browsers block sound until you touch the page, so it starts on your first click / key
+song.play().then(function(){ started = true; setBtn(); }).catch(function(){});
+function firstTouch(e){
+  if (!ctx) { startAudioGraph(); if (ctx) ctx.resume(); }   // the shake needs a click before it can hear the bass
+  if (started || e.target === btn) return;
+  started = true; play();
+}
+document.addEventListener("pointerdown", firstTouch);
+document.addEventListener("keydown", firstTouch);
+
+function bass(){ analyser.getByteFrequencyData(bins); var s = 0; for (var i = 1; i < 6; i++) s += bins[i]; return s / 5; }
+function shake(px){ document.body.style.setProperty("--sx", px + "px"); document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake"); }
+function flash(){ var f = document.createElement("div"); f.className = "flash"; document.body.appendChild(f); setTimeout(function(){ f.remove(); }, 600); }
+// after the drop, every kick shakes the page
+var avgBass = 0, lastKick = 0;
+(function tick(){
+  requestAnimationFrame(tick);
+  if (song.paused) return;
+  var t = song.currentTime;
+  if (t < lastT - 1) avgBass = 0;                       // song looped
+  if (lastT < DROP_AT && t >= DROP_AT) { flash(); if (!calm) shake(14); lastKick = t; }
+  lastT = t;
+  if (!analyser) return;
+  var b = bass();
+  avgBass = avgBass * 0.92 + b * 0.08;
+  if (calm || t < DROP_AT) return;
+  if (b > avgBass + 6 && b > 120 && t - lastKick > 0.22) { lastKick = t; shake(Math.min(10, 4 + (b - avgBass) / 3)); }
+})();
+
+/* ---------- easter eggs ---------- */
+var typed = "";
+var KONAMI = "ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a";
+var keys = [];
+document.addEventListener("keydown", function(e){
+  if (/input|textarea/i.test(e.target.tagName)) return;
+  keys.push(e.key); keys = keys.slice(-10);
+  if (keys.join(",") === KONAMI) document.documentElement.classList.toggle("slc");     // konami code = slcdnb mode
+  if (e.key.length === 1) typed = (typed + e.key.toLowerCase()).slice(-10);
+  if (typed.endsWith("auxo")) starRain();                                              // type "auxo"
+  if (typed.endsWith("drop")) { song.currentTime = Math.max(0, DROP_AT - 4); started = true; play(); } // type "drop"
+  if (typed.endsWith("love")) document.querySelectorAll(".disco img").forEach(function(i){ i.classList.add("spin"); setTimeout(function(){ i.classList.remove("spin"); }, 900); });
+});
+function starRain(){
+  if (calm) return;
+  for (var i = 0; i < 24; i++) {
+    var s = document.createElement("img");
+    s.src = "logos/auxo-star.svg"; s.alt = ""; s.className = "falling";
+    s.style.left = (Math.random() * 95) + "vw";
+    s.style.width = (40 + Math.random() * 90) + "px";
+    s.style.animationDuration = (1.8 + Math.random() * 2.2) + "s";
+    s.style.animationDelay = (Math.random() * .8) + "s";
+    document.body.appendChild(s);
+    setTimeout(function(n){ return function(){ n.remove(); }; }(s), 5200);
+  }
+}
+var shieldClicks = 0;
+$("shield").addEventListener("click", function(){
+  if (this.dataset.moved) return;
+  shieldClicks++;
+  this.classList.remove("spin"); void this.offsetWidth; this.classList.add("spin");
+  if (shieldClicks >= 5) { $("secret").style.display = "block"; $("secret").scrollIntoView({ behavior: "smooth", block: "center" }); }
+});
+$("star").addEventListener("dblclick", function(){ this.classList.remove("spin"); void this.offsetWidth; this.classList.add("spin"); });
+var count = 420;
+$("counter").addEventListener("click", function(){ count++; this.textContent = String(count).padStart(6, "0"); if (count === 444) starRain(); });
+console.log("%cAUXO.", "font:900 40px Times;color:#0000ee", "\nhey nerd. try typing auxo, drop or love on the page. or the konami code.");
 </script>
 </body>
 </html>
