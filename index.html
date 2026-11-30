@@ -451,7 +451,9 @@ function play(){
   var i = cur;
   return load(i).then(function(){
     if (i !== cur) return;
-    playing = true; everPlayed = true; startSrc(1, 1); paintUI(); wave(true);
+    var first = !everPlayed; playing = true; everPlayed = true; startSrc(1, 1); paintUI();
+    if (first && !waveFrom) { shownColor = TRACKS[cur].color || ""; platter.style.color = shownColor; }   // song starting by itself on load: no shockwave, the EQ just falls into place
+    else wave(true);
     load((cur + 1) % TRACKS.length);   // get the next song ready
   }).catch(function(){});
 }
