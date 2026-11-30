@@ -69,6 +69,8 @@ td.d{white-space:nowrap;width:1%}
 .merch .merch-more{justify-content:center;gap:4px}
 .merch .merch-more img{width:44px;height:44px}
 iframe{border:1px solid var(--line);width:100%;background:#fff}
+.video{position:relative;aspect-ratio:16/9;margin-bottom:4px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;background:#000}
 .box{border:2px dashed var(--line);padding:10px;margin:10px 0}
 .counter{font-family:"Courier New",monospace;background:#000;color:#0f0;padding:1px 6px;letter-spacing:2px;cursor:pointer;border:0;font-size:13px}
 
@@ -131,6 +133,12 @@ dialog img{max-height:78vh;display:block}
 
 <h2 id="listen">listen</h2>
 <p>4LOVE is playing on this page. hit the yellow button (bottom right) if it isn't.</p>
+<p><b>4LOVE - official music video</b></p>
+<div class="video"><iframe id="mv" title="4LOVE - AUXO. [Official Music Video]"
+  src="https://www.youtube.com/embed/qm4dBk4nSdI?enablejsapi=1&rel=0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen loading="lazy"></iframe></div>
+<p><small><a href="https://www.youtube.com/watch?v=qm4dBk4nSdI">watch on youtube</a></small></p>
 <div id="player-slot"></div>
 <p><a href="https://open.spotify.com/artist/0KPOZlGMffk62BFPmkTwUS">AUXO. on spotify</a> | <a href="https://ffm.to/circa">stream everywhere</a></p>
 
@@ -384,6 +392,14 @@ function setBtn(){ var on = !song.paused; btn.innerHTML = on ? "&#10074;&#10074;
 function play(){ return song.play().then(setBtn, setBtn); }
 btn.addEventListener("click", function(e){ e.stopPropagation(); started = true; if (song.paused) play(); else { song.pause(); setBtn(); } });
 song.addEventListener("pause", setBtn); song.addEventListener("play", setBtn);
+
+// when the music video starts, pause the background 4LOVE so they don't play over each other
+window.onYouTubeIframeAPIReady = function(){
+  new YT.Player("mv", { events: { onStateChange: function(e){
+    if (e.data === YT.PlayerState.PLAYING) { started = true; song.pause(); }
+  } } });
+};
+(function(){ var t = document.createElement("script"); t.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(t); })();
 
 // browsers block sound until you touch the page, so it starts on your first click / key
 song.play().then(function(){ started = true; setBtn(); }).catch(function(){});
