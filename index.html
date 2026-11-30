@@ -37,7 +37,7 @@ body{
 a{color:var(--link)}
 a:visited{color:var(--visited)}
 a:focus-visible,button:focus-visible{outline:2px dotted var(--text);outline-offset:2px}
-h2{font-family:"Neue Haas Grotesk Display Pro","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-size:30px;letter-spacing:-.01em;margin:34px 0 10px}
+h2{font-family:"Neue Haas Grotesk Display Pro","Helvetica Neue","Cabinet Grotesk",sans-serif;font-weight:300;font-size:34px;letter-spacing:-.01em;margin:34px 0 10px}
 hr{border:0;border-top:2px solid var(--line);margin:24px 0}
 img{max-width:100%;height:auto}
 small{font-size:12px}
@@ -525,6 +525,13 @@ function firstTouch(e){
 }
 document.addEventListener("pointerdown", firstTouch);
 document.addEventListener("keydown", firstTouch);
+document.addEventListener("touchend", firstTouch);
+(function tryAutoplay(){
+  if (!ensureCtx()) return;
+  var go = function(){ if (!started && ctx.state === "running") play(); };
+  ctx.resume().then(go).catch(function(){});
+  setTimeout(go, 300);
+})();
 
 // one big shake on the downbeat of the drop
 function shake(){ document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake"); }
