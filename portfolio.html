@@ -1477,6 +1477,10 @@
     }
   }
 
+  /* the big X slides in from the left when a page opens, and back out to the left when it closes */
+  const xIn = el => { const x = el.querySelector('.big-close'); if (x) x.getAnimations().forEach(a => a.cancel()); if (x && !reduce) x.animate([{ transform: 'translateX(-90px)' }, { transform: 'none' }], { duration: 560, delay: 250, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); };
+  const xOut = el => { const x = el.querySelector('.big-close'); if (x && !reduce) x.animate([{ transform: 'none' }, { transform: 'translateX(-90px)' }], { duration: 380, easing: 'cubic-bezier(.6,0,.8,.3)', fill: 'forwards' }); };
+
   async function openProject(slug, tileIdx, animate) {
     if (busy || current) return;
     busy = true;
@@ -1506,6 +1510,7 @@
     loomLift(true);
     tile.style.opacity = '0';
     pane.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: 250, easing: 'ease', fill: 'forwards' });
+    xIn(pane);
     revealInfo(650);
     const flyer = await fly(from, to, tiles[tileIdx] && '/bendavieportfolio/images/' + tiles[tileIdx][0], tilePos[tiles[tileIdx][0]], 850);
     target.style.visibility = '';
@@ -1540,6 +1545,7 @@
       target.style.visibility = 'hidden';
       flight = fly(from, to, (target.tagName === 'IMG' && target.src) || '/bendavieportfolio/images/' + tiles[tileIdx][0], target.tagName === 'IMG' ? null : tilePos[tiles[tileIdx][0]], 750);
     }
+    xOut(pane);
     await pane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: 'ease', fill: 'forwards' }).finished;
     pane.classList.remove('open');
     pane.style.opacity = '0';
@@ -1591,6 +1597,7 @@
     rPane.scrollTop = 0;
     rPane.classList.add('open');
     rPane.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 0 : 450, easing: 'ease', fill: 'forwards' });
+    xIn(rPane);
     rPane.querySelectorAll('.p-reveal').forEach((el, k) => {
       el.classList.remove('in');
       setTimeout(() => el.classList.add('in'), reduce ? 0 : 150 + Math.min(k, 16) * 45);
@@ -1600,6 +1607,7 @@
     if (!resumeOpen) return;
     resumeOpen = false;
     if (!fromHistory && location.hash) history.pushState({}, '', location.pathname + location.search);
+    xOut(rPane);
     await rPane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 0 : 350, easing: 'ease', fill: 'forwards' }).finished;
     rPane.classList.remove('open');
     rPane.getAnimations().forEach(a => a.cancel());
