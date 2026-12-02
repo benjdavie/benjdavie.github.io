@@ -7,304 +7,96 @@
 <meta name="theme-color" content="#0e0d0c">
 <title>Listen</title>
 <style>
-  :root {
-    --bg: #0e0d0c;
-    --panel: #181614;
-    --line: #2a2724;
-    --text: #f2ede6;
-    --muted: #8f877d;
-    --accent: #ff7a3d;
-    --accent-ink: #1a0d05;
-    --radius: 14px;
-  }
+  :root { --bg:#0e0d0c; --panel:#181614; --line:#2a2724; --text:#f2ede6; --muted:#8f877d; --accent:#ff7a3d; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text); }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-    padding: max(16px, env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     max-width: 640px; margin: 0 auto;
+    padding: 0 16px calc(24px + env(safe-area-inset-bottom));
     -webkit-tap-highlight-color: transparent;
   }
-  header { display: flex; align-items: baseline; justify-content: space-between; margin: 8px 0 18px; }
-  h1 { font-size: 1.9rem; letter-spacing: -0.03em; margin: 0; }
+  .top {
+    position: sticky; top: 0; z-index: 2; background: var(--bg);
+    padding: max(14px, env(safe-area-inset-top)) 0 12px;
+  }
+  h1 { font-size: 1.6rem; letter-spacing: -0.03em; margin: 0 0 12px; }
   h1 span { color: var(--accent); }
-  .help-btn { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: .8rem; }
-
-  .player { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 14px; }
-  .frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .frame { position: relative; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; display: none; }
+  .frame.on { display: block; }
   .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .frame .empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: .9rem; text-align: center; padding: 20px; }
-  .now { padding: 12px 14px; display: flex; gap: 10px; align-items: center; }
-  .now .title { flex: 1; font-weight: 600; font-size: .95rem; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .tip { margin: 0 14px 12px; padding: 9px 11px; border-radius: 10px; background: rgba(255,122,61,.1); color: #ffb38f; font-size: .8rem; line-height: 1.4; }
-
-  .row { display: flex; gap: 8px; }
-  button.primary, button.ghost {
-    border-radius: 12px; font-size: .95rem; font-weight: 600; padding: 12px 14px; border: 0; cursor: pointer;
-  }
-  button.primary { background: var(--accent); color: var(--accent-ink); }
-  button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
-  button:disabled { opacity: .4; }
-
-  .add { display: flex; gap: 8px; margin: 18px 0 8px; }
-  .add input {
-    flex: 1; min-width: 0; background: var(--panel); border: 1px solid var(--line); color: var(--text);
-    border-radius: 12px; padding: 12px; font-size: 16px; /* 16px stops iOS zoom */
-  }
-  .add input::placeholder { color: var(--muted); }
-  .status { min-height: 1.2em; font-size: .8rem; color: var(--muted); margin: 0 2px 10px; }
-
-  .tabs { display: flex; gap: 6px; margin: 10px 0; }
-  .tabs button { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: .8rem; }
-  .tabs button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .tip { font-size: .8rem; color: #ffb38f; margin-top: 8px; display: none; }
+  .tip.on { display: block; }
+  .tip b { color: var(--accent); }
 
   ul { list-style: none; padding: 0; margin: 0; }
-  li { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  li img { width: 96px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; background: var(--panel); flex: none; }
-  li .meta { flex: 1; min-width: 0; }
-  li .t { font-size: .92rem; font-weight: 600; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  li .s { font-size: .75rem; color: var(--muted); margin-top: 3px; }
+  li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  li img { width: 120px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; background: var(--panel); flex: none; }
+  li .t { font-size: .92rem; font-weight: 600; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  li .s { font-size: .75rem; color: var(--muted); margin-top: 4px; }
+  li.played { opacity: .4; }
+  li.playing { opacity: 1; }
   li.playing .t { color: var(--accent); }
-  li .acts { display: flex; flex-direction: column; gap: 6px; }
-  li .acts button { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; width: 34px; height: 30px; font-size: .9rem; }
-  .none { color: var(--muted); font-size: .9rem; padding: 18px 0; text-align: center; }
-
-  dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; max-width: 460px; width: calc(100% - 32px); }
-  dialog::backdrop { background: rgba(0,0,0,.6); }
-  dialog h2 { margin: 0 0 10px; font-size: 1.1rem; }
-  dialog ol { padding-left: 20px; margin: 0 0 14px; line-height: 1.5; font-size: .9rem; }
-  dialog b { color: var(--accent); }
+  .msg { color: var(--muted); font-size: .9rem; padding: 24px 0; line-height: 1.5; }
 </style>
 </head>
 <body>
-  <header>
+  <div class="top">
     <h1>listen<span>.</span></h1>
-    <button class="help-btn" id="helpBtn">How it works</button>
-  </header>
-
-  <section class="player">
-    <div class="frame" id="frame"><div class="empty">Paste a YouTube link below to start.</div></div>
-    <div class="now">
-      <div class="title" id="nowTitle">Nothing playing</div>
-      <button class="ghost" id="doneBtn" disabled title="Mark played and play next">Next ›</button>
-    </div>
-    <div class="tip">In the player, pick <b>Audio</b> quality (far right) — then you can lock your phone.</div>
-  </section>
-
-  <div class="row">
-    <button class="primary" style="flex:1" id="timerBtn">Sleep timer: 2 hr</button>
+    <div class="frame" id="frame"></div>
+    <div class="tip" id="tip">Pick <b>Audio</b> in the player, then lock your phone.</div>
   </div>
-
-  <form class="add" id="addForm">
-    <input id="url" type="text" inputmode="url" autocomplete="off" placeholder="Paste a YouTube link">
-    <button class="ghost" type="button" id="pasteBtn">Paste</button>
-    <button class="primary" type="submit">Add</button>
-  </form>
-  <div class="status" id="status"></div>
-
-  <div class="tabs">
-    <button class="on" data-tab="queue">Up next</button>
-    <button data-tab="played">Played</button>
-  </div>
-  <ul id="list"></ul>
-
-  <dialog id="help">
-    <h2>How it works</h2>
-    <ol>
-      <li>Open this page in <b>Safari</b> (not a home-screen icon — Vinegar only runs inside Safari).</li>
-      <li>In the YouTube app tap <b>Share → Copy link</b>, then come back and hit <b>Paste</b>.</li>
-      <li>Tap an episode, start it, and switch the quality to <b>Audio</b>. Now lock your phone.</li>
-      <li>For the sleep timer, use the iPhone Clock: Timers → 2 hours → <b>When Timer Ends → Stop Playing</b>. That's the only timer that still works with the screen off.</li>
-      <li>When an episode ends, open the page and tap <b>Next</b>. Auto-play can't run while the phone is locked.</li>
-    </ol>
-    <p style="font-size:.8rem;color:var(--muted);margin:0 0 14px">Your list is saved in this browser on this phone only.</p>
-    <button class="primary" style="width:100%" onclick="this.closest('dialog').close()">Got it</button>
-  </dialog>
-
-  <dialog id="timer">
-    <h2>2-hour sleep timer</h2>
-    <ol>
-      <li>Open the <b>Clock</b> app → <b>Timers</b>.</li>
-      <li>Set it to <b>2 hours</b>.</li>
-      <li>Tap <b>When Timer Ends</b>, scroll to the very bottom, pick <b>Stop Playing</b>.</li>
-      <li>Tap Start, come back here, lock your phone.</li>
-    </ol>
-    <p style="font-size:.8rem;color:var(--muted);margin:0 0 14px">iPhone pauses web timers when the screen is off, so this page can't stop the audio itself. The Clock can.</p>
-    <button class="primary" style="width:100%" onclick="this.closest('dialog').close()">Done</button>
-  </dialog>
+  <ul id="list"><li class="msg" style="display:block;border:0;cursor:default">Loading…</li></ul>
 
 <script>
 (() => {
-  const KEY = 'listen.v1';
+  const KEY = 'listen.played';
   const $ = id => document.getElementById(id);
-  let state = load();
-  let tab = 'queue';
+  let played = new Set();
+  try { played = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch {}
+  let current = null;
 
-  function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || { items: [], current: null }; }
-    catch { return { items: [], current: null }; }
-  }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+  const ago = iso => {
+    const s = (Date.now() - new Date(iso)) / 1000;
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + 'm ago';
+    if (s < 86400) return Math.round(s / 3600) + 'h ago';
+    return Math.round(s / 86400) + 'd ago';
+  };
 
-  function parse(raw) {
-    let u;
-    try { u = new URL(raw.trim()); } catch { return null; }
-    const host = u.hostname.replace(/^www\.|^m\.|^music\./, '');
-    const list = u.searchParams.get('list');
-    let id = null;
-    if (host === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
-    else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
-      id = u.searchParams.get('v');
-      const m = u.pathname.match(/^\/(?:embed|shorts|live|v)\/([\w-]{11})/);
-      if (!id && m) id = m[1];
-    }
-    if (id && /^[\w-]{11}$/.test(id)) return { kind: 'video', id, list };
-    if (list) return { kind: 'playlist', id: list };
-    return null;
-  }
-
-  async function lookupTitle(item) {
-    const watch = item.kind === 'video'
-      ? 'https://www.youtube.com/watch?v=' + item.id
-      : 'https://www.youtube.com/playlist?list=' + item.id;
-    try {
-      const r = await fetch('https://noembed.com/embed?url=' + encodeURIComponent(watch));
-      const j = await r.json();
-      if (j.title) { item.title = j.title; item.author = j.author_name || ''; }
-    } catch {}
-  }
-
-  function embedSrc(item) {
-    const base = 'https://www.youtube.com/embed/';
-    return item.kind === 'video'
-      ? base + item.id + '?playsinline=1&rel=0'
-      : base + 'videoseries?list=' + item.id + '&playsinline=1&rel=0';
-  }
-  function thumb(item) {
-    return item.kind === 'video' ? `https://i.ytimg.com/vi/${item.id}/mqdefault.jpg` : '';
-  }
-
-  function play(key) {
-    const item = state.items.find(i => i.key === key);
-    if (!item) return;
-    state.current = key; save();
-    $('frame').innerHTML = '';
-    const f = document.createElement('iframe');
-    f.src = embedSrc(item);
-    f.allow = 'autoplay; encrypted-media; picture-in-picture';
-    f.allowFullscreen = true;
-    $('frame').appendChild(f);
-    $('nowTitle').textContent = item.title || 'Untitled';
-    $('doneBtn').disabled = false;
-    render();
+  function play(v, li) {
+    current = v.id;
+    played.add(v.id);
+    try { localStorage.setItem(KEY, JSON.stringify([...played].slice(-500))); } catch {}
+    $('frame').innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    $('frame').classList.add('on');
+    $('tip').classList.add('on');
+    document.querySelectorAll('li.playing').forEach(x => x.classList.remove('playing'));
+    li.classList.add('playing', 'played');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function next() {
-    const cur = state.items.find(i => i.key === state.current);
-    if (cur) cur.played = true;
-    const upcoming = state.items.find(i => !i.played);
-    save();
-    if (upcoming) play(upcoming.key);
-    else {
-      state.current = null; save();
-      $('frame').innerHTML = '<div class="empty">Queue finished. Add more below.</div>';
-      $('nowTitle').textContent = 'Nothing playing';
-      $('doneBtn').disabled = true;
-      render();
-    }
-  }
-
-  function render() {
+  function render(videos) {
     const list = $('list');
-    const items = state.items.filter(i => tab === 'queue' ? !i.played : i.played);
     list.innerHTML = '';
-    if (!items.length) {
-      list.innerHTML = `<li class="none" style="display:block;border:0">${tab === 'queue' ? 'Nothing queued yet.' : 'Nothing played yet.'}</li>`;
+    if (!videos.length) {
+      list.innerHTML = '<li class="msg" style="display:block;border:0;cursor:default">No videos yet. Your channels load in within the hour.</li>';
       return;
     }
-    items.forEach((item, idx) => {
+    for (const v of videos) {
       const li = document.createElement('li');
-      if (item.key === state.current) li.classList.add('playing');
-      const t = thumb(item);
-      li.innerHTML = `
-        ${t ? `<img src="${t}" alt="" loading="lazy">` : '<img alt="">'}
-        <div class="meta"><div class="t"></div><div class="s"></div></div>
-        <div class="acts"></div>`;
-      li.querySelector('.t').textContent = item.title || (item.kind === 'playlist' ? 'YouTube playlist' : 'Untitled');
-      li.querySelector('.s').textContent = (item.kind === 'playlist' ? 'Playlist · ' : '') + (item.author || '');
-      li.querySelector('.meta').onclick = () => play(item.key);
-      li.querySelector('img').onclick = () => play(item.key);
-      const acts = li.querySelector('.acts');
-      if (tab === 'queue' && idx > 0) {
-        const up = document.createElement('button');
-        up.textContent = '↑'; up.title = 'Move up';
-        up.onclick = () => move(item.key, -1);
-        acts.appendChild(up);
-      }
-      if (tab === 'played') {
-        const back = document.createElement('button');
-        back.textContent = '↺'; back.title = 'Back to queue';
-        back.onclick = () => { item.played = false; save(); render(); };
-        acts.appendChild(back);
-      }
-      const del = document.createElement('button');
-      del.textContent = '✕'; del.title = 'Remove';
-      del.onclick = () => {
-        state.items = state.items.filter(i => i.key !== item.key);
-        if (state.current === item.key) state.current = null;
-        save(); render();
-      };
-      acts.appendChild(del);
+      if (played.has(v.id)) li.classList.add('played');
+      li.innerHTML = `<img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><div><div class="t"></div><div class="s"></div></div>`;
+      li.querySelector('.t').textContent = v.title;
+      li.querySelector('.s').textContent = `${v.channel} · ${ago(v.published)}`;
+      li.onclick = () => play(v, li);
       list.appendChild(li);
-    });
+    }
   }
 
-  function move(key, dir) {
-    const queue = state.items.filter(i => !i.played);
-    const qi = queue.findIndex(i => i.key === key);
-    const other = queue[qi + dir];
-    if (!other) return;
-    const a = state.items.indexOf(queue[qi]), b = state.items.indexOf(other);
-    [state.items[a], state.items[b]] = [state.items[b], state.items[a]];
-    save(); render();
-  }
-
-  async function add(raw) {
-    const p = parse(raw);
-    if (!p) { $('status').textContent = "That doesn't look like a YouTube link."; return; }
-    const key = p.kind + ':' + p.id;
-    if (state.items.some(i => i.key === key)) { $('status').textContent = 'Already in your list.'; return; }
-    const item = { key, kind: p.kind, id: p.id, title: '', author: '', played: false, added: Date.now() };
-    $('status').textContent = 'Adding…';
-    await lookupTitle(item);
-    state.items.push(item); save();
-    $('status').textContent = 'Added: ' + (item.title || 'episode');
-    $('url').value = '';
-    tab = 'queue'; setTabs(); render();
-    if (!state.current) play(item.key);
-  }
-
-  function setTabs() {
-    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  }
-
-  $('addForm').onsubmit = e => { e.preventDefault(); if ($('url').value) add($('url').value); };
-  $('pasteBtn').onclick = async () => {
-    try {
-      const text = await navigator.clipboard.readText();
-      if (text) { $('url').value = text; add(text); }
-    } catch { $('url').focus(); $('status').textContent = 'Tap the box and paste.'; }
-  };
-  $('doneBtn').onclick = next;
-  $('helpBtn').onclick = () => $('help').showModal();
-  $('timerBtn').onclick = () => $('timer').showModal();
-  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; setTabs(); render(); });
-
-  // Restore the last episode without autoplaying
-  const cur = state.items.find(i => i.key === state.current);
-  if (cur) play(cur.key); else render();
-  if (!state.items.length) $('help').showModal();
+  fetch('feed.json?' + Date.now())
+    .then(r => r.json())
+    .then(d => render(d.videos || []))
+    .catch(() => { $('list').innerHTML = '<li class="msg" style="display:block;border:0">Couldn\'t load the feed. Pull down to refresh.</li>'; });
 })();
 </script>
 </body>
