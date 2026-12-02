@@ -82,7 +82,8 @@
       if (played.has(v.id)) li.classList.add('played');
       li.innerHTML = `<div><div class="t"></div><div class="s"></div></div>`;
       li.querySelector('.t').textContent = v.title;
-      li.querySelector('.s').textContent = `${v.channel} · ${ago(v.published)}`;
+      const len = v.seconds >= 3600 ? Math.floor(v.seconds / 3600) + 'h ' + Math.round((v.seconds % 3600) / 60) + 'm' : Math.round((v.seconds || 0) / 60) + ' min';
+      li.querySelector('.s').textContent = `${v.channel} · ${len} · ${ago(v.published)}`;
       li.onclick = () => play(v, li);
       list.appendChild(li);
     }

@@ -15,8 +15,10 @@ ROOT = Path(__file__).resolve().parent.parent / "listen"
 CHANNELS = ROOT / "channels.txt"
 ID_CACHE = ROOT / "channel_ids.json"
 FEED = ROOT / "feed.json"
-PER_CHANNEL = 8
+LENGTHS = ROOT / "lengths.json"
+PER_CHANNEL = 15
 TOTAL = 200
+MIN_SECONDS = 20 * 60  # long-form only: podcasts, talks, debates, essays
 
 NS = {
     "a": "http://www.w3.org/2005/Atom",
@@ -78,14 +80,77 @@ def videos(channel_id):
     return out
 
 
+def channel_lengths(channel_id, tab):
+    """Video id -> length in seconds, read from a channel's Videos or Live tab."""
+    html = get(f"https://www.youtube.com/channel/{channel_id}/{tab}")
+    m = re.search(r"var ytInitialData = (\{.*?\});</script>", html)
+    if not m:
+        return {}
+    found = {}
+
+    def walk(o):
+        if isinstance(o, dict):
+            if "lockupViewModel" in o:
+                lv = o["lockupViewModel"]
+                t = re.search(r'"text": "(\d+(?::\d+){1,2})"', json.dumps(lv))
+                if lv.get("contentId") and t:
+                    secs = 0
+                    for part in t.group(1).split(":"):
+                        secs = secs * 60 + int(part)
+                    found[lv["contentId"]] = secs
+                return
+            if "videoRenderer" in o:
+                vr = o["videoRenderer"]
+                t = vr.get("lengthText", {}).get("simpleText")
+                if t:
+                    secs = 0
+                    for part in t.split(":"):
+                        secs = secs * 60 + int(part)
+                    found[vr["videoId"]] = secs
+                return
+            for x in o.values():
+                walk(x)
+        elif isinstance(o, list):
+            for x in o:
+                walk(x)
+
+    walk(json.loads(m.group(1)))
+    return found
+
+
+def fill_lengths(channel_id, vids, lengths):
+    """Look up lengths only for videos we haven't seen before."""
+    for tab in ("videos", "streams"):
+        missing = [v["id"] for v in vids if v["id"] not in lengths]
+        if not missing:
+            return
+        try:
+            got = channel_lengths(channel_id, tab)
+        except Exception as ex:
+            print(f"lengths {channel_id}/{tab}: {ex}", file=sys.stderr)
+            continue
+        for vid in missing:
+            if vid in got:
+                lengths[vid] = got[vid]
+    # Still unknown (members-only, upcoming, etc.): remember as 0 so we don't refetch forever.
+    for v in vids:
+        lengths.setdefault(v["id"], 0)
+
+
 def main():
     entries = [l.strip() for l in CHANNELS.read_text().splitlines()
                if l.strip() and not l.strip().startswith("#")]
     cache = json.loads(ID_CACHE.read_text()) if ID_CACHE.exists() else {}
+    lengths = json.loads(LENGTHS.read_text()) if LENGTHS.exists() else {}
     all_videos, failed = [], []
     for entry in entries:
         try:
-            all_videos += videos(resolve(entry, cache))
+            cid = resolve(entry, cache)
+            vids = videos(cid)
+            fill_lengths(cid, vids, lengths)
+            for v in vids:
+                v["seconds"] = lengths.get(v["id"], 0)
+            all_videos += [v for v in vids if v["seconds"] >= MIN_SECONDS]
         except Exception as ex:  # one bad channel shouldn't stop the rest
             failed.append(entry)
             print(f"skip {entry}: {ex}", file=sys.stderr)
@@ -95,6 +160,8 @@ def main():
         if v["id"] not in seen:
             seen.add(v["id"])
             unique.append(v)
+    keep = {v["id"] for v in all_videos} | set(list(lengths)[-4000:])
+    LENGTHS.write_text(json.dumps({k: lengths[k] for k in lengths if k in keep}, separators=(",", ":")) + "\n")
     ID_CACHE.write_text(json.dumps(cache, indent=1, sort_keys=True) + "\n")
     FEED.write_text(json.dumps({"videos": unique[:TOTAL], "failed": failed}, indent=1) + "\n")
     print(f"{len(unique[:TOTAL])} videos from {len(entries) - len(failed)}/{len(entries)} channels")
