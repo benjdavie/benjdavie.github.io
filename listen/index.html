@@ -43,8 +43,7 @@
 <body>
   <div class="top">
     <h1>listen<span>.</span></h1>
-    <div class="frame" id="frame"></div>
-    <div class="tip" id="tip">Pick <b>Audio</b> in the player, then lock your phone.</div>
+    <div class="tip on">Tap an episode → it opens on YouTube → pick <b>Audio</b> in Vinegar's quality bar → lock your phone. Hit back to return here.</div>
   </div>
   <ul id="list"><li class="msg" style="display:block;border:0;cursor:default">Loading…</li></ul>
 
@@ -67,12 +66,9 @@
     current = v.id;
     played.add(v.id);
     try { localStorage.setItem(KEY, JSON.stringify([...played].slice(-500))); } catch {}
-    $('frame').innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    $('frame').classList.add('on');
-    $('tip').classList.add('on');
-    document.querySelectorAll('li.playing').forEach(x => x.classList.remove('playing'));
-    li.classList.add('playing', 'played');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    li.classList.add('played');
+    // Open the real YouTube page in this tab so Vinegar's full player (with Audio) loads.
+    location.href = `https://m.youtube.com/watch?v=${v.id}`;
   }
 
   function render(videos) {
