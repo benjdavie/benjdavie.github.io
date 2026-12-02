@@ -16,7 +16,7 @@ CHANNELS = ROOT / "channels.txt"
 ID_CACHE = ROOT / "channel_ids.json"
 FEED = ROOT / "feed.json"
 PER_CHANNEL = 8
-TOTAL = 120
+TOTAL = 200
 
 NS = {
     "a": "http://www.w3.org/2005/Atom",

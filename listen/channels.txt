@@ -1,1 +1,229 @@
-# One channel per line: @handle, channel link, or channel ID
+# One channel per line: @handle, channel link, or channel ID. Text after the ID is just a label.
+UChSZSIHrceFtFmv_SwNjxmQ  # 4ty
+UC7htuVs06oduI3xSfTdcxPA  # 48 Hours
+UCVdlcqbM4oh0xJIQAxiaV5Q  # 100 gecs
+UC6-HQNahRKlbfjY5hze0I1Q  # 100% Electronica
+UCQO3iprnZgvQbRs7J7v_eXg  # A. G. Cook
+UCik8noQdEA9tWweRRpO8eRA  # A.A.R.A.Q.S project
+UCsK9YpyL4nDurgGAgh6Q7AQ  # Aaron Westberry
+UC7kIy8fZavEni8Gzl8NLjOQ  # Alex O'Connor
+UC-QGOHMwrqqU3r_zYSNvlHw  # ALINMU Studios
+UClfEht64_NrzHf8Y0slKEjw  # AlternateHistoryHub
+UC_IHERQvw94pI6W7UhN3ROA  # Analog Princess
+UCdcemy56JtVTrsFIOoqvV8g  # ANDREW HUANG
+UCxnMzatUWKsd9sr8SJ1ZnIA  # Apollo Newman
+UC2Y0KKomVw83JDgjVqVCGzg  # Art Chad
+UC0_CTubjGeDth7X0bxUTBTA  # Atun-Shei Films
+UCBCB7_ZezuAG1fx-oYn9WuA  # Austin Cannon
+UCJu9ULE2ibu0xqOZQNQR5fw  # AUXO. - Topic
+UCR8c07H7gBWEbtNl4A0j8Lw  # Ball Creative
+UCC_w8GsmIp-6dHhdVHqcVgg  # Belief It Or Not
+UC_FiBM7YwA9Za3GdJa5-WKQ  # Benjamin Davie
+UCaN8DZdc8EHo5y1LsQWMiig  # Big Joel
+UC_S45UpAYVuc0fYEcHN9BVQ  # Boy Boy
+UCuyWD_epBvvsiBrbCIzIRTQ  # Brody Woodbury
+UCs2omPL8ahxJBfTdz-kxPXg  # Bruh Anderson
+UCwjgHtqBBdbZTUs9joWedag  # Cableguys
+UCRrPYdBlbFk4KAiTAlfQw4g  # CaCaIsaac
+UCEOXxzW2vU0P-0THehuIIeg  # Captain Disillusion
+UCviKKPyIrxvADia_OUbW1jw  # Captain Pikant
+UC0Grr7Jq5QrbqheAmeLVk5Q  # CatTruk
+UCd9x6RcfVFrcZntQqTY7xHw  # cc2k - Topic
+UCAAl-Z7kepkTJPGRF6ujTuw  # Champion Baylr
+UC-AQKm7HUNMmxjdS371MSwg  # Channel 5 with Andrew Callaghan
+UCdexar8lkA3VgwYiPph9NJw  # Chase Cloward
+UCVUytUrqx_KuaWbNUpUe-tg  # Christopher Lund and GBOSC
+UC6LEH0rS9V0BF5aNhVYdykQ  # CJ The X
+UCNwL4lxnsz5r-wlddDaRzeA  # Clown Fetish
+UChWRduowRrpG7jjJmk2ez0g  # CLUBCUESSY
+UCy06jHRS_82N2i5v1YL7glQ  # Cody Ko
+UC5_qVBuapH9zIZflwsIg4xA  # Colin Muir
+UCNvsIonJdJ5E4EXMa65VYpA  # ContraPoints
+UCbhAz7W_wbhn5BZlrB4RuKg  # Coopdiggitydawg13
+UCSpFnDQr88xCZ80N-X7t0nQ  # Corridor Crew
+UCWjROAmcRlsVI21ddEVU2yQ  # creedence joe
+UCvReZfFhRFj4Yht-AAC1afg  # Crystal Terminal
+UCoiAX1AIHJelPvheQhFbBgw  # Daily Dose of Boy Boy
+UCXwHl1Bql3ikbl-_QipHnUA  # Dan Davie
+UCYMKvKclvVtQZbLrV2v-_5g  # Daniel Hentschel
+UCLhtZqdkjshgq8TqwIjMdCQ  # DarkMatter2525
+UC5ChaM4pM8tVdZc3CF7AFNA  # Denz1000
+UC554eY5jNUfDq3yDOJYirOQ  # Destiny
+UCriJaB4X3njZpNd-Z_Ku1rA  # DIAiSIX
+UCyjKBSGMcxdGbSD86iq_SBw  # drain gang
+UCTSRIY3GLFYIpkR2QwyeklA  # Drew Gooden
+UC2ZcBwr8JpbM_dfWncRmK4w  # Drum N' Bus
+UCUG5CAYv0RRsWkHx4eJqLgw  # Emil DeRosa
+UCgpUBtHfNXcbTsy-GArwX6g  # ETA45MINS
+UCSO6rYuyTczuMSvoOl8DLzQ  # Ethan Meeks
+UCXWypyKegZwq9SFxJo876YA  # Evanora:Unlimited
+UCglMz3-5y_l8Q4lkzFd80RA  # Evian Christ
+UCVXKabRhXSQXh_U0au5JSzQ  # EWU Crime Storytime
+UCnxQ8o9RpqxGF2oLHcCn9VQ  # fantano
+UCODHrzPMGbNv67e84WDZhQQ  # fern
+UCiP0pTHDAW6oKA6zePafzpA  # Filthy Casual
+UCOf0CzjuS5rjLju4muJi7Gg  # fossil
+UCFsM5rXKiJb-ECKB_ivh1Jw  # Four Horsemen of the Apocalypse
+UC3i7R4owmkYC6C0DAGxX1Bg  # Frank Pole
+UCvvdfuCmzE9xwsycACuWGOQ  # FT GAMING USA
+UCH3i0ziCbZC7s8tNrmzykOQ  # Gabriel Thomas
+UCGC7cp2wXY9ERRuMdw9fJ_g  # General James Jordan - Topic
+UCJwiS97rdR6E3JhuOD4cftA  # GeneralJamesJordan
+UCG1uayRlzz3ahT8ISRdyw7Q  # Genetically Modified Skeptic
+UC6C01HYjoHZFNElj8WDjMWw  # George Clanton
+UCFfddVAXszateTUaQL9BBQQ  # Ghostacy
+UCsyBVa0eTR-lL0sRnKpIe8w  # GHOSTEMANE
+UC2mqj5Qwix4lFp6nJNXvvfg  # Globitoes
+UCR7po0qHbBrM2zYomXYzNKg  # Gluke
+UC0Ip3oVGPR6_bZDnTbq5xPw  # GOOD SAMARITAN
+UCsVZeladiSTL94kgcKTwOJg  # Greg Guevara
+UCIPqOTYW439-5hUz6r3U1fA  # H.BurgerGuy
+UCDWIvJwLJsE4LG1Atne2blQ  # h3h3Productions
+UCOT2iLov0V7Re7ku_3UBtcQ  # Hank Green
+UCZDSz1E3rJ18vefmK7Hw4YA  # Harper O'Connor
+UCtoaZpBnrd0lhycxYJ4MNOQ  # HasanAbi
+UClt01z1wHHT7c5lKcU8pxRQ  # hbomberguy
+UCSZYdJd84wrlL4Y0cLiEdoA  # Herby Revolus
+UCaTfE735jKbrrF_LtuzT5cQ  # Holly Ann
+UCrx2zrPjhGRi9TwszZiLwEg  # Horses
+UCJIRNvzcyZAUoU5JYDVIQmQ  # Horseshoe Theory Podcast
+UCnaziIiFdMvasOdfTemSsSg  # Houston Birch
+UCJLZe_NoiG0hT7QCX_9vmqw  # I did a thing
+UCzuqMK-C-K4S1Zg7fh3LzXA  # Infectious Jelqing
+UC9Ylp0HtZuAlG7IMiCeoNmw  # iniGlowee
+UCyWDmyZRjrGHeKF-ofFsT5Q  # Internet Comment Etiquette with Erik
+UCBcEmf_H8KElCLdlmBGwZ7Q  # Isaiah Hardt
+UC_7NcN79gcaeT4Y526nBuZg  # Isaiah Hardt - Topic
+UCxU5FvmDqAi2aJ9AzYA_syA  # J C S
+UCdQKvqmHKe_8fv4Rwe7ag9Q  # Jack Saint
+UCeTfBygNb1TahcNpZyELO8g  # Jacob Geller
+UC7-AANHyyML1V0FQmvW6wXg  # Jaxon Poulton
+UCpNs490-gDnuTaMXO3HWXFw  # Jay Exci
+UCYwVxWpjeKFWwu8TML-Te9A  # JCS - Criminal Psychology
+UCmb7zAvq9IxHi_UnP93AVSQ  # Jesse Welles
+UCmo3YHm8GaHk0ZWovjow65A  # Joel G
+UCVIFCOJwv3emlVmBbPCZrvw  # Joel Haver
+UCtV6K2Bq6LB5lsIyN4fXdiw  # Jon Ward
+UCTZNSeQYjnkbWLx9zSevieQ  # jonatan leandoer96
+UCLuYADJ6hESLHX87JnsGbjA  # Josh Johnson
+UCnAbB39RDMkmkMLigykYvQw  # JPEGMAFIA
+UCKGCof63C6pLCFT4R6YPEtQ  # Jred
+UCGSGPehp0RWfca-kENgBJ9Q  # JREG
+UCQ5Ssrs48yJBfOesfDqXUeA  # Justice
+UCi73I50KHdvtGlWubBcdl4g  # Kai Barrera
+UC_topGGwb3s2gU3xXhYfILw  # KneeCaps
+UC8XjmAEDVZSCQjI150cb4QA  # Knowing Better
+UCFbtcTaMFnOAP0pFO1L8hVw  # Kyle Hill
+UCfBvqWb4_YODSEO_P7OGAFA  # Lance yardstick
+UCpa-Zb0ZcQjTCPP1Dx_1M8Q  # LegalEagle
+UCRcgy6GzDeccI7dkbbBna3Q  # LEMMiNO
+UC_uMv3bNXwapHl8Dzf2p01Q  # Lil Nas X
+UCMBmWWFBmRB5aHq-PV8cOJQ  # LIL3CSGO
+UC1sNKLre-2FJEvL4E78DmsA  # LIMEWIRE
+UCEeL4jELzooI7cyrouQzoJg  # Little Joel
+UCuHmfOoowW42ZRQ7ZGRXJhQ  # LIVE@LIBBY
+UCl2mFZoRqjw_ELax4Yisf6w  # Louis Rossmann
+UCaFRpvKBabdV2coua2vgMaQ  # Love Lace
+UCrpgBiPsx_9oEAw6znbeL-A  # LowercaseJai
+UCMreYZfbzsP4eHgJMlpqRYQ  # Lyrical Lemonade TV
+UC8TZwtZ17WKFJSmwTZQpBTA  # MAJ
+UCXgxNzAgZ1GExhTW4X1mUrg  # Marc Rebillet
+UCPIcVGId7EOqgf7RfmVnpcg  # Martin
+UCAYxtcwqI6P7h22rA49Mzaw  # mechatok
+UCAq71aEoaAcSIDmgTUmRlKw  # Mongoose Theatre
+UCmFeOdJI3IXgTBDzqBLD8qg  # Moon
+UCmYesELO6axBrCuSpf7S9DQ  # Mr. Beat
+UCy9VnVGze34Mau_IgMqcVQg  # Mr. Morrison
+UCSdma21fnJzgmPodhC9SJ3g  # NakeyJakey
+UC6_GWAYCncFhEojtDvFLuZA  # Nash Hawkins
+UCt_0qjzmxopG3leL3OuvlFQ  # NationSquid
+UC2jgRp6O0v1azgWRodc84pw  # netsylph
+UCntcZTJnRXQo6mRyC-M2SIQ  # No Mana
+UCuTQDPUE12sy7g1xf1LAdTA  # Noel Miller
+UCukxwCc4hhZrMtlLVEY_Dxw  # Noel Miller Presents
+UCj74rJ9Lgl3WTngq675wxKg  # Noodle
+UCUN3tu1bNyPwkYmwM4YDBJg  # north star radio
+UCf9UNiqeJkQupzMqlX4E9fg  # Ole Hegelund
+UCxLYtICsUCWdr1YPrj5DtwA  # Ordinary Things
+UCGyGfmnKEYHitdnep9gIB7g  # oskarcats
+UCAThZa3kM3UuN4DiKiN5ElQ  # otejpeg
+UCPwuva5LbnwFTetkP_cUQHA  # Paper Will
+UCAQpSHsgUcNt6uCOjpgD8kw  # Pecos Hank
+UCJa4IXUifHwg7PULOUY29cA  # Picture Rocks
+UCiHRg_hyyHQe_IZ-efHR5Vg  # Pinely
+UC652oRUvX1onwrrZ8ADJRPw  # Playboi Carti
+UCcyzZBkStzDd5rC2ZCCXemQ  # PLAYDOH
+UCRgwdXxyI18L0oCBs7ZS7pQ  # plek.online
+UCKKKYE55BVswHgKihx5YXew  # Porter Robinson
+UCmEmX_jw_pRp5UbAdzkZq-g  # Posy
+UCrqYrTcpysTIaiB3yd09icw  # POUNCE HOUSE
+UCG39iIqfeD8d8YBgMqdYauw  # Professor Skye's Record Review
+UCb0CY_hKeCbDqsZpaoHLEhA  # pyromancer Dark money6
+UCM0V8r4kuIWIl6Sy-NHj2lg  # Quinton Reviews
+UCf0GTT724l5Z5r2z56cZCAg  # raiseyourweapons
+UCbaHZCk6nxzu_3GeOJnrDmw  # rAndumb bAntAr
+UCaSOD17PCFgtDq5wwSYzK9g  # Red Tree Crime
+UCFhrbsTxZd8cNS0BDoMXzHg  # red.g
+UCgE3QjLt-5p6Wypn0LGz6Lw  # Reprehensible Actions
+UCzCJhoVlbJGvjeWo8yMFoIg  # Roge Corp
+UC_dO_-MSuK6zqjl4vpjfo2g  # Rooster AKA Gud
+UCm5wYC096MV4JwWj8u_08Nw  # Rosencreutz
+UCTA5A2gUYDVZ3qL2u-MwbRA  # RRRRRecords
+UC2csIEZF-rUb8vh5KpRK0AA  # Ruth Young
+UCCxLk1i4Ub8xvueNU_sgd4w  # sad boys
+UCfUaZ8Ra7m7BqUEACv2jySw  # Sam Hyde
+UCLC0x0cDAlUO2Zz3oty_G0A  # Saneli Saneli
+UChHdJ1eLcOa_yA2le694yhQ  # Session Recordings
+UCJ6o36XL0CpYb6U5dNBiXHQ  # Shaun
+UCy_A3UIA3JeZ-jJYqPHh3CA  # Shawn Kohne
+UC_ckA7BVoVkUTty1LvJqVoQ  # shay
+UC2xoKZi95Ma8fk4U74vsgAA  # SHORE
+UCEeBQMG2quJIRQTIMWE0BcA  # sincerely, ashton
+UCKUm503onGg3NatpBtTWHkQ  # Skip Intro
+UC_TVqp_SyG6j5hG-xVRy95A  # Skrillex
+UCO2x-p9gg9TLKneXlibGR7w  # Snazzy Labs
+UCiexOvuYArNt-c5SEaIxTlw  # Sola Akingbola
+UCkSyzbaJkUr4EW9K1_iRazQ  # Spencer Barton
+UCdbetV_5wxUnBTdb_d51qoA  # Synthet
+UCl_dlV_7ofr4qeP1drJQ-qg  # Tantacrul
+UCBxd0ZwoptXc676LSaxCP5Q  # Texturelabs
+UCJYlBBZRh5nYl8fEb_XdoLA  # The Beat Goes On
+UC6nNmY8Syo-66hcYS9RkJ2g  # The Ben and Emil Show
+UC358urzyldvD78E9o2sR-Og  # The Leftist Cooks
+UCSXiA_JP31J5iqOLLk8P2Qg  # The Nutzo Gamer
+UCDlIDiZNTG504QKLwPXb_Rg  # The Thread Theory
+UCzacGycULKRsnvVc0Y9dN0w  # theforwardfilms
+UCJ-vHE5CrGaL_ITEg-n3OeA  # TheraminTrees
+UCCT8a7d6S6RJUivBgNRsiYg  # Three Arrows
+UCTycyGNKS0Mqwa0q_iNZBcw  # Thriftyler
+UCBa659QWEk1AI4Tg--mrJ2A  # Tom Scott
+UC0TT7zffOvHFizmFn09tUMw  # Tonetreat
+UCtxdfwb9wfkoGocVUAJ-Bmg  # Travis Scott
+UC67cteTsbTyvTaNlPrB84BQ  # Trillionaire Mindset
+UCzyybf4msWXtVlVfLyV_eCA  # Tuck Johnson
+UCG6XYnz7AIlZkAoqU6O-Wuw  # Tyler Decker
+UCa9ps2U6-nO9uMjua8s08aA  # Tyr Kohout
+UCAFoiJ5leOto-_2QHb51ARQ  # unikUTAH
+UCD2DjK8NN8GOqiUPpJPY3Ng  # University of Utah School of Music
+UCW71hQg1kDxmFIfijA8dL0Q  # Unsolicited advice
+UCJq_fnfUp3je8rLbYNPg1OQ  # V3R7
+UCgNqlRGqHdxNRPR6ycynWhw  # Vagrant Holiday
+UCsvn_Po0SmunchJYOWpOxMg  # videogamedunkey
+UCcnJjjAns6B2u0DjpPx2ajw  # Villa Cocina
+UCGaVdbSav8xWuFWTadK6loA  # vlogbrothers
+UC689GW_QgFNoyA35GH-XSSQ  # VlogMan4000
+UCikpumVCosztN-ZUthleRug  # Volksgeist
+UC6nSFpj9HTCZ5t-N3Rm3-HA  # Vsauce
+UCwmFOfFuvRPI112vR5DNnrA  # Vsauce3
+UCuX9VrqRC3-EUq1eZ0NBbQg  # Wendigang
+UC3cpN6gcJQqcCM6mxRUo_dA  # Wendigoon
+UCo_BoJaMLUFnBIge1SqK32w  # Wilbere
+UCXKStuWL1vjmrvbmRIdjdLQ  # Xoxometagirl
+UCQSUJUDbJMzph0_vpyzvzZQ  # Yung Lean
+UCP9Bvw5BQwQcX870r7KFjMg  # yung sherman
+UCNlt_JQztDUIUyRb-itz2ow  # Zack Brawn
+UCaU1j0jwXc0ZbMU0oFSUiuw  # Zane Santacroce
+UC7p7GEsfIoYRVnxKqLbkB0g  # ZO
+UCaZkkY2ZkQ9RzkwQIPI17Kg  # Zoobieville Records
+UCuDzjC8RiBq2eekMvXWn45A  # {SK3L3TOR50}
+UCMB32gk3Z3JeBA3PVEIVxLA  # doonkie
