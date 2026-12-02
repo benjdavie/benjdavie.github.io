@@ -1,12 +1,6 @@
 {
  "videos": [
   {
-   "id": "RwgJZ27dFg8",
-   "title": "Killer Realizes She's Been Caught 27 Years Later",
-   "channel": "EWU Crime Storytime",
-   "published": "2026-12-02T07:57:14+00:00"
-  },
-  {
    "id": "4isPiIJJxnk",
    "title": "FrankJavCee - Live @ Christmas on the Isles Vol. 1",
    "channel": "Roge Corp",
@@ -157,12 +151,6 @@
    "published": "2026-12-01T05:32:05+00:00"
   },
   {
-   "id": "L2GRISN9FeY",
-   "title": "Accused Killer Realizes He's Been Caught 4 Years Later",
-   "channel": "EWU Crime Storytime",
-   "published": "2026-12-01T03:33:44+00:00"
-  },
-  {
    "id": "JL3vwqzvJ4M",
    "title": "JUST A QUICK HI\ud83e\udd0d\ud83c\udf39",
    "channel": "MARTIN",
@@ -275,12 +263,6 @@
    "title": "Internet Comment Etiquette: \"Kicking Russell Brand Even More While He's Down\"",
    "channel": "Internet Comment Etiquette with Erik",
    "published": "2026-11-30T01:48:52+00:00"
-  },
-  {
-   "id": "3WcgoCd885E",
-   "title": "Killer Realizes He Didn't Burn All The Evidence",
-   "channel": "EWU Crime Storytime",
-   "published": "2026-11-30T00:43:14+00:00"
   },
   {
    "id": "aCFMAj_aHA4",
@@ -653,12 +635,6 @@
    "title": "Aesop Rock and the Quest for Ataraxia: \"Trouble Mountain\" (with Blockhead) analysis",
    "channel": "Professor Skye's Record Review",
    "published": "2026-11-25T17:00:08+00:00"
-  },
-  {
-   "id": "cUPDWSW1GfU",
-   "title": "App Leads Grandpa to SUV Covered in Blood",
-   "channel": "EWU Crime Storytime",
-   "published": "2026-11-25T16:16:26+00:00"
   },
   {
    "id": "DwFWabFBLh4",
@@ -1063,12 +1039,6 @@
    "published": "2026-11-17T13:00:16+00:00"
   },
   {
-   "id": "fQmn4Lj3rAo",
-   "title": "Girlfriend Hits Record Minutes Before Her Own Murder",
-   "channel": "EWU Crime Storytime",
-   "published": "2026-11-17T03:56:36+00:00"
-  },
-  {
    "id": "u7lBalSlQO0",
    "title": "digital drone melody method",
    "channel": "Analog Princess",
@@ -1199,6 +1169,36 @@
    "title": "Middle of America",
    "channel": "Jesse Welles",
    "published": "2026-11-14T21:01:19+00:00"
+  },
+  {
+   "id": "Z1iM1_OHFy8",
+   "title": "2026 Merch Drop",
+   "channel": "Channel 5 with Andrew Callaghan",
+   "published": "2026-11-14T17:37:20+00:00"
+  },
+  {
+   "id": "53guOemgZSw",
+   "title": "What Twin Peaks teaches us about THE SATANIC PANIC",
+   "channel": "Skip Intro",
+   "published": "2026-11-14T15:51:05+00:00"
+  },
+  {
+   "id": "sj-lPdLhcwQ",
+   "title": "Internet Comment Etiquette: \"I'm Horny\"",
+   "channel": "Internet Comment Etiquette with Erik",
+   "published": "2026-11-14T04:35:38+00:00"
+  },
+  {
+   "id": "_bOkALZYBYg",
+   "title": "GHOSTEMANE - FRAME 002",
+   "channel": "GHOSTEMANE",
+   "published": "2026-11-13T22:12:36+00:00"
+  },
+  {
+   "id": "4rRshxixsCY",
+   "title": "How to Not Raise Prices",
+   "channel": "vlogbrothers",
+   "published": "2026-11-13T21:17:13+00:00"
   }
  ],
  "failed": []
