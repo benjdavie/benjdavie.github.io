@@ -1,6 +1,83 @@
 {
  "videos": [
   {
+   "id": "X3mXGs9R7sA",
+   "title": "Toxic | Full Episode",
+   "channel": "48 Hours",
+   "published": "2026-12-03T12:00:01+00:00",
+   "seconds": 2553
+  },
+  {
+   "id": "OCiGt1I3-mU",
+   "title": "The Story of Jay-Z and Roc-A-Fella Records",
+   "channel": "fantano",
+   "published": "2026-12-03T05:37:10+00:00",
+   "seconds": 4323
+  },
+  {
+   "id": "yeEEfrc3mCo",
+   "title": "Wild Horse Nine Galloped Into My Heart",
+   "channel": "Filthy Casual",
+   "published": "2026-12-03T01:47:53+00:00",
+   "seconds": 2049
+  },
+  {
+   "id": "PeUYwtrb0yU",
+   "title": "THE BLUE WAVE IS OVER",
+   "channel": "HasanAbi",
+   "published": "2026-12-03T00:30:38+00:00",
+   "seconds": 3012
+  },
+  {
+   "id": "N20Kk0y4o2A",
+   "title": "Apparently My Small Business Is a Ponzi Scheme",
+   "channel": "Daniel Hentschel",
+   "published": "2026-12-02T23:15:02+00:00",
+   "seconds": 3248
+  },
+  {
+   "id": "vM60Foa5Fgc",
+   "title": "INSANE SEETHE",
+   "channel": "Destiny",
+   "published": "2026-12-02T23:00:14+00:00",
+   "seconds": 4042
+  },
+  {
+   "id": "qhYhCFDHjsM",
+   "title": "Secretly Filming U.S. Marine War Crimes",
+   "channel": "Channel 5 with Andrew Callaghan",
+   "published": "2026-12-02T17:00:13+00:00",
+   "seconds": 3695
+  },
+  {
+   "id": "vAis3lOIwf8",
+   "title": "The Hunt for the Dark Web\u2019s Worst Criminals",
+   "channel": "fern",
+   "published": "2026-12-02T16:49:30+00:00",
+   "seconds": 1528
+  },
+  {
+   "id": "okExpUedQ2s",
+   "title": "\"Are You Just Stealing People's Content?\"",
+   "channel": "Hank Green",
+   "published": "2026-12-02T14:32:20+00:00",
+   "seconds": 1358
+  },
+  {
+   "id": "h_JdaVoxC0Y",
+   "title": "IRAN IS USING STOLEN STARLINK SATELLITES AGAINST THE US",
+   "channel": "HasanAbi",
+   "published": "2026-12-02T13:00:07+00:00",
+   "seconds": 1795
+  },
+  {
+   "id": "uvPgfoL7g_0",
+   "title": "Canadians Debate Islam & It Gets Deranged",
+   "channel": "Destiny",
+   "published": "2026-12-02T11:00:08+00:00",
+   "seconds": 5871
+  },
+  {
    "id": "Xupf1Ry7eMo",
    "title": "Jensen Huang and The Altruists",
    "channel": "Josh Johnson",
@@ -205,7 +282,7 @@
   },
   {
    "id": "Ycf89ZEXGww",
-   "title": "These Books Will Change Your Life in 2027 (No Self-Help)",
+   "title": "These Books Will Change Your Life in 2027",
    "channel": "Unsolicited advice",
    "published": "2026-11-29T17:00:03+00:00",
    "seconds": 2556
@@ -435,13 +512,6 @@
    "seconds": 1205
   },
   {
-   "id": "XvjRyCpK5Io",
-   "title": "Eric Nam: Beating 400 People to Voice Aang, K-Pop vs American Pop, & His Loneliest Album Yet",
-   "channel": "Lyrical Lemonade TV",
-   "published": "2026-11-25T19:28:55+00:00",
-   "seconds": 3364
-  },
-  {
    "id": "NC0BKDcKt3E",
    "title": "The Most EXHAUSTING 105 Minutes Ever",
    "channel": "Cody & Ko",
@@ -631,13 +701,6 @@
    "seconds": 2239
   },
   {
-   "id": "zUKceeGhM9g",
-   "title": "I FINALLY SPOKE TO EZRA KLEIN",
-   "channel": "HasanAbi",
-   "published": "2026-11-22T14:20:55+00:00",
-   "seconds": 5085
-  },
-  {
    "id": "OcLPmx5bhtQ",
    "title": "Places of Light: Psychedelic Moods & Soulful Grooves with BeatGirl",
    "channel": "MAJ",
@@ -741,13 +804,6 @@
    "channel": "LegalEagle",
    "published": "2026-11-20T17:03:10+00:00",
    "seconds": 1207
-  },
-  {
-   "id": "AIHEHfRdmaE",
-   "title": "The Last Traces of Christina Downer | Case by Case | \"48 Hours\" Podcast",
-   "channel": "48 Hours",
-   "published": "2026-11-20T14:04:22+00:00",
-   "seconds": 1217
   },
   {
    "id": "OyZy1SUJ4cQ",
@@ -988,13 +1044,6 @@
    "seconds": 1256
   },
   {
-   "id": "0vKvwV0_b2Q",
-   "title": "I INTERVIEWED MICHAEL GIRA (SWANS)",
-   "channel": "fantano",
-   "published": "2026-11-14T02:12:23+00:00",
-   "seconds": 2609
-  },
-  {
    "id": "O3PpuAAFL7I",
    "title": "You Bullied Him as a Kid. Now He Wants You Eating Bugs | Are You OK? #29",
    "channel": "Sam Hyde",
@@ -1007,13 +1056,6 @@
    "channel": "The Ben and Emil Show",
    "published": "2026-11-13T01:18:31+00:00",
    "seconds": 2170
-  },
-  {
-   "id": "u3UAZnVhXoQ",
-   "title": "Pitchfork's Indie Rock List Doesn't Piss Me Off Too Much",
-   "channel": "fantano",
-   "published": "2026-11-13T00:08:13+00:00",
-   "seconds": 3066
   },
   {
    "id": "uX7WDuCxZuU",
@@ -1357,48 +1399,6 @@
    "channel": "Moon",
    "published": "2026-10-31T22:29:48+00:00",
    "seconds": 1266
-  },
-  {
-   "id": "2aTk5UlwDHQ",
-   "title": "Internet Comment Etiquette: \"What If Erik Was a Cop\"",
-   "channel": "Internet Comment Etiquette with Erik",
-   "published": "2026-10-31T19:24:43+00:00",
-   "seconds": 1508
-  },
-  {
-   "id": "woyWLDUFbVs",
-   "title": "Lost Luggage Scams ",
-   "channel": "Pinely",
-   "published": "2026-10-31T17:45:19+00:00",
-   "seconds": 1357
-  },
-  {
-   "id": "xjYL94cE7YY",
-   "title": "Debating God and Fine-Tuning with an Oxford Philosopher | Miles Donahue",
-   "channel": "Unsolicited advice",
-   "published": "2026-10-31T17:30:21+00:00",
-   "seconds": 7132
-  },
-  {
-   "id": "0vVgvSy1Olc",
-   "title": "Two Ways to Make Tamales | Beef Tamales & Tamale Casserole",
-   "channel": "Villa Cocina",
-   "published": "2026-10-31T14:00:26+00:00",
-   "seconds": 1499
-  },
-  {
-   "id": "LvHNNgbqksU",
-   "title": "The 10 Worst Supreme Court Decisions in U.S. History",
-   "channel": "Mr. Beat",
-   "published": "2026-10-30T21:46:37+00:00",
-   "seconds": 1552
-  },
-  {
-   "id": "it7YrXpHoAM",
-   "title": "Frez Wave - PICTURE2POSE",
-   "channel": "Roge Corp",
-   "published": "2026-10-30T18:32:50+00:00",
-   "seconds": 2747
   }
  ],
  "failed": []
