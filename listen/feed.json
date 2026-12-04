@@ -1,6 +1,97 @@
 {
  "videos": [
   {
+   "id": "9bmxnVqck2w",
+   "title": "Learning About The New Twitch CEO",
+   "channel": "HasanAbi",
+   "published": "2026-12-04T02:42:36+00:00",
+   "seconds": 2345
+  },
+  {
+   "id": "JR8NfJr4p28",
+   "title": "12-03-26 Junjie Wang, Doctoral Lecture Recital DRH2000",
+   "channel": "LIVE@LIBBY",
+   "published": "2026-12-04T02:41:37+00:00",
+   "seconds": 3041
+  },
+  {
+   "id": "-vAGJHGCrig",
+   "title": "12-03-26 Xiaoyu Zhang, Piano Doctoral Recital_DRH1800",
+   "channel": "LIVE@LIBBY",
+   "published": "2026-12-04T00:21:09+00:00",
+   "seconds": 4125
+  },
+  {
+   "id": "6soUT5miC68",
+   "title": "11-15-26 Sermon Dcn. Steve",
+   "channel": "Good Samaritan",
+   "published": "2026-12-03T21:44:02+00:00",
+   "seconds": 1943
+  },
+  {
+   "id": "c0xeusE8QWA",
+   "title": "11-22-26 Christ the King Sunday",
+   "channel": "Good Samaritan",
+   "published": "2026-12-03T20:05:03+00:00",
+   "seconds": 1582
+  },
+  {
+   "id": "bRNjHHUyn9Q",
+   "title": "JUST FUCKING AROUND",
+   "channel": "Marc Rebillet",
+   "published": "2026-12-03T19:44:10+00:00",
+   "seconds": 2116
+  },
+  {
+   "id": "QtuFPTpiIxA",
+   "title": "Malicious Internet Design",
+   "channel": "CJ The X",
+   "published": "2026-12-03T19:37:37+00:00",
+   "seconds": 7202
+  },
+  {
+   "id": "qHSJRT-Rwh8",
+   "title": "KARMA just caught up with this 90 year old Billionaire",
+   "channel": "The Ben and Emil Show",
+   "published": "2026-12-03T19:00:08+00:00",
+   "seconds": 4291
+  },
+  {
+   "id": "PMQb653EGQ0",
+   "title": "My Thoughts On Warren Buffett's Death",
+   "channel": "HasanAbi",
+   "published": "2026-12-03T18:00:18+00:00",
+   "seconds": 1592
+  },
+  {
+   "id": "-ZWu1WYFERQ",
+   "title": "Celebrity Brands Don\u2019t Care About You",
+   "channel": "Cody & Ko",
+   "published": "2026-12-03T18:00:02+00:00",
+   "seconds": 2039
+  },
+  {
+   "id": "os0M9gOBSrc",
+   "title": "The Weak Handshake of Ecco2k- \"Echo\" analysis",
+   "channel": "Professor Skye's Record Review",
+   "published": "2026-12-03T17:00:06+00:00",
+   "seconds": 1724
+  },
+  {
+   "id": "DQmp6sKWGxA",
+   "title": "MKULTRA - The Rise and Conspiracy of American Brainwashing",
+   "channel": "Wendigang",
+   "published": "2026-12-03T17:00:04+00:00",
+   "seconds": 3051
+  },
+  {
+   "id": "_l_Vy9qUgO0",
+   "title": "Friendship COLLAPSES As DM LEAKS",
+   "channel": "Destiny",
+   "published": "2026-12-03T13:20:15+00:00",
+   "seconds": 12714
+  },
+  {
    "id": "X3mXGs9R7sA",
    "title": "Toxic | Full Episode",
    "channel": "48 Hours",
@@ -216,13 +307,6 @@
    "channel": "Wendigoon",
    "published": "2026-11-30T23:12:41+00:00",
    "seconds": 5969
-  },
-  {
-   "id": "nboHZjHWIZg",
-   "title": "I Returned to Nepal to Find the Strangers Who Changed My Life",
-   "channel": "Lyrical Lemonade TV",
-   "published": "2026-11-30T20:59:23+00:00",
-   "seconds": 1559
   },
   {
    "id": "V3HmRO0EBuA",
@@ -631,13 +715,6 @@
    "seconds": 1631
   },
   {
-   "id": "CPdRqLhwnMo",
-   "title": "TURN ON H3 IT DOESN'T MATTER WHAT CHANNEL",
-   "channel": "HasanAbi",
-   "published": "2026-11-23T13:00:21+00:00",
-   "seconds": 3358
-  },
-  {
    "id": "gPiC2cOHMRM",
    "title": "Good Samaritan Live Stream 11/22/26",
    "channel": "Good Samaritan",
@@ -743,13 +820,6 @@
    "seconds": 1430
   },
   {
-   "id": "pciLvMfL_a4",
-   "title": "Murder at Mount Hood | Post Mortem | \"48 Hours\" Podcast",
-   "channel": "48 Hours",
-   "published": "2026-11-21T14:00:25+00:00",
-   "seconds": 1350
-  },
-  {
    "id": "XUa75twaKW4",
    "title": "WHAT THE F**K IS INDIE ROCK",
    "channel": "fantano",
@@ -797,13 +867,6 @@
    "channel": "Professor Skye's Record Review",
    "published": "2026-11-20T17:45:08+00:00",
    "seconds": 1296
-  },
-  {
-   "id": "QZk68b9qF3o",
-   "title": "She Changed Their Bar Results",
-   "channel": "LegalEagle",
-   "published": "2026-11-20T17:03:10+00:00",
-   "seconds": 1207
   },
   {
    "id": "OyZy1SUJ4cQ",
@@ -904,13 +967,6 @@
    "seconds": 2787
   },
   {
-   "id": "0hFG0rSmKLM",
-   "title": "Best Pop Albums of 2026 (ft. The Swiftologist)",
-   "channel": "fantano",
-   "published": "2026-11-18T02:53:31+00:00",
-   "seconds": 5339
-  },
-  {
    "id": "7CQhDOVuC0I",
    "title": "Everything Is Breaking: Jensen Huang, Microsoft & Grounded Flights",
    "channel": "Josh Johnson",
@@ -923,13 +979,6 @@
    "channel": "Ball Creative",
    "published": "2026-11-17T19:09:00+00:00",
    "seconds": 1446
-  },
-  {
-   "id": "Scx1qv8HoHU",
-   "title": "The Millennial Urge To Make It Weird",
-   "channel": "Cody & Ko",
-   "published": "2026-11-17T18:00:02+00:00",
-   "seconds": 1581
   },
   {
    "id": "EvBKPWcHqrs",
@@ -1324,13 +1373,6 @@
    "seconds": 1363
   },
   {
-   "id": "A95WVRCvgFc",
-   "title": "*(the band)",
-   "channel": "Professor Skye's Record Review",
-   "published": "2026-11-03T17:00:09+00:00",
-   "seconds": 2708
-  },
-  {
    "id": "NFHUIdRNr_Q",
    "title": "I Fell Asleep At The Dentist. I Woke Up In A Tiger Enclosure",
    "channel": "Daniel Hentschel",
@@ -1357,48 +1399,6 @@
    "channel": "Good Samaritan",
    "published": "2026-11-02T04:58:05+00:00",
    "seconds": 6795
-  },
-  {
-   "id": "bS7_IWhadHs",
-   "title": "The Iran Situation is Insane",
-   "channel": "Volksgeist",
-   "published": "2026-11-02T02:32:05+00:00",
-   "seconds": 3356
-  },
-  {
-   "id": "VNLUyxhSl_E",
-   "title": "WE OUTSIDE: EPISODE 3",
-   "channel": "Marc Rebillet",
-   "published": "2026-11-01T22:43:00+00:00",
-   "seconds": 5312
-  },
-  {
-   "id": "xCKl0V2P7Yg",
-   "title": "Cops Don\u2019t Realize Woman Is Hiding Her Dead Son in Her House",
-   "channel": "Red Tree Crime",
-   "published": "2026-11-01T19:41:17+00:00",
-   "seconds": 2940
-  },
-  {
-   "id": "s6G2q4zNDuk",
-   "title": "Dub, Dancehall & Lovers Rock with Vanilla",
-   "channel": "MAJ",
-   "published": "2026-11-01T08:10:56+00:00",
-   "seconds": 2836
-  },
-  {
-   "id": "tXURjPwH4xo",
-   "title": "The Creepy Corners of the 2000s Internet",
-   "channel": "NationSquid",
-   "published": "2026-11-01T03:50:18+00:00",
-   "seconds": 1236
-  },
-  {
-   "id": "aenqzaPu7OA",
-   "title": "Why Dying Civilisations Turn To Fake Gurus",
-   "channel": "Moon",
-   "published": "2026-10-31T22:29:48+00:00",
-   "seconds": 1266
   }
  ],
  "failed": []
