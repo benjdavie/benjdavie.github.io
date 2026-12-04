@@ -1,25 +1,39 @@
 {
  "videos": [
   {
-   "id": "9bmxnVqck2w",
-   "title": "Learning About The New Twitch CEO",
-   "channel": "HasanAbi",
-   "published": "2026-12-04T02:42:36+00:00",
-   "seconds": 2345
+   "id": "M9X1NOhguLo",
+   "title": "Dating Someone Who Doesn't Exist",
+   "channel": "Cody & Ko",
+   "published": "2026-12-04T18:00:05+00:00",
+   "seconds": 2267
+  },
+  {
+   "id": "lVteMVdmbwM",
+   "title": "A Caller Says He Found Something in the Woods | Night Caller #02",
+   "channel": "Sam Hyde",
+   "published": "2026-12-04T16:25:43+00:00",
+   "seconds": 2055
   },
   {
    "id": "JR8NfJr4p28",
    "title": "12-03-26 Junjie Wang, Doctoral Lecture Recital DRH2000",
    "channel": "LIVE@LIBBY",
-   "published": "2026-12-04T02:41:37+00:00",
+   "published": "2026-12-04T16:20:26+00:00",
    "seconds": 3041
   },
   {
    "id": "-vAGJHGCrig",
    "title": "12-03-26 Xiaoyu Zhang, Piano Doctoral Recital_DRH1800",
    "channel": "LIVE@LIBBY",
-   "published": "2026-12-04T00:21:09+00:00",
+   "published": "2026-12-04T14:19:14+00:00",
    "seconds": 4125
+  },
+  {
+   "id": "9bmxnVqck2w",
+   "title": "Learning About The New Twitch CEO",
+   "channel": "HasanAbi",
+   "published": "2026-12-04T02:42:36+00:00",
+   "seconds": 2345
   },
   {
    "id": "6soUT5miC68",
@@ -429,7 +443,7 @@
   },
   {
    "id": "gk348RY8HIE",
-   "title": "Resident Evil is a little too real",
+   "title": "Resident Evil is Exposing Something",
    "channel": "Jack Saint",
    "published": "2026-11-27T22:11:50+00:00",
    "seconds": 2148
@@ -443,7 +457,7 @@
   },
   {
    "id": "x9St29cKZxA",
-   "title": "Good Evening Again, Night Caller",
+   "title": "Good Evening, Again | Night Caller #1",
    "channel": "Sam Hyde",
    "published": "2026-11-27T18:31:10+00:00",
    "seconds": 2426
@@ -946,13 +960,6 @@
    "seconds": 3678
   },
   {
-   "id": "KicEbqhdVmo",
-   "title": "Food Reviewers Need To Be Stopped",
-   "channel": "Cody & Ko",
-   "published": "2026-11-18T18:02:44+00:00",
-   "seconds": 2087
-  },
-  {
    "id": "-3F9uZEDWUA",
    "title": "\"There is no meaning crisis\" | James Croft",
    "channel": "Unsolicited advice",
@@ -1392,13 +1399,6 @@
    "channel": "Christopher Lund and GBOSC",
    "published": "2026-11-02T15:19:24+00:00",
    "seconds": 1495
-  },
-  {
-   "id": "B-JQnLXw7as",
-   "title": "11/1/26 Sunday Worship",
-   "channel": "Good Samaritan",
-   "published": "2026-11-02T04:58:05+00:00",
-   "seconds": 6795
   }
  ],
  "failed": []
