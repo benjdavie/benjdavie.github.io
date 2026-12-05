@@ -1,6 +1,62 @@
 {
  "videos": [
   {
+   "id": "DEsvrfBIOWU",
+   "title": "Trump\u2019s Crypto Company Implodes",
+   "channel": "LegalEagle",
+   "published": "2026-12-05T17:57:24+00:00",
+   "seconds": 1530
+  },
+  {
+   "id": "wD1gbv-BAYg",
+   "title": "4 Mexican Salsas to Make at Home",
+   "channel": "Villa Cocina",
+   "published": "2026-12-05T17:54:52+00:00",
+   "seconds": 1215
+  },
+  {
+   "id": "XGourUw3p-w",
+   "title": "The Devil in the Details | \"48 Hours\" Marathon",
+   "channel": "48 Hours",
+   "published": "2026-12-05T17:48:11+00:00",
+   "seconds": 7557
+  },
+  {
+   "id": "nDAu6O-l4GE",
+   "title": "EVERYONE IS LOSING THEIR MINDS OVER AI",
+   "channel": "HasanAbi",
+   "published": "2026-12-05T17:43:49+00:00",
+   "seconds": 2131
+  },
+  {
+   "id": "ZQI5nZX5suc",
+   "title": "Dostoevsky's The Brothers Karamazov: A Brief Introduction",
+   "channel": "Unsolicited advice",
+   "published": "2026-12-05T17:00:30+00:00",
+   "seconds": 27917
+  },
+  {
+   "id": "GCDhyj46EKU",
+   "title": "Behold, the Master Race",
+   "channel": "Destiny",
+   "published": "2026-12-05T17:00:11+00:00",
+   "seconds": 7153
+  },
+  {
+   "id": "0bNH5XJmKoY",
+   "title": "Sarah Mattered | Post Mortem | \"48 Hours\" Podcast",
+   "channel": "48 Hours",
+   "published": "2026-12-05T14:00:23+00:00",
+   "seconds": 1526
+  },
+  {
+   "id": "WaLBEYOtzhQ",
+   "title": "Should You Dual-Class Your Personality Disorder?",
+   "channel": "JREG",
+   "published": "2026-12-05T12:00:24+00:00",
+   "seconds": 1671
+  },
+  {
    "id": "B2jOS0DPPqQ",
    "title": "I may have been wrong about GTA VI.",
    "channel": "Jack Saint",
@@ -561,25 +617,11 @@
    "seconds": 2437
   },
   {
-   "id": "kMjGXaFGMBU",
-   "title": "@enemycharlie 2",
-   "channel": "Destiny",
-   "published": "2026-11-26T17:00:26+00:00",
-   "seconds": 10150
-  },
-  {
    "id": "zVXMs7wFpBM",
    "title": "TH3 END",
    "channel": "HasanAbi",
    "published": "2026-11-26T12:00:26+00:00",
    "seconds": 4865
-  },
-  {
-   "id": "U77k1OW9OXo",
-   "title": "Death Wish | Full Episode",
-   "channel": "48 Hours",
-   "published": "2026-11-26T12:00:06+00:00",
-   "seconds": 2452
   },
   {
    "id": "XR1HBfJURrI",
@@ -645,20 +687,6 @@
    "seconds": 2972
   },
   {
-   "id": "DwFWabFBLh4",
-   "title": "THE US MILITARY IS BOMBING IOWA TODAY",
-   "channel": "HasanAbi",
-   "published": "2026-11-25T12:00:29+00:00",
-   "seconds": 1598
-  },
-  {
-   "id": "88TNr9C8oEE",
-   "title": "MANDY FROM GTA 6 IS WOKE",
-   "channel": "HasanAbi",
-   "published": "2026-11-25T02:00:49+00:00",
-   "seconds": 7298
-  },
-  {
    "id": "axRDGcFSkRg",
    "title": "What The Biggest Game Ever Says About America",
    "channel": "Josh Johnson",
@@ -692,13 +720,6 @@
    "channel": "Pecos Hank",
    "published": "2026-11-23T22:00:31+00:00",
    "seconds": 1534
-  },
-  {
-   "id": "Y-akUi6Bidg",
-   "title": "Ethan Klein v. Hila Klein",
-   "channel": "LegalEagle",
-   "published": "2026-11-23T20:09:10+00:00",
-   "seconds": 1503
   },
   {
    "id": "Fg9byaGcdNE",
@@ -1135,13 +1156,6 @@
    "seconds": 2670
   },
   {
-   "id": "TiCpzkQcbdc",
-   "title": "We Have Still Barely Seen the Longest Fish",
-   "channel": "Hank Green",
-   "published": "2026-11-11T22:08:45+00:00",
-   "seconds": 3262
-  },
-  {
    "id": "AvITqAXhkyQ",
    "title": "This Won a Nobel Prize. I\u2019m Selling It.",
    "channel": "Kyle Hill",
@@ -1385,20 +1399,6 @@
    "channel": "Good Samaritan",
    "published": "2026-11-02T04:58:05+00:00",
    "seconds": 6795
-  },
-  {
-   "id": "bS7_IWhadHs",
-   "title": "The Iran Situation is Insane",
-   "channel": "Volksgeist",
-   "published": "2026-11-02T02:32:05+00:00",
-   "seconds": 3356
-  },
-  {
-   "id": "VNLUyxhSl_E",
-   "title": "WE OUTSIDE: EPISODE 3",
-   "channel": "Marc Rebillet",
-   "published": "2026-11-01T22:43:00+00:00",
-   "seconds": 5312
   }
  ],
  "failed": []
