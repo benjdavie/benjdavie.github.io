@@ -1,6 +1,27 @@
 {
  "videos": [
   {
+   "id": "B2jOS0DPPqQ",
+   "title": "I may have been wrong about GTA VI.",
+   "channel": "Jack Saint",
+   "published": "2026-12-05T00:38:26+00:00",
+   "seconds": 9497
+  },
+  {
+   "id": "csNAxKppOzs",
+   "title": "THE JENSEN HUANG CONGRESSIONAL HEARING",
+   "channel": "HasanAbi",
+   "published": "2026-12-04T22:45:35+00:00",
+   "seconds": 1365
+  },
+  {
+   "id": "eVPX5FdhRrc",
+   "title": "Speaking Beyond the Grave: How AI is Shaping Criminal Trials | Case by Case",
+   "channel": "48 Hours",
+   "published": "2026-12-04T22:22:06+00:00",
+   "seconds": 1482
+  },
+  {
    "id": "M9X1NOhguLo",
    "title": "Dating Someone Who Doesn't Exist",
    "channel": "Cody & Ko",
@@ -9,24 +30,10 @@
   },
   {
    "id": "lVteMVdmbwM",
-   "title": "A Caller Says He Found Something in the Woods | Night Caller #02",
+   "title": "\"I Found Something in the Woods\" | Night Caller #02",
    "channel": "Sam Hyde",
    "published": "2026-12-04T16:25:43+00:00",
    "seconds": 2055
-  },
-  {
-   "id": "JR8NfJr4p28",
-   "title": "12-03-26 Junjie Wang, Doctoral Lecture Recital DRH2000",
-   "channel": "LIVE@LIBBY",
-   "published": "2026-12-04T16:20:26+00:00",
-   "seconds": 3041
-  },
-  {
-   "id": "-vAGJHGCrig",
-   "title": "12-03-26 Xiaoyu Zhang, Piano Doctoral Recital_DRH1800",
-   "channel": "LIVE@LIBBY",
-   "published": "2026-12-04T14:19:14+00:00",
-   "seconds": 4125
   },
   {
    "id": "9bmxnVqck2w",
@@ -443,7 +450,7 @@
   },
   {
    "id": "gk348RY8HIE",
-   "title": "Resident Evil is Exposing Something",
+   "title": "The Invisible Class Politics of Resident Evil",
    "channel": "Jack Saint",
    "published": "2026-11-27T22:11:50+00:00",
    "seconds": 2148
@@ -554,13 +561,6 @@
    "seconds": 2437
   },
   {
-   "id": "kMjGXaFGMBU",
-   "title": "@enemycharlie 2",
-   "channel": "Destiny",
-   "published": "2026-11-26T17:00:26+00:00",
-   "seconds": 10150
-  },
-  {
    "id": "zVXMs7wFpBM",
    "title": "TH3 END",
    "channel": "HasanAbi",
@@ -573,13 +573,6 @@
    "channel": "48 Hours",
    "published": "2026-11-26T12:00:06+00:00",
    "seconds": 2452
-  },
-  {
-   "id": "hBCB99pNG4A",
-   "title": "Asexuals Vs Twitter",
-   "channel": "Destiny",
-   "published": "2026-11-26T06:00:20+00:00",
-   "seconds": 2799
   },
   {
    "id": "XR1HBfJURrI",
@@ -818,13 +811,6 @@
    "channel": "Cody & Ko",
    "published": "2026-11-21T18:00:39+00:00",
    "seconds": 5256
-  },
-  {
-   "id": "mSmmQ6rn-kU",
-   "title": "Deadly Deceptions  | \u201c48 Hours\" marathon",
-   "channel": "48 Hours",
-   "published": "2026-11-21T17:00:11+00:00",
-   "seconds": 7420
   },
   {
    "id": "VtBn3QoX3o4",
@@ -1268,13 +1254,6 @@
    "seconds": 1661
   },
   {
-   "id": "RzHlHrz58oA",
-   "title": "Grimes Interview (Ft. Ivy Wolk)",
-   "channel": "Channel 5 with Andrew Callaghan",
-   "published": "2026-11-06T16:41:14+00:00",
-   "seconds": 6472
-  },
-  {
    "id": "xvM3uFRkbq0",
    "title": "Welles Live in Dublin",
    "channel": "Jesse Welles",
@@ -1399,6 +1378,27 @@
    "channel": "Christopher Lund and GBOSC",
    "published": "2026-11-02T15:19:24+00:00",
    "seconds": 1495
+  },
+  {
+   "id": "B-JQnLXw7as",
+   "title": "11/1/26 Sunday Worship",
+   "channel": "Good Samaritan",
+   "published": "2026-11-02T04:58:05+00:00",
+   "seconds": 6795
+  },
+  {
+   "id": "bS7_IWhadHs",
+   "title": "The Iran Situation is Insane",
+   "channel": "Volksgeist",
+   "published": "2026-11-02T02:32:05+00:00",
+   "seconds": 3356
+  },
+  {
+   "id": "VNLUyxhSl_E",
+   "title": "WE OUTSIDE: EPISODE 3",
+   "channel": "Marc Rebillet",
+   "published": "2026-11-01T22:43:00+00:00",
+   "seconds": 5312
   }
  ],
  "failed": []
