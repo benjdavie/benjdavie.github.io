@@ -71,7 +71,9 @@
      "member": {
       "@type": "Person",
       "name": "Austin Cannon",
-      "sameAs": ["https://www.instagram.com/austinauxo/"]
+      "sameAs": [
+       "https://www.instagram.com/austinauxo/"
+      ]
      }
     }
    ],
@@ -85,20 +87,20 @@
     "https://www.pandora.com/artist/auxo"
    ],
    "subjectOf": [
-  {
-   "@type": "Article",
-   "headline": "Salt Lake City celebrates the electronic music scene",
-   "datePublished": "2026-11-30",
-   "author": {
-    "@type": "Person",
-    "name": "Ashlee Astin"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "name": "The Daily Utah Chronicle"
-   },
-   "url": "https://dailyutahchronicle.com/2026/11/30/salt-lake-city-celebrates-the-electronic-music-scene/"
-  },
+    {
+     "@type": "Article",
+     "headline": "Salt Lake City celebrates the electronic music scene",
+     "datePublished": "2026-11-30",
+     "author": {
+      "@type": "Person",
+      "name": "Ashlee Astin"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "The Daily Utah Chronicle"
+     },
+     "url": "https://dailyutahchronicle.com/2026/11/30/salt-lake-city-celebrates-the-electronic-music-scene/"
+    },
     {
      "@type": "Article",
      "headline": "AUXO: A Tale of Two Cities",
@@ -288,94 +290,6 @@
      }
     }
    ]
-  },
-  {
-   "@type": "MusicEvent",
-   "name": "Netsylph album release party",
-   "startDate": "2026-12-02",
-   "eventStatus": "https://schema.org/EventScheduled",
-   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-   "location": {
-    "@type": "Place",
-    "name": "International",
-    "address": {
-     "@type": "PostalAddress",
-     "addressLocality": "Salt Lake City",
-     "addressRegion": "UT",
-     "addressCountry": "US"
-    }
-   },
-   "performer": {
-    "@id": "https://auxo.love/#auxo"
-   },
-   "url": "https://auxo.love/#shows"
-  },
-  {
-   "@type": "MusicEvent",
-   "name": "AUXO. at International",
-   "startDate": "2026-12-12",
-   "eventStatus": "https://schema.org/EventScheduled",
-   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-   "location": {
-    "@type": "Place",
-    "name": "International",
-    "address": {
-     "@type": "PostalAddress",
-     "addressLocality": "Salt Lake City",
-     "addressRegion": "UT",
-     "addressCountry": "US"
-    }
-   },
-   "performer": {
-    "@id": "https://auxo.love/#auxo"
-   },
-   "url": "https://auxo.love/#shows"
-  },
-  {
-   "@type": "MusicEvent",
-   "name": "Kilby Block Party Local Highlight Show",
-   "startDate": "2027-04-27",
-   "eventStatus": "https://schema.org/EventScheduled",
-   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-   "location": {
-    "@type": "Place",
-    "name": "Kilby Block Party",
-    "address": {
-     "@type": "PostalAddress",
-     "addressLocality": "Salt Lake City",
-     "addressRegion": "UT",
-     "addressCountry": "US"
-    }
-   },
-   "performer": {
-    "@id": "https://auxo.love/#auxo"
-   },
-   "url": "https://auxo.love/#shows"
-  },
-  {
-   "@type": "MusicEvent",
-   "name": "Kilby Block Party 2027",
-   "startDate": "2027-05-15",
-   "eventStatus": "https://schema.org/EventScheduled",
-   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-   "location": {
-    "@type": "Place",
-    "name": "Utah State Fairpark",
-    "address": {
-     "@type": "PostalAddress",
-     "addressLocality": "Salt Lake City",
-     "addressRegion": "UT",
-     "addressCountry": "US"
-    }
-   },
-   "performer": {
-    "@id": "https://auxo.love/#auxo"
-   },
-   "url": "https://auxo.love/#shows",
-   "offers": {
-    "@type": "Offer",
-    "url": "https://www.24tix.com/events/5dpxtzzcsnd6fexhkhshl464cm"
-   }
   }
  ]
 }
@@ -634,13 +548,17 @@ var RELEASES = [
 ];
 
 /* SHOWS. they move from upcoming to past by themselves.
-   poster: the show flyer. link: a page about the show. watch: a video of the set. pics: { src: "v2/photos/x.jpg", by: "who took it" } */
+   poster: the show flyer. link: a page about the show. watch: a video of the set. pics: { src: "v2/photos/x.jpg", by: "who took it" }
+   each show also gets its own page at auxo.love/shows/<date>-<venue>/ for google (made by tools/show_pages.js when u push).
+   optional for google: time: "21:00", doors: "20:00", age: "21+", price: "$15", name: "AUXO. at ..." */
 var SHOWS = [
   { date: "2026-12-02", title: "Netsylph album release party", venue: "International", city: "Salt Lake City, UT" },
   { date: "2026-12-12", title: "AUXO.", venue: "International", city: "Salt Lake City, UT",
-    w: "Eden, General James, Jordan, Snare" },
-  { date: "2027-04-27", title: "Kilby Block Party Local Highlight Show", venue: "Kilby Block Party", city: "Salt Lake City, UT" },
+    w: "Eden, General James, Jordan, Snare", time: "21:00", age: "21+" },
+  { date: "2027-04-27", title: "Kilby Block Party Local Highlight Show", venue: "Kilby Block Party", city: "Salt Lake City, UT",
+    name: "AUXO. at the Kilby Block Party Local Highlight Show" },
   { date: "2027-05-15", title: "KILBY BLOCK PARTY", venue: "Utah State Fairpark", city: "Salt Lake City, UT",
+    name: "AUXO. at Kilby Block Party 2027", doors: "11:30",
     tickets: "https://www.24tix.com/events/5dpxtzzcsnd6fexhkhshl464cm" },
   { date: "2026-11-21", title: "SLC Celebration of Electronic Music", venue: "The Urban Lounge", city: "Salt Lake City, UT",
     w: "Nash Hawkins, Modern Youth, Kill Safe, Guru Slim, Collin Muir, Bobo", poster: "v2/photos/poster-2026-11-21-urban.jpg" },
@@ -731,10 +649,12 @@ var up = SHOWS.filter(function(s){ return day(s.date) >= today; }).sort(function
 var past = SHOWS.filter(function(s){ return day(s.date) < today; }).sort(function(a,b){ return a.date < b.date ? 1 : -1; });
 function fig(p){ return '<figure><img src="' + esc(p.src) + '" alt="' + esc(p.cap || "AUXO. photo") + '" data-by="' + esc(p.by || "") + '" loading="lazy">' +
   '<figcaption>' + (p.cap ? esc(p.cap) + '. ' : '') + (p.by ? 'photo: ' + esc(p.by) : '') + '</figcaption></figure>'; }
+// same as showSlug() in tools/show_pages.js
+function showSlug(s){ return s.date + "-" + String(s.venue).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
 function row(s, isUp){
   var pics = (s.poster ? [{ src: s.poster, cap: "poster" }] : []).concat(s.pics || []);
   return '<tr><td class="d"><b>' + nice(s.date) + '</b></td><td>' +
-    (isUp ? '<span class="mark"><b>' + esc(s.title) + '</b></span>' : esc(s.title)) +
+    '<a href="/shows/' + showSlug(s) + '/">' + (isUp ? '<span class="mark"><b>' + esc(s.title) + '</b></span>' : esc(s.title)) + '</a>' +
     (s.w ? ' <small>w/ ' + esc(s.w) + '</small>' : '') +
     '<br><small>' + esc(s.venue) + ', ' + esc(s.city) + '</small>' +
     (s.link || s.watch ? '<br><small>' + [s.link ? '<a href="' + esc(s.link) + '">info</a>' : '', s.watch ? '<a href="' + esc(s.watch) + '">watch the set</a>' : ''].filter(Boolean).join(" | ") + '</small>' : '') +

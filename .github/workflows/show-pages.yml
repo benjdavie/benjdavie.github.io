@@ -1,0 +1,36 @@
+name: Build show pages
+
+on:
+  push:
+    paths:
+      - index.html
+      - tools/show_pages.js
+  schedule:
+    - cron: "23 8 * * *"   # once a day, so shows flip from upcoming to past
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: show-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node tools/show_pages.js
+      - name: Commit if changed
+        run: |
+          git config user.name "show-pages-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A shows sitemap.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "Update show pages"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
