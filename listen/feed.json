@@ -1,6 +1,27 @@
 {
  "videos": [
   {
+   "id": "Jw_BJjcMp3o",
+   "title": "Austin loses surveillance fight to AI company after 16 months",
+   "channel": "Louis Rossmann",
+   "published": "2026-12-05T22:44:02+00:00",
+   "seconds": 1677
+  },
+  {
+   "id": "StUCWbod4lc",
+   "title": "ABDULS GAMBLE MIGHT BE PAYING OFF...",
+   "channel": "HasanAbi",
+   "published": "2026-12-05T22:00:19+00:00",
+   "seconds": 1650
+  },
+  {
+   "id": "2BVDfHnM6-k",
+   "title": "The Daily Wire Doesn't Understand Its Own Propaganda",
+   "channel": "Big Joel",
+   "published": "2026-12-05T19:04:27+00:00",
+   "seconds": 1743
+  },
+  {
    "id": "DEsvrfBIOWU",
    "title": "Trump\u2019s Crypto Company Implodes",
    "channel": "LegalEagle",
@@ -23,14 +44,14 @@
   },
   {
    "id": "nDAu6O-l4GE",
-   "title": "EVERYONE IS LOSING THEIR MINDS OVER AI",
+   "title": "AI SLOP IS EVERYWHERE",
    "channel": "HasanAbi",
    "published": "2026-12-05T17:43:49+00:00",
    "seconds": 2131
   },
   {
    "id": "ZQI5nZX5suc",
-   "title": "Dostoevsky's The Brothers Karamazov: A Brief Introduction",
+   "title": "The Greatest Book Ever Written | Dostoevsky's The Brothers Karamazov",
    "channel": "Unsolicited advice",
    "published": "2026-12-05T17:00:30+00:00",
    "seconds": 27917
@@ -617,13 +638,6 @@
    "seconds": 2437
   },
   {
-   "id": "zVXMs7wFpBM",
-   "title": "TH3 END",
-   "channel": "HasanAbi",
-   "published": "2026-11-26T12:00:26+00:00",
-   "seconds": 4865
-  },
-  {
    "id": "XR1HBfJURrI",
    "title": "The Jensen Situation is Insane",
    "channel": "Volksgeist",
@@ -1107,13 +1121,6 @@
    "seconds": 1256
   },
   {
-   "id": "O3PpuAAFL7I",
-   "title": "You Bullied Him as a Kid. Now He Wants You Eating Bugs | Are You OK? #29",
-   "channel": "Sam Hyde",
-   "published": "2026-11-13T17:39:17+00:00",
-   "seconds": 1454
-  },
-  {
    "id": "YxX64kog-fA",
    "title": "TALKING HUANG",
    "channel": "The Ben and Emil Show",
@@ -1392,13 +1399,6 @@
    "channel": "Christopher Lund and GBOSC",
    "published": "2026-11-02T15:19:24+00:00",
    "seconds": 1495
-  },
-  {
-   "id": "B-JQnLXw7as",
-   "title": "11/1/26 Sunday Worship",
-   "channel": "Good Samaritan",
-   "published": "2026-11-02T04:58:05+00:00",
-   "seconds": 6795
   }
  ],
  "failed": []
