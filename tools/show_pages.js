@@ -22,6 +22,7 @@ const VENUES = {
   "Kilby Court": { street: "741 S Kilby Ct", zip: "84101" },
   "Utah State Fairpark": { street: "155 N 1000 W", zip: "84116" },
   "The Urban Lounge": { street: "241 S 500 E", zip: "84102" },
+  "Metro Music Hall": { street: "615 W 100 S", zip: "84101" },
   "Fortune Sound Club": { street: "147 E Pender St", zip: "V6A 1T6" }
 };
 
