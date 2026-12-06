@@ -1,6 +1,41 @@
 {
  "videos": [
   {
+   "id": "z5eM_qNNrHM",
+   "title": "The Most Clueless Snarker Debate I've Ever Done",
+   "channel": "Destiny",
+   "published": "2026-12-06T22:00:35+00:00",
+   "seconds": 3857
+  },
+  {
+   "id": "FkzhSKwV898",
+   "title": "Your Spotify Wrappeds Are Crazy",
+   "channel": "fantano",
+   "published": "2026-12-06T20:45:50+00:00",
+   "seconds": 1245
+  },
+  {
+   "id": "B92H-joASPk",
+   "title": "Couples Binge: Two Girls Falling for the SAME Pickup Line | Nectar House S3 EP3",
+   "channel": "Cody & Ko",
+   "published": "2026-12-06T18:00:15+00:00",
+   "seconds": 4774
+  },
+  {
+   "id": "ITZboE2Sm-Q",
+   "title": "Christian Influencers Don't Know The Bible  | Belief It Or Not",
+   "channel": "Belief It Or Not",
+   "published": "2026-12-06T17:52:58+00:00",
+   "seconds": 4083
+  },
+  {
+   "id": "hLafIJ8VJt8",
+   "title": "Don Toliver is better than Drake and Kanye? \"Nitrous\" analysis",
+   "channel": "Professor Skye's Record Review",
+   "published": "2026-12-06T17:45:10+00:00",
+   "seconds": 2511
+  },
+  {
    "id": "E6WQMNoeFE8",
    "title": "Killer Mom Has No Idea The Hitman She Hired Just Turned Her In",
    "channel": "Red Tree Crime",
@@ -8,8 +43,15 @@
    "seconds": 2455
   },
   {
+   "id": "gLkYVflG-0g",
+   "title": "I Invented an Instrument That PLAYS the WIND!",
+   "channel": "Corridor Crew",
+   "published": "2026-12-06T17:00:08+00:00",
+   "seconds": 1864
+  },
+  {
    "id": "8QJcnYs2B7E",
-   "title": "The Strangely Forgotten First Words of the Moon Landings",
+   "title": "The Moon Landing Audio Almost Nobody Has Heard",
    "channel": "Hank Green",
    "published": "2026-12-06T15:37:09+00:00",
    "seconds": 1223
@@ -512,13 +554,6 @@
    "seconds": 8126
   },
   {
-   "id": "ykqpqxcy8Ig",
-   "title": "FIGHTING WITH MY UNCLE ON THANKSGIVING",
-   "channel": "HasanAbi",
-   "published": "2026-11-28T17:26:19+00:00",
-   "seconds": 6215
-  },
-  {
    "id": "P8yL0zkQ18E",
    "title": "Directors React to Bad & Great CGi #2 (ft. Brad Bird)",
    "channel": "Corridor Crew",
@@ -734,13 +769,6 @@
    "channel": "Josh Johnson",
    "published": "2026-11-25T02:00:10+00:00",
    "seconds": 2453
-  },
-  {
-   "id": "E4NDLjgPnS0",
-   "title": "Capital One adds forced arbitration to bank accounts: former CFPB Director Rohit Chopra chimes in!",
-   "channel": "Louis Rossmann",
-   "published": "2026-11-24T22:36:28+00:00",
-   "seconds": 1469
   },
   {
    "id": "3EhPXw9bdlg",
@@ -967,13 +995,6 @@
    "seconds": 4529
   },
   {
-   "id": "Djjxwwux3_4",
-   "title": "Try Not To Get Mad: The Internet\u2019s Worst Takes",
-   "channel": "Cody & Ko",
-   "published": "2026-11-19T18:00:41+00:00",
-   "seconds": 1562
-  },
-  {
    "id": "HLbAJ5OJ2p0",
    "title": "Why I Can't Talk About EU5",
    "channel": "Rosencreutz",
@@ -993,13 +1014,6 @@
    "channel": "Channel 5 with Andrew Callaghan",
    "published": "2026-11-19T16:59:23+00:00",
    "seconds": 4682
-  },
-  {
-   "id": "upnP_3BaGM4",
-   "title": "I Ranked the Worst Album Covers of the Year",
-   "channel": "fantano",
-   "published": "2026-11-19T15:30:28+00:00",
-   "seconds": 1453
   },
   {
    "id": "TYIjBWr_fNo",
@@ -1331,13 +1345,6 @@
    "seconds": 2730
   },
   {
-   "id": "95zJCLoGMmA",
-   "title": "Yes, it is.",
-   "channel": "Professor Skye's Record Review",
-   "published": "2026-11-05T17:00:08+00:00",
-   "seconds": 2568
-  },
-  {
    "id": "lMzHMYGKTYo",
    "title": "Bloodborne_20261104201835",
    "channel": "iniGlowee",
@@ -1392,13 +1399,6 @@
    "channel": "Belief It Or Not",
    "published": "2026-11-03T19:49:45+00:00",
    "seconds": 3048
-  },
-  {
-   "id": "cxjdVVVryC4",
-   "title": "The iPhone Duo Doesn\u2019t Feel Like an iPhone",
-   "channel": "Snazzy Labs",
-   "published": "2026-11-03T17:33:29+00:00",
-   "seconds": 1363
   }
  ],
  "failed": []
