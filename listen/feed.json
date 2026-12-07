@@ -1,6 +1,27 @@
 {
  "videos": [
   {
+   "id": "rMq6y613e-o",
+   "title": "6 Ways to Believe Fewer Lies",
+   "channel": "Hank Green",
+   "published": "2026-12-07T21:30:39+00:00",
+   "seconds": 1668
+  },
+  {
+   "id": "sRUAo_iQqnc",
+   "title": "Five Short Essays about Twilight Princess",
+   "channel": "Jacob Geller",
+   "published": "2026-12-07T16:05:30+00:00",
+   "seconds": 1842
+  },
+  {
+   "id": "2PURjojKybA",
+   "title": "the best movie ever made",
+   "channel": "Louis Rossmann",
+   "published": "2026-12-07T14:30:23+00:00",
+   "seconds": 6817
+  },
+  {
    "id": "9QszAYrOjkk",
    "title": "Why the best ideas always come at the worst times\u2026",
    "channel": "The Thread Theory",
@@ -23,7 +44,7 @@
   },
   {
    "id": "B92H-joASPk",
-   "title": "Couples Binge: Two Girls Falling for the SAME Pickup Line | Nectar House S3 EP3",
+   "title": "Couples Binge: Falling for the Biggest Player in the House | Nectar House S3 EP3",
    "channel": "Cody & Ko",
    "published": "2026-12-06T18:00:15+00:00",
    "seconds": 4774
@@ -626,7 +647,7 @@
   {
    "id": "tDBQMHW0a_k",
    "title": "What's Left Unsaid About Metal Gear Solid",
-   "channel": "LowercaseJai",
+   "channel": "lowercasejai",
    "published": "2026-11-27T18:00:02+00:00",
    "seconds": 15140
   },
@@ -750,13 +771,6 @@
    "seconds": 2674
   },
   {
-   "id": "eudLIcVCtjo",
-   "title": "Two Courts Block Trump Arch",
-   "channel": "LegalEagle",
-   "published": "2026-11-25T17:34:09+00:00",
-   "seconds": 1600
-  },
-  {
    "id": "XPlyWWuaOIY",
    "title": "Trees are Smaller Than You Think",
    "channel": "Hank Green",
@@ -814,7 +828,7 @@
   },
   {
    "id": "of60wacXiTQ",
-   "title": "Old trams waste power on purpose. Here's why (*this is mostly an excuse for a tram driving contest)",
+   "title": "How hard can it be to drive a tram?",
    "channel": "Tom Scott",
    "published": "2026-11-23T16:00:11+00:00",
    "seconds": 1631
@@ -1087,7 +1101,7 @@
   },
   {
    "id": "sdORrH7d2ug",
-   "title": "The chances of being surprised by a giant are low, but not zero.",
+   "title": "The giants of England are more real than I thought",
    "channel": "Tom Scott",
    "published": "2026-11-16T16:00:24+00:00",
    "seconds": 1329
@@ -1385,20 +1399,6 @@
    "channel": "The Thread Theory",
    "published": "2026-11-04T17:16:14+00:00",
    "seconds": 1233
-  },
-  {
-   "id": "pSrpjoAcjIY",
-   "title": "The Black Market Organ Trade - A Dark (& Profitable) Human Cadaver Industry",
-   "channel": "Wendigang",
-   "published": "2026-11-04T17:00:19+00:00",
-   "seconds": 3380
-  },
-  {
-   "id": "GdlTU3tx2u0",
-   "title": "paul allen's niche deep house mix",
-   "channel": "Denz1000",
-   "published": "2026-11-04T13:00:02+00:00",
-   "seconds": 2803
   }
  ],
  "failed": []
