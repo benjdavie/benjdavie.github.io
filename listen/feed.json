@@ -1,18 +1,74 @@
 {
  "videos": [
   {
-   "id": "ICdkKxiNrcM",
-   "title": "Accusations END UP With INSANE LEAKED DMS",
+   "id": "IAH8ZlQR0pQ",
+   "title": "CHUCK SCHUMER RETIRES...",
+   "channel": "HasanAbi",
+   "published": "2026-12-08T18:56:23+00:00",
+   "seconds": 1368
+  },
+  {
+   "id": "q-Sygvti840",
+   "title": "12-6-26 Allowing Christ to prepare us for his coming.",
+   "channel": "Good Samaritan",
+   "published": "2026-12-08T18:50:34+00:00",
+   "seconds": 1842
+  },
+  {
+   "id": "QsvSG2g00os",
+   "title": "Dating Apps Have Somehow Gotten WORSE",
+   "channel": "Cody & Ko",
+   "published": "2026-12-08T18:00:43+00:00",
+   "seconds": 1997
+  },
+  {
+   "id": "YyzAWpEHD-s",
+   "title": "New Congress v. SCOTUS",
+   "channel": "LegalEagle",
+   "published": "2026-12-08T17:11:57+00:00",
+   "seconds": 1508
+  },
+  {
+   "id": "6yzPO1_7-1Q",
+   "title": "2Hollis & Racism (systemic)",
+   "channel": "Professor Skye's Record Review",
+   "published": "2026-12-08T17:00:09+00:00",
+   "seconds": 2659
+  },
+  {
+   "id": "ClFs5VD4mUM",
+   "title": "The Most Psychotic Thing I've Ever Watched",
    "channel": "Destiny",
-   "published": "2026-12-08T02:00:19+00:00",
-   "seconds": 14801
+   "published": "2026-12-08T17:00:08+00:00",
+   "seconds": 9477
+  },
+  {
+   "id": "5DC6c0otASk",
+   "title": "My Thoughts The Murder Of Jacky Liang By 3 Teens",
+   "channel": "HasanAbi",
+   "published": "2026-12-08T13:00:06+00:00",
+   "seconds": 4033
   },
   {
    "id": "1ygw_-9VoBY",
    "title": "WOMEN PART 2",
    "channel": "Jack Saint",
-   "published": "2026-12-07T23:13:22+00:00",
+   "published": "2026-12-08T12:41:53+00:00",
    "seconds": 5034
+  },
+  {
+   "id": "wkOmciLtUpE",
+   "title": "Who Shot MJ? | Full Episode",
+   "channel": "48 Hours",
+   "published": "2026-12-08T12:00:29+00:00",
+   "seconds": 2512
+  },
+  {
+   "id": "ICdkKxiNrcM",
+   "title": "Accusations END UP With INSANE LEAKED DMS",
+   "channel": "Destiny",
+   "published": "2026-12-08T02:00:19+00:00",
+   "seconds": 14801
   },
   {
    "id": "rMq6y613e-o",
@@ -58,7 +114,7 @@
   },
   {
    "id": "B92H-joASPk",
-   "title": "Couples Binge: Falling for the Biggest Player in the House | Nectar House S3 EP3",
+   "title": "Couples Binge: The Infamous Nectar House Talent Show | Nectar House S3 EP3",
    "channel": "Cody & Ko",
    "published": "2026-12-06T18:00:15+00:00",
    "seconds": 4774
@@ -449,13 +505,6 @@
    "seconds": 7484
   },
   {
-   "id": "ZXFjg8QoArQ",
-   "title": "The Right Wing Secures Spain",
-   "channel": "HasanAbi",
-   "published": "2026-12-01T17:00:20+00:00",
-   "seconds": 2290
-  },
-  {
    "id": "5u70hUHwJu8",
    "title": "The Conway the Machine vs Westside Gunn FIGHT (In art) \"Otis\" analysis",
    "channel": "Professor Skye's Record Review",
@@ -489,13 +538,6 @@
    "channel": "NationSquid",
    "published": "2026-12-01T07:41:33+00:00",
    "seconds": 1302
-  },
-  {
-   "id": "Zftmk_6jOzQ",
-   "title": "Whatever You See",
-   "channel": "Destiny",
-   "published": "2026-12-01T06:05:29+00:00",
-   "seconds": 8850
   },
   {
    "id": "xtBtTDcPuRk",
@@ -610,13 +652,6 @@
    "seconds": 7562
   },
   {
-   "id": "fy4fi6ndqkk",
-   "title": "The Mansion Above Dale Hollow Lake | Post Mortem",
-   "channel": "48 Hours",
-   "published": "2026-11-28T14:00:14+00:00",
-   "seconds": 1545
-  },
-  {
    "id": "h3-XE3DvYBs",
    "title": "Could 30 Neanderthals Kill Every Dinosaur?",
    "channel": "Fossil",
@@ -692,13 +727,6 @@
    "channel": "Snazzy Labs",
    "published": "2026-11-27T15:00:14+00:00",
    "seconds": 1539
-  },
-  {
-   "id": "sA5vAN9h-PA",
-   "title": "Restless Ghosts: One Case, A Century of Doubt | Case by Case | \"48 Hours\" Podcast",
-   "channel": "48 Hours",
-   "published": "2026-11-27T14:04:35+00:00",
-   "seconds": 2348
   },
   {
    "id": "y_O-Fx4BexI",
@@ -939,13 +967,6 @@
    "seconds": 1430
   },
   {
-   "id": "XUa75twaKW4",
-   "title": "WHAT THE F**K IS INDIE ROCK",
-   "channel": "fantano",
-   "published": "2026-11-21T01:11:47+00:00",
-   "seconds": 4269
-  },
-  {
    "id": "a1_9jdSHw-c",
    "title": "Why Evangelicals Side With Estranged Parents  | Belief It Or Not",
    "channel": "Belief It Or Not",
@@ -972,13 +993,6 @@
    "channel": "Sam Hyde",
    "published": "2026-11-20T19:17:40+00:00",
    "seconds": 1437
-  },
-  {
-   "id": "7KUA9HoZPCg",
-   "title": "How NOT To Run a TikTok Business",
-   "channel": "Cody & Ko",
-   "published": "2026-11-20T18:02:00+00:00",
-   "seconds": 1407
   },
   {
    "id": "wQH9R9ordMY",
@@ -1317,13 +1331,6 @@
    "seconds": 3281
   },
   {
-   "id": "Q25iEIQ9eUk",
-   "title": "Why is \"Ya Hit\" so WEIRD??? Song Analysis Future ft. Drake, Travis Scott, Loe Shimmy & Sexyy Redd",
-   "channel": "Professor Skye's Record Review",
-   "published": "2026-11-07T18:00:10+00:00",
-   "seconds": 1688
-  },
-  {
    "id": "IvhomLFBPn8",
    "title": "The Underground Railroad Is Literally Underground",
    "channel": "Mr. Beat",
@@ -1392,13 +1399,6 @@
    "channel": "Good Samaritan",
    "published": "2026-11-04T23:07:14+00:00",
    "seconds": 2027
-  },
-  {
-   "id": "aYGdGRobCUg",
-   "title": "500k subscribers later...",
-   "channel": "MARTIN",
-   "published": "2026-11-04T22:00:18+00:00",
-   "seconds": 1359
   }
  ],
  "failed": []
