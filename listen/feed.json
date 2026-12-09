@@ -1,6 +1,62 @@
 {
  "videos": [
   {
+   "id": "29GZZvf9LGY",
+   "title": "Dan Reads The News - 12/9/2026",
+   "channel": "Daniel Hentschel",
+   "published": "2026-12-09T21:08:14+00:00",
+   "seconds": 2076
+  },
+  {
+   "id": "mfA_MOM94RU",
+   "title": "The Perfect Space Telescope Doesn't Exi...",
+   "channel": "Hank Green",
+   "published": "2026-12-09T21:01:16+00:00",
+   "seconds": 2228
+  },
+  {
+   "id": "KRgTHKU1c24",
+   "title": "comehelpglo: His First Interview, Quitting Music Right Before Onsra Blew Up, & Battling Addiction",
+   "channel": "Lyrical Lemonade TV",
+   "published": "2026-12-09T19:58:42+00:00",
+   "seconds": 1491
+  },
+  {
+   "id": "HoKH2wYeqKk",
+   "title": "MKULTRA 2 - The Many Secret Experiments & CIA Cover-ups",
+   "channel": "Wendigang",
+   "published": "2026-12-09T17:30:23+00:00",
+   "seconds": 4095
+  },
+  {
+   "id": "Rum6Y-N7lX8",
+   "title": "12-08-26 University Choir Winter Concert LGCH 1930",
+   "channel": "LIVE@LIBBY",
+   "published": "2026-12-09T16:07:49+00:00",
+   "seconds": 5793
+  },
+  {
+   "id": "03PJMQ5b2PE",
+   "title": "The Insane Story of the Tokyo Diamond Heist",
+   "channel": "fern",
+   "published": "2026-12-09T15:00:34+00:00",
+   "seconds": 1285
+  },
+  {
+   "id": "BLoHPMFv2Ic",
+   "title": "AOC Isn't Running For President.",
+   "channel": "HasanAbi",
+   "published": "2026-12-09T12:00:15+00:00",
+   "seconds": 3951
+  },
+  {
+   "id": "FAkysQx4p8A",
+   "title": "Addressing My Controversies",
+   "channel": "Destiny",
+   "published": "2026-12-09T11:30:21+00:00",
+   "seconds": 3607
+  },
+  {
    "id": "cA3488PZ5xk",
    "title": "Reading AmITheAsshole Posts That Have The Word \"Stapler\"",
    "channel": "Daniel Hentschel",
@@ -13,13 +69,6 @@
    "channel": "Josh Johnson",
    "published": "2026-12-09T02:00:06+00:00",
    "seconds": 3373
-  },
-  {
-   "id": "Rum6Y-N7lX8",
-   "title": "12-08-26 University Choir Winter Concert LGCH 1930",
-   "channel": "LIVE@LIBBY",
-   "published": "2026-12-09T01:27:17+00:00",
-   "seconds": 5793
   },
   {
    "id": "LIvpDwujqQk",
@@ -163,7 +212,7 @@
   },
   {
    "id": "B92H-joASPk",
-   "title": "Couples Binge: The Infamous Nectar House Talent Show | Nectar House S3 EP3",
+   "title": "10 Singles Risking Their Aura at a Talent Show | Nectar House S3 EP3",
    "channel": "Cody & Ko",
    "published": "2026-12-06T18:00:15+00:00",
    "seconds": 4774
@@ -428,13 +477,6 @@
    "seconds": 2049
   },
   {
-   "id": "PeUYwtrb0yU",
-   "title": "THE BLUE WAVE IS OVER",
-   "channel": "HasanAbi",
-   "published": "2026-12-03T00:30:38+00:00",
-   "seconds": 3012
-  },
-  {
    "id": "N20Kk0y4o2A",
    "title": "Apparently My Small Business Is a Ponzi Scheme",
    "channel": "Daniel Hentschel",
@@ -468,13 +510,6 @@
    "channel": "Hank Green",
    "published": "2026-12-02T14:32:20+00:00",
    "seconds": 1358
-  },
-  {
-   "id": "uvPgfoL7g_0",
-   "title": "Canadians Debate Islam & It Gets Deranged",
-   "channel": "Destiny",
-   "published": "2026-12-02T11:00:08+00:00",
-   "seconds": 5871
   },
   {
    "id": "Xupf1Ry7eMo",
@@ -685,13 +720,6 @@
    "channel": "NationSquid",
    "published": "2026-11-28T17:00:28+00:00",
    "seconds": 1234
-  },
-  {
-   "id": "ScZVnA8W5us",
-   "title": "Death & Deception | \u201c48 Hours\" Full Episodes",
-   "channel": "48 Hours",
-   "published": "2026-11-28T17:00:11+00:00",
-   "seconds": 7562
   },
   {
    "id": "h3-XE3DvYBs",
@@ -905,7 +933,7 @@
   },
   {
    "id": "of60wacXiTQ",
-   "title": "How hard can it be to drive a tram?",
+   "title": "Old trams waste power on purpose. Here's why (*this is mostly an excuse for a tram driving contest)",
    "channel": "Tom Scott",
    "published": "2026-11-23T16:00:11+00:00",
    "seconds": 1631
@@ -1371,34 +1399,6 @@
    "channel": "Red Tree Crime",
    "published": "2026-11-08T19:37:33+00:00",
    "seconds": 3281
-  },
-  {
-   "id": "IvhomLFBPn8",
-   "title": "The Underground Railroad Is Literally Underground",
-   "channel": "Mr. Beat",
-   "published": "2026-11-07T17:09:47+00:00",
-   "seconds": 1920
-  },
-  {
-   "id": "XREyeKhRrU4",
-   "title": "4 Holiday Sides | Frijoles Charros, Au Gratin Potatoes, Mac & Cheese & Ensalada de Coditos",
-   "channel": "Villa Cocina",
-   "published": "2026-11-07T15:00:25+00:00",
-   "seconds": 1661
-  },
-  {
-   "id": "xvM3uFRkbq0",
-   "title": "Welles Live in Dublin",
-   "channel": "Jesse Welles",
-   "published": "2026-11-06T15:58:19+00:00",
-   "seconds": 6726
-  },
-  {
-   "id": "Xbbsuk7gtzo",
-   "title": "\ud83d\udd34RALLY HOUSE & OTHER JAMS",
-   "channel": "Denz1000",
-   "published": "2026-11-06T13:20:55+00:00",
-   "seconds": 6666
   }
  ],
  "failed": []
