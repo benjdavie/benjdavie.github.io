@@ -1,6 +1,76 @@
 {
  "videos": [
   {
+   "id": "kLLBTEfimIk",
+   "title": "Isn't there somebody you forgot to ask?",
+   "channel": "Jack Saint",
+   "published": "2026-12-11T00:36:34+00:00",
+   "seconds": 8487
+  },
+  {
+   "id": "olQycfl4osM",
+   "title": "BUT WAIT, THERE'S MORE! Fighting the DMCA for 24 hours across the country PART 3",
+   "channel": "Louis Rossmann",
+   "published": "2026-12-11T00:29:20+00:00",
+   "seconds": 26382
+  },
+  {
+   "id": "TcdzjpsMqXM",
+   "title": "MORE Fighting the DMCA for 24 hours across the country PART 2",
+   "channel": "Louis Rossmann",
+   "published": "2026-12-11T00:28:38+00:00",
+   "seconds": 28204
+  },
+  {
+   "id": "90qJZxcg2M0",
+   "title": "Fighting the DMCA for 24 hours across the country PART 1",
+   "channel": "Louis Rossmann",
+   "published": "2026-12-11T00:23:55+00:00",
+   "seconds": 28722
+  },
+  {
+   "id": "zl-gLnqRsrA",
+   "title": "I Exposed The Ai Takeover. They Tried To Destroy Me.",
+   "channel": "Moon",
+   "published": "2026-12-11T00:04:44+00:00",
+   "seconds": 2386
+  },
+  {
+   "id": "bbSBADc47Ds",
+   "title": "Carnival Rides with Nick Cheo, Interviewing Nardwuar and the Ferris Wheel with Emwell & 42Ceo",
+   "channel": "Lyrical Lemonade TV",
+   "published": "2026-12-10T20:57:04+00:00",
+   "seconds": 1414
+  },
+  {
+   "id": "-7kpFfjt0kQ",
+   "title": "The Billionaire who sued everyone (and then got murdered)",
+   "channel": "The Ben and Emil Show",
+   "published": "2026-12-10T19:00:36+00:00",
+   "seconds": 4173
+  },
+  {
+   "id": "ekWzUZrmHsE",
+   "title": "Watching People Get Caught in 4K",
+   "channel": "Cody & Ko",
+   "published": "2026-12-10T18:00:06+00:00",
+   "seconds": 1708
+  },
+  {
+   "id": "MMhrxb2EMoA",
+   "title": "Huang Testimony Gave Me Lawyer-Nightmares",
+   "channel": "LegalEagle",
+   "published": "2026-12-10T16:56:57+00:00",
+   "seconds": 2196
+  },
+  {
+   "id": "mc5EosiIKOI",
+   "title": "A Daughter, a Mortgage and Two Murders | Full Episode",
+   "channel": "48 Hours",
+   "published": "2026-12-10T12:00:19+00:00",
+   "seconds": 2465
+  },
+  {
    "id": "29GZZvf9LGY",
    "title": "Dan Reads The News - 12/9/2026",
    "channel": "Daniel Hentschel",
@@ -30,7 +100,7 @@
   },
   {
    "id": "03PJMQ5b2PE",
-   "title": "The Insane Story of the Tokyo Diamond Heist",
+   "title": "The Jewel Thieves Who Outsmarted the World",
    "channel": "fern",
    "published": "2026-12-09T15:00:34+00:00",
    "seconds": 1285
@@ -366,7 +436,7 @@
   },
   {
    "id": "lVteMVdmbwM",
-   "title": "\"I Found Something in the Woods\" | Night Caller #02",
+   "title": "\"I Found Something in the Woods\"",
    "channel": "Sam Hyde",
    "published": "2026-12-04T16:25:43+00:00",
    "seconds": 2055
@@ -475,13 +545,6 @@
    "channel": "Daniel Hentschel",
    "published": "2026-12-02T23:15:02+00:00",
    "seconds": 3248
-  },
-  {
-   "id": "vM60Foa5Fgc",
-   "title": "INSANE SEETHE",
-   "channel": "Destiny",
-   "published": "2026-12-02T23:00:14+00:00",
-   "seconds": 4042
   },
   {
    "id": "qhYhCFDHjsM",
@@ -737,7 +800,7 @@
   },
   {
    "id": "x9St29cKZxA",
-   "title": "Good Evening, Again | Night Caller #1",
+   "title": "Good Evening, Again.",
    "channel": "Sam Hyde",
    "published": "2026-11-27T18:31:10+00:00",
    "seconds": 2426
@@ -755,13 +818,6 @@
    "channel": "lowercasejai",
    "published": "2026-11-27T18:00:02+00:00",
    "seconds": 15140
-  },
-  {
-   "id": "HdE9xc8QrdE",
-   "title": "Coyote v.s. ACME is Incredible",
-   "channel": "LegalEagle",
-   "published": "2026-11-27T16:57:37+00:00",
-   "seconds": 3030
   },
   {
    "id": "HWIdMsDEkBk",
@@ -1007,13 +1063,6 @@
    "channel": "Pinely",
    "published": "2026-11-21T19:00:07+00:00",
    "seconds": 1870
-  },
-  {
-   "id": "Q0K2-_H3w8U",
-   "title": "Couples Binge: Our Favorite Dating Show Is BACK",
-   "channel": "Cody & Ko",
-   "published": "2026-11-21T18:00:39+00:00",
-   "seconds": 5256
   },
   {
    "id": "VtBn3QoX3o4",
@@ -1350,55 +1399,6 @@
    "channel": "Tom Scott",
    "published": "2026-11-09T16:00:27+00:00",
    "seconds": 1585
-  },
-  {
-   "id": "Goftc1PATnY",
-   "title": "7 Ways the US Midterms Changed America",
-   "channel": "Harper O'Connor",
-   "published": "2026-11-09T15:00:34+00:00",
-   "seconds": 1762
-  },
-  {
-   "id": "dkemDw_Y7JM",
-   "title": "11/8/26 Sunday Worship",
-   "channel": "Good Samaritan",
-   "published": "2026-11-09T04:30:47+00:00",
-   "seconds": 5723
-  },
-  {
-   "id": "PK-jF3PiiY0",
-   "title": "\"The Final Verdict\" was SEXIST slop - Calling out DJ Akademiks and Adam22",
-   "channel": "Professor Skye's Record Review",
-   "published": "2026-11-08T22:00:10+00:00",
-   "seconds": 2002
-  },
-  {
-   "id": "015vFO5SbPs",
-   "title": "SWEET LITTLE SUNDAY STREAM",
-   "channel": "Marc Rebillet",
-   "published": "2026-11-08T20:35:10+00:00",
-   "seconds": 7734
-  },
-  {
-   "id": "8_znqcImCxM",
-   "title": "Killer Couple Realizes They're Going To Prison Forever",
-   "channel": "Red Tree Crime",
-   "published": "2026-11-08T19:37:33+00:00",
-   "seconds": 3281
-  },
-  {
-   "id": "IvhomLFBPn8",
-   "title": "The Underground Railroad Is Literally Underground",
-   "channel": "Mr. Beat",
-   "published": "2026-11-07T17:09:47+00:00",
-   "seconds": 1920
-  },
-  {
-   "id": "XREyeKhRrU4",
-   "title": "4 Holiday Sides | Frijoles Charros, Au Gratin Potatoes, Mac & Cheese & Ensalada de Coditos",
-   "channel": "Villa Cocina",
-   "published": "2026-11-07T15:00:25+00:00",
-   "seconds": 1661
   }
  ],
  "failed": []
