@@ -2,34 +2,39 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ecstasy of Flight — Ben Davie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@500;700;900&family=Space+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a zine you scroll, loud and handmade
    IDEA: the melting wings are the table of contents; each word in them is a required deliverable
    PICTURE: the wings, full width, melting; every section below is one deliverable
-   COLOUR and TYPE: paper, ink, neon #e4ff2e, red #ee3428, blue #2458ff; Inter Black, Instrument Serif, Plex Mono
+   COLOUR and TYPE: paper, ink, neon #e4ff2e, red #ee3428, blue #2458ff; Neue Haas Grotesk, Plex Mono
    LAYOUT: hero wings, sticky section strip, numbered sections stacked, photo and quote cards in columns */
-:root{color-scheme:light;--paper:#f4f3ef;--ink:#101010;--neon:#e4ff2e;--red:#ee3428;--blue:#2458ff;--orange:#ff681c;--grey:#6b6a64}
+:root{color-scheme:light;--haas:"Neue Haas Grotesk Display Pro","Neue Haas Grotesk Text Pro","NHaasGroteskDSPro","Helvetica Neue",Helvetica,Arial,sans-serif;--paper:#f4f3ef;--ink:#101010;--neon:#e4ff2e;--red:#ee3428;--blue:#2458ff;--orange:#ff681c;--grey:#6b6a64}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--haas);overflow-x:clip}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-.letter{max-width:66ch;font:400 clamp(17px,1.35vw,20px)/1.55 Inter,sans-serif}.letter p{margin:0 0 1em}
+.letter{max-width:66ch;font:400 clamp(17px,1.35vw,20px)/1.55 var(--haas)}.letter p{margin:0 0 1em}
 </style></head><body>
 <style>
-.hero{background:#fff;padding:clamp(20px,3vw,40px) 2vw 28px;display:flex;flex-direction:column;align-items:center}
+.hero{background:#fff;min-height:100vh;min-height:100svh;padding:clamp(16px,3vw,32px) 2vw 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.hero .hint{opacity:0;animation:fadein 3s ease 1.5s forwards;font:500 13px var(--haas);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin:18px 0 0}
+.down{position:absolute;bottom:18px;left:50%;translate:-50% 0;color:var(--ink);opacity:0;animation:fadein 3s ease 4.5s forwards,bob 2.4s ease-in-out 7.5s infinite;padding:8px}
+.down:focus-visible{outline:2px solid var(--blue);border-radius:4px}
+@keyframes fadein{to{opacity:1}}@keyframes bob{50%{transform:translateY(6px)}}
+.intro{background:#fff;padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(40px,6vw,72px);display:flex;flex-direction:column;align-items:center;text-align:center;border-top:1px solid #e6e5e0}
 .hero pre{margin:0;font-family:"Space Mono",Menlo,monospace;line-height:1.18;white-space:pre;text-align:center;width:100%;overflow:hidden}
 .hero .f{color:#b9bcc3}.hero .m{color:#d6d8dd}
 .hero a.k,.hero a.t{text-decoration:none;color:#000;border-radius:2px}
 .hero a.t{color:#e10600}
 .hero a.k:hover,.hero a.t:hover,.hero a:focus-visible{background:var(--neon);outline:none}
-.hero h1{margin:18px 0 4px;font:400 clamp(44px,8vw,104px)/.9 "Instrument Serif",serif;letter-spacing:-.01em;text-align:center}
-.hero h1 i{color:var(--red)}
-.hero .sub{font:500 13px/1.5 "IBM Plex Mono",monospace;color:var(--grey);text-align:center;margin:6px 0 0}
-.hero .q{max-width:30ch;text-align:center;font:italic 400 clamp(22px,2.6vw,30px)/1.15 "Instrument Serif",serif;color:var(--red);margin:18px 0}
+.intro h1{margin:18px 0 4px;font:400 clamp(44px,8vw,104px)/.9 var(--haas);letter-spacing:-.01em;text-align:center}
+.intro h1 i{color:var(--red)}
+.intro .sub{font:500 13px/1.5 "IBM Plex Mono",monospace;color:var(--grey);text-align:center;margin:6px 0 0}
+.intro .q{max-width:30ch;text-align:center;font:italic 400 clamp(22px,2.6vw,30px)/1.15 var(--haas);color:var(--red);margin:18px 0}
 .hint{font:500 12px "IBM Plex Mono",monospace;color:var(--grey);margin:4px 0 16px;text-align:center}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:700 16px Inter,sans-serif;border:2px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:700 16px var(--haas);border:2px solid var(--ink)}
 .btn:hover{background:var(--neon);color:var(--ink)}
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .btn.off{background:transparent;color:var(--grey);border-color:#c9c8c1;pointer-events:none}
@@ -41,18 +46,21 @@ a{color:inherit}
 </style>
 <header class="hero" id="top">
  <pre id="wings" aria-label="Melting ASCII wings. The words in them link to each part of the project."></pre>
- <p class="hint">tap a word in the wings to jump to that part of the project</p>
+ <p class="hint">tap a word</p>
+ <a class="down" href="#intro" aria-label="Scroll down to the project"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
+<div class="intro" id="intro">
  <h1>Ecstasy <i>of</i> Flight</h1>
  <p class="sub">Ben Davie · Multi-Disciplinary Design · Senior Studio 4510 · Prof. Milad Mozari · University of Utah · Fall 2026</p>
  <p class="q">Could spontaneous musical collaboration be a catalyst for meaningful first impressions?</p>
  <a class="btn" id="dl" href="Ben_Davie_Zine.pdf" download>↓ Download the zine (PDF, 163 pages)</a>
-</header>
+</div>
 <nav class="strip" id="strip" aria-label="Sections"></nav>
 <style>
 section{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 .sh{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:end;max-width:1240px;margin:0 auto 28px}
-.sh .n{font:900 clamp(64px,10vw,130px)/.8 Inter,sans-serif;letter-spacing:-.06em}
-.sh h2{margin:0;font:900 clamp(32px,5vw,58px)/.92 Inter,sans-serif;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.sh .n{font:900 clamp(64px,10vw,130px)/.8 var(--haas);letter-spacing:-.06em}
+.sh h2{margin:0;font:900 clamp(32px,5vw,58px)/.92 var(--haas);letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
 .sh .req{grid-column:2;font:500 13px/1.45 "IBM Plex Mono",monospace;margin:6px 0 0;max-width:62ch}
 section.neon{background:var(--neon)}section.blue{background:var(--blue);color:#fff}section.ink{background:var(--ink);color:var(--paper)}section.paper{background:var(--paper)}section.white{background:#fff}
 .body{max-width:1240px;margin:0 auto}
@@ -65,14 +73,14 @@ section.neon{background:var(--neon)}section.blue{background:var(--blue);color:#f
 .card .cap{font:500 12.5px/1.45 "IBM Plex Mono",monospace;padding:10px 12px;display:flex;gap:10px}
 .card .cap b{font-weight:500;color:var(--grey);white-space:nowrap}
 .card.q .qt{background:var(--neon);color:var(--red);padding:18px 18px 20px}
-.card.q blockquote{margin:0;font:400 clamp(22px,2.2vw,28px)/1.06 "Instrument Serif",serif}
-.card.q cite{display:block;margin-top:10px;font:italic 400 18px/1.2 "Instrument Serif",serif}
+.card.q blockquote{margin:0;font:400 clamp(22px,2.2vw,28px)/1.06 var(--haas)}
+.card.q cite{display:block;margin-top:10px;font:italic 400 18px/1.2 var(--haas)}
 section.neon .card.q .qt{background:var(--red);color:#fff}
 .slot{border:2px dashed currentColor;border-radius:6px;padding:20px;font:500 14px/1.5 "IBM Plex Mono",monospace;opacity:.8;max-width:70ch;margin:0 0 18px}
-.lead{font:400 clamp(24px,2.6vw,34px)/1.15 "Instrument Serif",serif;max-width:34ch;margin:0 0 22px}
+.lead{font:400 clamp(24px,2.6vw,34px)/1.15 var(--haas);max-width:34ch;margin:0 0 22px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .three div{border-top:3px solid currentColor;padding-top:10px}
-.three b{display:block;font:900 clamp(26px,3.4vw,44px)/1 Inter,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.three b{display:block;font:900 clamp(26px,3.4vw,44px)/1 var(--haas);letter-spacing:-.03em;text-transform:uppercase}
 .three span{font:500 14px/1.5 "IBM Plex Mono",monospace}
 .three .blank b{color:var(--red)}
 @media(max-width:700px){.three{grid-template-columns:1fr}}
@@ -81,11 +89,11 @@ ol.refs li{margin-bottom:10px}
 ol.refs a{color:var(--blue);text-underline-offset:3px}
 section.blue ol.refs a,section.ink ol.refs a{color:var(--neon)}
 ol.refs li.new{opacity:.55}
-ol.qs{margin:0;padding-left:1.2em;font:400 clamp(22px,2.4vw,30px)/1.18 "Instrument Serif",serif;max-width:40ch}
+ol.qs{margin:0;padding-left:1.2em;font:400 clamp(22px,2.4vw,30px)/1.18 var(--haas);max-width:40ch}
 ol.qs li{margin-bottom:8px}
 h3.sub{font:700 14px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;margin:28px 0 14px}
 
-.stmt{font:400 clamp(21px,2.1vw,27px)/1.32 "Instrument Serif",serif;max-width:52ch;margin:0 0 30px}
+.stmt{font:400 clamp(21px,2.1vw,27px)/1.32 var(--haas);max-width:52ch;margin:0 0 30px}
 .pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-bottom:10px}
 @media(max-width:500px){.pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .zp{all:unset;cursor:zoom-in;display:block;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:transform .15s}
@@ -95,7 +103,7 @@ h3.sub{font:700 14px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transfo
 #lb{position:fixed;inset:0;z-index:20;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center}
 #lb.on{display:flex}
 #lb img{max-width:min(92vw,900px);max-height:88vh;width:auto;height:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-#lb button{position:absolute;background:none;border:0;color:#fff;font:400 44px Inter;cursor:pointer;width:64px;height:64px}
+#lb button{position:absolute;background:none;border:0;color:#fff;font:400 44px var(--haas);cursor:pointer;width:64px;height:64px}
 #lb .x{top:8px;right:10px;font-size:34px}#lb .pv{left:6px}#lb .nx{right:6px}
 #lb p{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#aaa;font:500 13px "IBM Plex Mono",monospace;margin:0}
 footer{background:var(--ink);color:#bbb;padding:40px max(5vw,16px);font:500 13px/1.6 "IBM Plex Mono",monospace}
@@ -152,7 +160,7 @@ const MELT=24000,HOLD=3000,GROW=2500,CYC=MELT+HOLD+GROW;
 let fi=0,clock=0,lastT=0,lastS=0,mPrev=0,parts=[],playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true;
 const meltAt=c=>c<MELT?Math.pow(c/MELT,1.15):c<MELT+HOLD?1:1-(c-MELT-HOLD)/GROW;
 const pre=document.getElementById('wings');
-function fit(){pre.style.fontSize=Math.min(14,pre.clientWidth/(COLS*0.6),innerHeight*.75/(TOT*1.18))+'px'}
+function fit(){pre.style.fontSize=Math.min(16,pre.clientWidth/(COLS*0.6),innerHeight*.78/(TOT*1.18))+'px'}
 function draw(m,spawn){const fr=FR[fi],g=[];
  for(let y=0;y<TOT;y++){const row=[];for(let x=0;x<COLS;x++){let ch=' ';
   if(y<ROWS){const k=fr[y][x];if(k!==' '){const t=thr[y][x];if(t>m)ch=k;else if(spawn&&t>mPrev)parts.push({x,y,ch:k,age:0,v:.15+hash(x,y)*.25})}}
