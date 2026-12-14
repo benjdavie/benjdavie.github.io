@@ -161,10 +161,11 @@ let sx=null;bk.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passi
 const bookIn=()=>{const r=document.getElementById('book').getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>innerHeight*.4};
 addEventListener('keydown',e=>{if(!bookIn())return;if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 const unitFor=id=>{const fp=POS.get(String(SECT[id]))||1;return one?fp:FLAT[fp-1][1]};
-function goSection(id){document.getElementById('book').scrollIntoView({behavior:'smooth'});try{history.replaceState(null,'','#'+id)}catch(_){}setTimeout(()=>go(unitFor(id)),650)}
+function goSection(id){document.getElementById('book').scrollIntoView({behavior:'smooth'});setTimeout(()=>go(unitFor(id)),650)}
 addEventListener('resize',()=>{const want=innerWidth<760||innerWidth<innerHeight*0.95;if(want!==one)setMode()});
 setMode();
-if(location.hash&&SECT[location.hash.slice(1)]){const id=location.hash.slice(1);addEventListener('load',()=>{document.getElementById('book').scrollIntoView();setTimeout(()=>go(unitFor(id)),400)})}
+try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(_){}
+const toTop=()=>scrollTo(0,0);toTop();addEventListener('load',toTop);addEventListener('pageshow',toTop);
 fetch('Ben_Davie_Zine.pdf',{method:'HEAD'}).catch(()=>document.getElementById('dl').remove());
 }
 
