@@ -38,7 +38,9 @@ a{color:inherit}
 .pg{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.18);cursor:pointer}
 .pg.l{left:0}.pg.r{right:0}.bk.one .pg.l{display:none}
 .pg.empty{background:transparent;box-shadow:none;cursor:default}
-.pg img,.leaf img{width:100%;height:100%;display:block;object-fit:cover;background:#fff}
+.pg img,.leaf img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:#fff}
+.pg img.hi{opacity:0;transition:opacity .3s}.pg img.hi.on{opacity:1}
+.pg,.leaf>div{background:#f1f0ec}
 .pg.l::after,.leaf .back::after{content:"";position:absolute;inset:0 0 0 auto;width:18px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.14));pointer-events:none}
 .pg.r::before,.leaf .front::before{content:"";position:absolute;inset:0 auto 0 0;width:18px;background:linear-gradient(270deg,transparent,rgba(0,0,0,.12));pointer-events:none;z-index:1}
 .bk.one .pg.r::before,.bk.one .leaf .front::before{display:none}
@@ -137,12 +139,13 @@ const FLAT=[],POS=new Map();U.forEach((u,k)=>u.forEach(t=>{if(t!==null&&t!=='x')
 const N=FLAT.length;
 const SECT={zine:1,position:2,'three-e':'c2','flash-cards':'c1',bibliography:'b10','systems-drawing':13,'design-study':20,'proof-of-concept':23,midterm:28,prototypes:75,final:106,board:146,spring:164};
 const bk=document.getElementById('bk'),pl=document.getElementById('pl'),pr=document.getElementById('pr'),leaf=document.getElementById('leaf'),lf=leaf.querySelector('.front'),lbk=leaf.querySelector('.back'),where=document.getElementById('where'),bPrev=document.getElementById('prev'),bNext=document.getElementById('next');
-const src=t=>typeof t==='number'?'img/p'+String(t).padStart(3,'0')+'.jpg':(t&&t[0]==='b'?'img/b'+t.slice(1).padStart(3,'0')+'.jpg':'');
+const src=(t,lo)=>{const d=lo?'img/lo/':'img/';return typeof t==='number'?d+'p'+String(t).padStart(3,'0')+'.jpg':(t&&t[0]==='b'?d+'b'+t.slice(1).padStart(3,'0')+'.jpg':'')};
+let HI=true;
 const fill=(el,t,lab)=>{if(t===null||t===undefined){el.innerHTML='';el.classList.add('empty');return}el.classList.remove('empty');
  if(t==='x'){el.innerHTML='<div class="cp blank"></div>';return}
  if(t==='toc'){el.innerHTML=tocHTML(lab);return}
  if(typeof t==='string'&&t[0]==='c'){el.innerHTML='<div class="csp '+CHP[t.slice(0,2)][4]+'"></div>';return}
- el.innerHTML='<img src="'+src(t)+'" alt="Zine page" draggable="false">'+(lab?'<span class="pn">'+POS.get(String(t))+'</span>':'')};
+ el.innerHTML='<img class="lo" src="'+src(t,1)+'" alt="" draggable="false">'+(lab&&HI?'<img class="hi" src="'+src(t)+'" alt="Zine page '+POS.get(String(t))+'" draggable="false" onload="this.classList.add(\'on\')">':'')+(lab?'<span class="pn">'+POS.get(String(t))+'</span>':'')};
 const TOC=(()=>{const out=[];let lc='',ls='';U.forEach((uu,k)=>{const [c,sc]=LAB[k];const first=uu.map(t=>t===null||t==='x'||t==='toc'||(typeof t==='string'&&t[0]==='c')?null:POS.get(String(t))).find(x=>x);
  if(c&&c!==lc){lc=c;const ct=uu.find(t=>typeof t==='string'&&t[0]==='c');const n=POS.get(String(ct))||first;out.push(['c',c.replace(/^Chapter (\d) · /,'$1  '),n,k])}
  if(sc&&sc!==ls){ls=sc;if(first&&k>0)out.push(['s',sc,first,k])}});return out})();
@@ -151,7 +154,8 @@ let one=false,u=0,busy=false,queue=null;
 const MINU=()=>one?1:0,MAXU=()=>one?N:U.length-1;
 const view=k=>one?[null,FLAT[k-1]?FLAT[k-1][0]:null]:(U[k]||[null,null]);
 const spreadOf=k=>one?(FLAT[k-1]||[0,0])[1]:k;
-const pre_=new Set();const preload=k=>{for(let d=-2;d<=4;d++){for(const t of view(k+d)){const s_=src(t);if(s_&&!pre_.has(s_)){pre_.add(s_);const i=new Image();i.src=s_}}}};
+const pre_=new Set();const pl_=s_=>{if(s_&&!pre_.has(s_)){pre_.add(s_);const i=new Image();i.src=s_}};const preload=k=>{if(!HI)return;for(let d=-1;d<=2;d++)for(const t of view(k+d))pl_(src(t))};
+addEventListener('load',()=>{let i=0;const all=FLAT.map(f=>src(f[0],1)).filter(Boolean);const nx=()=>{for(let n=0;n<6&&i<all.length;n++)pl_(all[i++]);if(i<all.length)setTimeout(nx,120)};nx()});
 function render(){const [L,R]=view(u);fill(pl,L,1);fill(pr,R,1);
  const lb_=LAB[spreadOf(u)]||['',''];const ps=[L,R].filter(t=>t!==null&&t!=='x').map(t=>POS.get(String(t)));
  where.innerHTML=(lb_[0]?'<span class="chp">'+esc(lb_[0])+'</span><br>':'')+(lb_[1]?'<b>'+esc(lb_[1])+'</b><br>':'')+(ps.length?(ps.length>1?'pages '+ps[0]+'–'+ps[1]:'page '+ps[0])+' / '+N:'');
@@ -166,8 +170,8 @@ function flip(dir,dur){return new Promise(res=>{const a=view(u),b=view(u+dir);
 async function go(target){target=Math.max(MINU(),Math.min(MAXU(),target));if(busy){queue=target;return}busy=true;
  const d=target-u,steps=Math.abs(d),dir=Math.sign(d),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(RM||steps>60){u=target-dir*Math.min(steps,RM?0:6);render()}
- while(u!==target){if(queue!==null)break;const left=Math.abs(target-u);await flip(dir,left===1?620:Math.max(70,Math.min(380,1800/(left+2))))}
- render();busy=false;if(queue!==null){const q=queue;queue=null;go(q)}}
+ HI=false;while(u!==target){if(queue!==null)break;const left=Math.abs(target-u);if(left===1)HI=true;await flip(dir,left===1?620:Math.max(70,Math.min(380,1800/(left+2))))}
+ HI=true;render();busy=false;if(queue!==null){const q=queue;queue=null;go(q)}}
 const step=d=>go((queue??u)+d);
 bk.addEventListener('click',e=>{const a=e.target.closest('.toc a');if(a){e.preventDefault();e.stopPropagation();const k=+a.dataset.u;go(one?(FLAT.findIndex(f=>f[1]===k)+1):k);return}const r=bk.getBoundingClientRect();step(e.clientX-r.left>r.width/2?1:-1)});
 bPrev.onclick=()=>step(-1);bNext.onclick=()=>step(1);
