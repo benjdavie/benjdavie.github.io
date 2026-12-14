@@ -95,8 +95,13 @@ ol.qs li{margin-bottom:8px}
 h3.sub{font:700 14px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;margin:28px 0 14px}
 
 .stmt{font:400 clamp(21px,2.1vw,27px)/1.32 var(--haas);max-width:52ch;margin:0 0 30px}
-.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-bottom:10px}
-@media(max-width:500px){.pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:28px 22px;margin-bottom:10px}
+.spread{display:grid;grid-template-columns:1fr 1fr}
+.spread .blank{display:block;aspect-ratio:900/1165}
+.spread .zp{box-shadow:0 4px 12px -2px rgba(0,0,0,.22)}.spread .zp:hover{transform:translateY(-2px)}
+.spread .zp:first-child img{box-shadow:inset -10px 0 12px -10px rgba(0,0,0,.35)}
+.spread .zp:first-child::after{content:"";position:absolute;inset:0 0 0 auto;width:14px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.12));pointer-events:none}
+.spread .zp:last-child::before{content:"";position:absolute;inset:0 auto 0 0;width:14px;background:linear-gradient(270deg,transparent,rgba(0,0,0,.1));pointer-events:none;z-index:1}
 .zp{all:unset;cursor:zoom-in;display:block;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:transform .15s}
 .zp:hover{transform:translateY(-3px) rotate(-.6deg)}.zp:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .zp img{display:block;width:100%;height:auto;aspect-ratio:900/1165;background:#ddd}
@@ -118,7 +123,9 @@ const P=[{"style":"neon","ch":0,"kind":"open"},{"q":"Could spontaneous musical c
 const IMG=window.ZINE_IMG||{};
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const R=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(i);return o};
-const pages=ns=>'<div class="pages">'+ns.map(n=>'<button class="zp" data-n="'+n+'" aria-label="Open zine page '+n+'"><img loading="lazy" src="img/p'+String(n).padStart(3,'0')+'.jpg" alt="Zine page '+n+'" width="900" height="1165"><span>p. '+n+'</span></button>').join('')+'</div>';
+const zp=n=>'<button class="zp" data-n="'+n+'" aria-label="Open zine page '+n+'"><img loading="lazy" src="img/p'+String(n).padStart(3,'0')+'.jpg" alt="Zine page '+n+'" width="900" height="1165"><span>p. '+n+'</span></button>';
+const pages=ns=>{const m=new Map();[...ns].sort((a,b)=>a-b).forEach(n=>{const k=n>>1;if(!m.has(k))m.set(k,[null,null]);m.get(k)[n%2]=n});
+ return '<div class="pages">'+[...m.values()].map(([l,r])=>'<div class="spread">'+(l?zp(l):'<i class="blank"></i>')+(r?zp(r):'<i class="blank"></i>')+'</div>').join('')+'</div>'};
 const sub=t=>'<h3 class="sub">'+esc(t)+'</h3>';
 const bib=()=>'<ol class="refs">'+BIB.map(b=>'<li>'+(b[1]?'<a href="'+esc(b[1])+'">'+esc(b[0])+'</a>':esc(b[0]))+'</li>').join('')+'</ol>';
 const POS='As a designer, I love to help people express themselves freely whether it be through music, fashion or experience. I also find a very pure happiness in systems or products that can find a balance between purpose and aesthetics: in other words I enjoy “things that look a certain way because they perform best that way.” Often my favorite designs communicate without words, I’ve started wondering whether the same could be true for how we meet each other. What if your first interaction with a person was adding a melody to their drumline in place of “hello” or painting a giant blue circle beside their red square instead of telling them your name? What would this tell you about a person more than a traditional conversation and how could it enhance connection between people? The goal of my research at this moment is to learn how these interactions are created and what best practices to follow when continuing my process into production.';
