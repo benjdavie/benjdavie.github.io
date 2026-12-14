@@ -63,23 +63,8 @@ a{color:inherit}
 .cp h2 em{font-style:normal;font-weight:400;opacity:.8}
 .cp .cd{font:500 5cqw var(--haas)}
 .cp .cs{position:absolute;bottom:6%;left:10%;font:500 3.2cqw "IBM Plex Mono",monospace;opacity:.75}
-.csp{--navy:#204a7f;--sky:#68bcd9;--mint:#c4e5e3;--mist:#f1f6f6;--pink:#ed70b1;position:absolute;top:0;width:200%;height:100%;container-type:size;overflow:hidden}
-.csp.k1{background:var(--navy);color:var(--mist)}.csp.k2{background:var(--sky);color:var(--navy)}.csp.k3{background:var(--pink);color:var(--mist)}
-.csp::before{content:"";position:absolute;left:0;right:0;bottom:0;height:16cqh}
-.csp.k1::before{background:var(--sky)}.csp.k2::before{background:var(--mint)}.csp.k3::before{background:var(--navy)}
-.csp .big{position:absolute;left:4cqw;top:50%;translate:0 -54%;font:700 62cqh/.8 var(--haas);letter-spacing:-.06em}
-.csp.k1 .big{color:var(--sky)}.csp.k2 .big{color:var(--mist)}.csp.k3 .big{color:var(--navy)}
-.csp .ct{position:absolute;left:55cqw;right:5cqw;top:16cqh;display:flex;flex-direction:column;gap:3cqh}
-.csp .cn{font:500 1.5cqw "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
-.csp h2{margin:0;font:700 4.6cqw/.98 var(--haas);letter-spacing:-.035em}
-.csp h2 em{font-style:normal;font-weight:400;display:block;margin-top:1.2cqh;font-size:.62em;line-height:1.1;opacity:.85}
-.csp .cd{font:500 2cqw var(--haas)}
-.csp .sw{position:absolute;right:5cqw;bottom:21cqh;display:flex;gap:.6cqw}
-.csp .sw i{width:2.6cqw;height:2.6cqw;border-radius:50%;outline:1px solid rgba(0,0,0,.12)}
-.csp .sw i:nth-child(1){background:var(--navy)}.csp .sw i:nth-child(2){background:var(--sky)}.csp .sw i:nth-child(3){background:var(--mint)}.csp .sw i:nth-child(4){background:var(--mist)}.csp .sw i:nth-child(5){background:var(--pink)}
-.csp .cs{position:absolute;left:55cqw;bottom:5.5cqh;font:500 1.15cqw "IBM Plex Mono",monospace}
-.csp.k1 .cs{color:var(--navy)}.csp.k2 .cs{color:var(--navy)}.csp.k3 .cs{color:var(--mist)}
-.pg:has(.csp)::before,.pg:has(.csp)::after{opacity:.5}
+.csp{position:absolute;inset:0}.csp.k1{background:#204a7f}.csp.k2{background:#68bcd9}.csp.k3{background:#ed70b1}
+.pg:has(.csp)::before,.pg:has(.csp)::after{display:none}
 .cp.toc{background:#fff;color:var(--ink);justify-content:flex-start;padding:9% 9% 7%;gap:3cqw}
 .cp.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.9cqw;overflow:hidden}
 .cp.toc li a,.cp.toc li>span{display:flex;align-items:baseline;gap:1.4cqw;color:inherit;text-decoration:none;font:400 3.1cqw/1.25 var(--haas)}
@@ -156,7 +141,7 @@ const src=t=>typeof t==='number'?'img/p'+String(t).padStart(3,'0')+'.jpg':(t&&t[
 const fill=(el,t,lab)=>{if(t===null||t===undefined){el.innerHTML='';el.classList.add('empty');return}el.classList.remove('empty');
  if(t==='x'){el.innerHTML='<div class="cp blank"></div>';return}
  if(t==='toc'){el.innerHTML=tocHTML(lab);return}
- if(typeof t==='string'&&t[0]==='c'){const c=CHP[t.slice(0,2)],R=t[2]==='R';el.innerHTML='<div class="csp '+c[4]+'" style="left:'+(R?'-100%':'0')+'"><span class="big">'+c[0]+'</span><div class="ct"><span class="cn">Chapter '+c[0]+'</span><h2>'+c[1]+'<br><em>'+c[2]+'</em></h2><span class="cd">'+c[3]+'</span></div><span class="sw"><i></i><i></i><i></i><i></i><i></i></span><span class="cs">Senior Studio · Prof. Milad Mozari · Fall 2026</span></div>';return}
+ if(typeof t==='string'&&t[0]==='c'){el.innerHTML='<div class="csp '+CHP[t.slice(0,2)][4]+'"></div>';return}
  el.innerHTML='<img src="'+src(t)+'" alt="Zine page" draggable="false">'+(lab?'<span class="pn">'+POS.get(String(t))+'</span>':'')};
 const TOC=(()=>{const out=[];let lc='',ls='';U.forEach((uu,k)=>{const [c,sc]=LAB[k];const first=uu.map(t=>t===null||t==='x'||t==='toc'||(typeof t==='string'&&t[0]==='c')?null:POS.get(String(t))).find(x=>x);
  if(c&&c!==lc){lc=c;const ct=uu.find(t=>typeof t==='string'&&t[0]==='c');const n=POS.get(String(ct))||first;out.push(['c',c.replace(/^Chapter (\d) · /,'$1  '),n,k])}
