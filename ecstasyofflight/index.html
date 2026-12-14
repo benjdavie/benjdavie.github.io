@@ -19,12 +19,13 @@ a{color:inherit}
 </style></head><body>
 <style>
 .hero{background:#fff;min-height:100vh;min-height:100svh;padding:clamp(16px,3vw,32px) 2vw 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-.hero .hint{opacity:0;animation:fadein 3s ease 1.5s forwards;font:500 13px var(--haas);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin:18px 0 0}
-.down{position:absolute;bottom:18px;left:50%;translate:-50% 0;color:var(--ink);opacity:0;animation:fadein 3s ease 4.5s forwards,bob 2.4s ease-in-out 7.5s infinite;padding:8px}
+.hero .hint{opacity:0;animation:fadein 3s ease 5s forwards;font:500 13px var(--haas);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin:18px 0 0}
+.down{position:absolute;bottom:18px;left:50%;translate:-50% 0;color:var(--ink);opacity:0;animation:fadein 3s ease 7.5s forwards,bob 2.4s ease-in-out 10.5s infinite;padding:8px}
 .down:focus-visible{outline:2px solid var(--blue);border-radius:4px}
 @keyframes fadein{to{opacity:1}}@keyframes bob{50%{transform:translateY(6px)}}
 .intro{background:#fff;padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(40px,6vw,72px);display:flex;flex-direction:column;align-items:center;text-align:center;border-top:1px solid #e6e5e0}
 .hero pre{margin:0;font-family:"Space Mono",Menlo,monospace;line-height:1.18;white-space:pre;text-align:center;width:100%;overflow:hidden}
+#wings{opacity:0}#wings a{opacity:var(--lo,0)}
 .hero .f{color:#b9bcc3}.hero .m{color:#d6d8dd}
 .hero a.k,.hero a.t{text-decoration:none;color:#000;border-radius:2px}
 .hero a.t{color:#e10600}
@@ -177,7 +178,16 @@ let hover=false,pend=null;pre.addEventListener('pointerover',e=>{hover=!!e.targe
 pre.addEventListener('pointerdown',e=>{const a=e.target.closest('a');pend=a?a.getAttribute('href'):null;if(a)hover=true});
 pre.addEventListener('pointerup',e=>{if(pend){const id=pend.slice(1);pend=null;hover=false;const el=document.getElementById(id);if(el){el.scrollIntoView();try{history.replaceState(null,'','#'+id)}catch(_){}}}});
 pre.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()});
-const tick=t=>{const dt=lastT?Math.min(100,t-lastT):0;lastT=t;
+const T0=performance.now(),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let sun=false;
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const fade=t=>{const e=t-T0;pre.style.opacity=RM?1:ease(e/3500);pre.style.setProperty('--lo',RM?1:ease((e-2500)/3000))};
+const tooHigh=()=>{if(clock<MELT&&!sun){sun=true;visible=true}};
+let wsum=0,wt=0;addEventListener('wheel',e=>{if(scrollY>2||e.deltaY>=0){wsum=0;return}const n=performance.now();if(n-wt>500)wsum=0;wt=n;wsum-=e.deltaY;if(wsum>120)tooHigh()},{passive:true});
+let ty=null;addEventListener('touchstart',e=>{ty=scrollY<=2?e.touches[0].clientY:null},{passive:true});
+addEventListener('touchmove',e=>{if(ty!==null&&e.touches[0].clientY-ty>90){ty=null;tooHigh()}},{passive:true});
+addEventListener('keydown',e=>{if(scrollY<=2&&['ArrowUp','PageUp','Home'].includes(e.key))tooHigh()});
+const tick=t=>{const dt=lastT?Math.min(100,t-lastT):0;lastT=t;fade(t);
+ if(sun){clock+=dt*14;if(clock>=MELT){clock=MELT;sun=false}const mm=meltAt(clock);fi=(fi+1)%FR.length;for(const p of parts)p.age++;parts=parts.filter(p=>p.age<34);draw(mm,true);mPrev=mm;lastS=t;requestAnimationFrame(tick);return}
  if(playing&&visible&&!hover&&!document.hidden){clock=(clock+dt)%CYC;
   if(t-lastS>75){lastS=t;fi=(fi+1)%FR.length;const mm=meltAt(clock),melting=clock<MELT;
    for(const p of parts)p.age++;parts=parts.filter(p=>p.age<34);draw(mm,melting);mPrev=melting?mm:0}}
