@@ -13,13 +13,13 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.hero{background:#fff;min-height:100vh;min-height:100svh;padding:clamp(16px,3vw,32px) 2vw 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.hero{background:#fff;overflow:hidden;min-height:100vh;min-height:100svh;padding:clamp(16px,3vw,32px) 2vw 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
 .hero .hint{opacity:0;animation:fadein 3s ease 5s forwards;font:500 13px var(--haas);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin:18px 0 0}
 .down{position:absolute;bottom:18px;left:50%;translate:-50% 0;color:var(--ink);opacity:0;animation:fadein 3s ease 7.5s forwards,bob 2.4s ease-in-out 10.5s infinite;padding:8px}
 .down:focus-visible{outline:2px solid var(--blue);border-radius:4px}
 @keyframes fadein{to{opacity:1}}@keyframes bob{50%{transform:translateY(6px)}}
-.hero pre{margin:0;font-family:"Space Mono",Menlo,monospace;line-height:1.18;white-space:pre;text-align:center;width:100%;overflow:hidden}
-#wings{opacity:0}#wings a{opacity:var(--lo,0)}
+.hero pre{margin:0;font-family:"Space Mono",Menlo,monospace;line-height:1.18;white-space:pre;text-align:left;flex-shrink:0;overflow:visible;position:relative;z-index:1}
+#wings{opacity:0}#wings a{opacity:var(--lo,0);font-weight:700}
 .hero .f{color:#b9bcc3}.hero .m{color:#d6d8dd}
 .hero a.k,.hero a.t{text-decoration:none;color:#000;border-radius:2px}
 .hero a.t{color:#e10600}
@@ -109,7 +109,7 @@ const MELT=24000,HOLD=3000,GROW=2500,CYC=MELT+HOLD+GROW;
 let fi=0,clock=0,lastT=0,lastS=0,mPrev=0,parts=[],playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true;
 const meltAt=c=>c<MELT?Math.pow(c/MELT,1.15):c<MELT+HOLD?1:1-(c-MELT-HOLD)/GROW;
 const pre=document.getElementById('wings');
-function fit(){pre.style.fontSize=Math.min(16,pre.clientWidth/(COLS*0.6),innerHeight*.78/(TOT*1.18))+'px'}
+function fit(){const narrow=innerWidth<760,vis=narrow?92:134,fs=Math.min(26,innerWidth*.98/(vis*0.6),innerHeight*(narrow?.62:.84)/((ROWS+3)*1.18));pre.style.fontSize=fs+'px';pre.style.width=(COLS*0.6*fs+4)+'px';pre.style.marginBottom=(-(EX-3)*1.18*fs)+'px'}
 function draw(m,spawn){const fr=FR[fi],g=[];
  for(let y=0;y<TOT;y++){const row=[];for(let x=0;x<COLS;x++){let ch=' ';
   if(y<ROWS){const k=fr[y][x];if(k!==' '){const t=thr[y][x];if(t>m)ch=k;else if(spawn&&t>mPrev)parts.push({x,y,ch:k,age:0,v:.15+hash(x,y)*.25})}}
