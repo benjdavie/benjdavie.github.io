@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
 /* Ecstasy of Flight: the melting wings are the table of contents; under them, the zine as a book you flip through */
-:root{color-scheme:light;--haas:"Neue Haas Grotesk Display Pro","Neue Haas Grotesk Text Pro","NHaasGroteskDSPro","Helvetica Neue",Helvetica,Arial,sans-serif;--paper:#f4f3ef;--ink:#101010;--neon:#e4ff2e;--red:#ee3428;--blue:#2458ff;--orange:#ff681c;--grey:#6b6a64}
+:root{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light;--haas:"Neue Haas Grotesk Display Pro","Neue Haas Grotesk Text Pro","NHaasGroteskDSPro","Helvetica Neue",Helvetica,Arial,sans-serif;--paper:#f4f3ef;--ink:#101010;--neon:#e4ff2e;--red:#ee3428;--blue:#2458ff;--orange:#ff681c;--grey:#6b6a64}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--haas);overflow-x:clip}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
@@ -18,7 +18,7 @@ a{color:inherit}
 .down{position:absolute;bottom:18px;left:50%;translate:-50% 0;color:var(--ink);opacity:0;animation:fadein 3s ease 7.5s forwards,bob 2.4s ease-in-out 10.5s infinite;padding:8px}
 .down:focus-visible{outline:2px solid var(--blue);border-radius:4px}
 @keyframes fadein{to{opacity:1}}@keyframes bob{50%{transform:translateY(6px)}}
-.hero pre{margin:0;font-family:"Space Mono",Menlo,monospace;line-height:1.18;white-space:pre;text-align:left;flex-shrink:0;overflow:visible;position:relative;z-index:1}
+.hero pre{-webkit-text-size-adjust:100%;text-size-adjust:100%;margin:0;font-family:"Space Mono",Menlo,monospace;line-height:1.18;white-space:pre;text-align:left;flex-shrink:0;overflow:visible;position:relative;z-index:1}
 #wings{opacity:0}#wings a{opacity:var(--lo,0);font-weight:700}
 .hero .f{color:#b9bcc3}.hero .m{color:#d6d8dd}
 .hero a.k,.hero a.t{text-decoration:none;color:#000;border-radius:2px}
@@ -109,7 +109,8 @@ const MELT=24000,HOLD=3000,GROW=2500,CYC=MELT+HOLD+GROW;
 let fi=0,clock=0,lastT=0,lastS=0,mPrev=0,parts=[],playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true;
 const meltAt=c=>c<MELT?Math.pow(c/MELT,1.15):c<MELT+HOLD?1:1-(c-MELT-HOLD)/GROW;
 const pre=document.getElementById('wings');
-function fit(){const narrow=innerWidth<760,vis=narrow?92:134,fs=Math.min(26,innerWidth*.98/(vis*0.6),innerHeight*(narrow?.62:.84)/((ROWS+3)*1.18));pre.style.fontSize=fs+'px';pre.style.width=(COLS*0.6*fs+4)+'px';pre.style.marginBottom=(-(EX-3)*1.18*fs)+'px'}
+let CW=0;function fit(){if(!CW){const t=document.createElement('span');t.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:100px "Space Mono",Menlo,monospace';t.textContent='M'.repeat(50);document.body.appendChild(t);CW=t.getBoundingClientRect().width/5000;t.remove()}const vw=document.documentElement.clientWidth,narrow=vw<760,vis=narrow?92:134,fs=Math.min(26,vw*.98/(vis*CW),innerHeight*(narrow?.62:.84)/((ROWS+3)*1.18));pre.style.fontSize=fs+'px';pre.style.width=(COLS*CW*fs+2)+'px';pre.style.marginBottom=(-(EX-3)*1.18*fs)+'px'}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{CW=0;fit()});
 function draw(m,spawn){const fr=FR[fi],g=[];
  for(let y=0;y<TOT;y++){const row=[];for(let x=0;x<COLS;x++){let ch=' ';
   if(y<ROWS){const k=fr[y][x];if(k!==' '){const t=thr[y][x];if(t>m)ch=k;else if(spawn&&t>mPrev)parts.push({x,y,ch:k,age:0,v:.15+hash(x,y)*.25})}}
