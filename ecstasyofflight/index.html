@@ -37,7 +37,8 @@ body.reading{overflow:hidden}
 #book .foot{font:500 11px/1.6 "IBM Plex Mono",monospace;color:var(--grey);text-align:center;margin:0;padding:0 12px}#book .foot a{color:var(--ink)}
 .bm{all:unset;cursor:pointer;position:fixed;top:0;left:50%;translate:-50% 0;z-index:6;width:62px;height:104px;background:var(--red);color:#fff;font:300 40px/1 var(--haas);display:flex;align-items:center;justify-content:center;padding-bottom:22px;box-sizing:border-box;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);transition:height .2s}
 .bm:hover{height:116px}.bm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;z-index:0;pointer-events:none}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;pointer-events:none;filter:grayscale(1) sepia(.35) hue-rotate(165deg) saturate(1.4) contrast(.85) brightness(1.05);transition:opacity 6s ease}
+.bgv.on{opacity:.26}
 .hero .hint,.hero .down{z-index:2}
 .split{position:fixed;inset:0;z-index:20;perspective:1600px;pointer-events:none}
 .half{position:absolute!important;inset:0;margin:0;min-height:0!important;height:100%;backface-visibility:hidden;will-change:transform,opacity}
@@ -97,16 +98,13 @@ footer a{color:var(--ink)}
 <header class="hero" id="top">
  <video class="bgv" src="bg.mp4" poster="bg-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
  <pre id="wings" aria-label="Melting ASCII wings. The words in them link to each part of the project."></pre>
- <p class="hint">tap a word</p>
- <a class="down" href="#book" aria-label="Open the book"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
 <section id="book" aria-label="Ecstasy of Flight: the zine as a book">
  <div class="bk" id="bk">
   <div class="pg l" id="pl"></div><div class="pg r" id="pr"></div>
   <div class="leaf" id="leaf"><div class="front"></div><div class="back"></div></div>
  </div>
- <div class="bar"><button id="prev" aria-label="Previous page">‹</button><span class="where" id="where" aria-live="polite"></span><button id="next" aria-label="Next page">›</button><a id="dl" href="Ben_Davie_Zine.pdf" download>↓ zine PDF</a></div>
- <p class="foot">Ben Davie · Multi-Disciplinary Design · Senior Studio 4510 · Prof. Milad Mozari · University of Utah · Fall 2026 · <a href="/">auxo.love</a></p>
+ <div class="bar"><button id="prev" aria-label="Previous page">‹</button><span class="where" id="where" aria-live="polite" hidden></span><button id="next" aria-label="Next page">›</button></div>
  <button class="bm" id="closeBook" aria-label="Close the book and go back to the wings">×</button>
 </section>
 <script>{
@@ -199,9 +197,9 @@ const unitFor=id=>{const fp=POS.get(String(SECT[id]))||1;return one?fp:FLAT[fp-1
 /* split the wings page open like a book */
 let OPEN=false,ANIM=false;const hero=document.getElementById('top'),bookEl=document.getElementById('book');
 function halves(){const box=document.createElement('div');box.className='split';
- for(const side of ['L','R']){const c=hero.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));c.classList.add('half','h'+side);
+ for(const side of ['L','R']){const c=hero.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));c.classList.add('half','h'+side);c.style.visibility='visible';
   const v=c.querySelector('video'),ov=hero.querySelector('video');if(v&&ov){v.muted=true;try{v.currentTime=ov.currentTime}catch(_){}v.play&&v.play().catch(()=>{})}
-  const pc=c.querySelector('pre');if(pc){pc.style.opacity=getComputedStyle(pre).opacity}
+  const pc=c.querySelector('pre');if(pc){pc.style.opacity=getComputedStyle(pre).opacity}const cv=c.querySelector('.bgv');if(cv){cv.style.transition='none';cv.classList.add('on')}
   box.appendChild(c)}
  document.body.appendChild(box);return box}
 function openBook(after){if(OPEN||ANIM){after&&after();return}ANIM=true;scrollTo(0,0);
@@ -217,13 +215,13 @@ function closeBook(){if(!OPEN||ANIM)return;ANIM=true;queue=null;
  const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const done=()=>{hero.style.visibility='';bookEl.classList.remove('open');document.body.classList.remove('reading');OPEN=false;ANIM=false};
  if(RMq){done();return}
- const box=halves();const [L,R]=box.children,o={duration:900,easing:'cubic-bezier(.6,.02,.25,1)',fill:'forwards'};
- L.animate([{transform:'rotateY(-110deg)',opacity:0},{transform:'rotateY(0)',opacity:1}],o);
- const a=R.animate([{transform:'rotateY(110deg)',opacity:0},{transform:'rotateY(0)',opacity:1}],o);
+ const box=halves();const [L,R]=box.children,o={duration:1100,easing:'cubic-bezier(.6,.02,.25,1)',fill:'forwards'};
+ L.animate([{transform:'rotateY(-100deg)',opacity:.4},{transform:'rotateY(-40deg)',opacity:1,offset:.45},{transform:'rotateY(0)',opacity:1}],o);
+ const a=R.animate([{transform:'rotateY(100deg)',opacity:.4},{transform:'rotateY(40deg)',opacity:1,offset:.45},{transform:'rotateY(0)',opacity:1}],o);
  a.onfinish=()=>{done();box.remove()}}
 function goSection(id){openBook(()=>setTimeout(()=>go(unitFor(id)),150))}
 document.getElementById('closeBook').addEventListener('click',closeBook);
-document.querySelector('.hero .down').addEventListener('click',e=>{e.preventDefault();openBook()});
+{const bv=hero.querySelector('.bgv');if(bv){const on=()=>bv.classList.add('on');if(bv.readyState>=2)setTimeout(on,600);else bv.addEventListener('loadeddata',()=>setTimeout(on,600),{once:true})}}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeBook()});
 let wd=0;hero.addEventListener('wheel',e=>{if(OPEN||ANIM)return;wd+=e.deltaY;if(wd>140){wd=0;openBook()}},{passive:true});
 let hy=null;hero.addEventListener('touchstart',e=>{hy=e.touches[0].clientY},{passive:true});hero.addEventListener('touchend',e=>{if(hy===null||OPEN)return;const dy=hy-e.changedTouches[0].clientY;hy=null;if(dy>70)openBook()});
@@ -231,7 +229,7 @@ addEventListener('resize',()=>{const want=innerWidth<760||innerWidth<innerHeight
 setMode();
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(_){}
 const toTop=()=>scrollTo(0,0);toTop();addEventListener('load',toTop);addEventListener('pageshow',toTop);
-fetch('Ben_Davie_Zine.pdf',{method:'HEAD'}).catch(()=>document.getElementById('dl').remove());
+
 }
 
 </script>
