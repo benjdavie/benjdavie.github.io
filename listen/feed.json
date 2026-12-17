@@ -1,6 +1,20 @@
 {
  "videos": [
   {
+   "id": "QpHTT-5MLzQ",
+   "title": "My Writers' Top Albums of 2026",
+   "channel": "fantano",
+   "published": "2026-12-17T05:30:44+00:00",
+   "seconds": 2437
+  },
+  {
+   "id": "Xt3l3GanLms",
+   "title": "Pokemon Scalpers Lives Are Falling Apart... And I Couldn't Be Happier",
+   "channel": "Moon",
+   "published": "2026-12-17T03:50:16+00:00",
+   "seconds": 3873
+  },
+  {
    "id": "N6lkmkzgspI",
    "title": "Am I The Christmashole? Reading AmITheAsshole Posts That Are Christmas Related",
    "channel": "Daniel Hentschel",
@@ -1065,13 +1079,6 @@
    "seconds": 15140
   },
   {
-   "id": "HWIdMsDEkBk",
-   "title": "This List Broke Me a Little Bit",
-   "channel": "fantano",
-   "published": "2026-11-27T16:25:01+00:00",
-   "seconds": 1830
-  },
-  {
    "id": "m9g4ftl7Rd4",
    "title": "Christian White Nationalist Uprising",
    "channel": "DarkMatter2525",
@@ -1392,13 +1399,6 @@
    "channel": "Genetically Modified Skeptic",
    "published": "2026-11-17T17:06:53+00:00",
    "seconds": 16929
-  },
-  {
-   "id": "TIWB4eURgz4",
-   "title": "The Coercion, Kidnap, & Conspiracy of the DC Sniper",
-   "channel": "Wendigang",
-   "published": "2026-11-17T17:00:17+00:00",
-   "seconds": 3682
   }
  ],
  "failed": []
