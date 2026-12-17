@@ -1,6 +1,41 @@
 {
  "videos": [
   {
+   "id": "N6lkmkzgspI",
+   "title": "Am I The Christmashole? Reading AmITheAsshole Posts That Are Christmas Related",
+   "channel": "Daniel Hentschel",
+   "published": "2026-12-17T02:32:12+00:00",
+   "seconds": 3078
+  },
+  {
+   "id": "gAMwQofryZE",
+   "title": "Jerry Maguire Still Completes Me 30 Years Later",
+   "channel": "Filthy Casual",
+   "published": "2026-12-17T02:10:48+00:00",
+   "seconds": 1220
+  },
+  {
+   "id": "PECkKeCGaGE",
+   "title": "He\u2019s 100% Done",
+   "channel": "Destiny",
+   "published": "2026-12-17T01:14:40+00:00",
+   "seconds": 10753
+  },
+  {
+   "id": "gY9yazn0ULY",
+   "title": "12-13-26 Advent 3, Rejoice",
+   "channel": "Good Samaritan",
+   "published": "2026-12-16T23:21:05+00:00",
+   "seconds": 1533
+  },
+  {
+   "id": "qH-tc49m_hY",
+   "title": "The Craziest Scandal in Math Right Now",
+   "channel": "fern",
+   "published": "2026-12-16T23:07:24+00:00",
+   "seconds": 2080
+  },
+  {
    "id": "YK_A1LPF-bE",
    "title": "The True Story of Hitler",
    "channel": "Volksgeist",
@@ -505,13 +540,6 @@
    "seconds": 1501
   },
   {
-   "id": "jtxuftSjCvA",
-   "title": "The Point of No Return",
-   "channel": "Destiny",
-   "published": "2026-12-08T23:19:31+00:00",
-   "seconds": 3036
-  },
-  {
    "id": "q-Sygvti840",
    "title": "12-6-26 Allowing Christ to prepare us for his coming.",
    "channel": "Good Samaritan",
@@ -566,13 +594,6 @@
    "channel": "Jacob Geller",
    "published": "2026-12-07T16:05:30+00:00",
    "seconds": 1842
-  },
-  {
-   "id": "2PURjojKybA",
-   "title": "the best movie ever made",
-   "channel": "Louis Rossmann",
-   "published": "2026-12-07T14:30:23+00:00",
-   "seconds": 6817
   },
   {
    "id": "9QszAYrOjkk",
@@ -1378,27 +1399,6 @@
    "channel": "Wendigang",
    "published": "2026-11-17T17:00:17+00:00",
    "seconds": 3682
-  },
-  {
-   "id": "SoHTKy9z2hA",
-   "title": "Link Neal & Professor Skye talk about Bruiser Wolf & Conductor Williams \"The Dealer Wins\" analysis",
-   "channel": "Professor Skye's Record Review",
-   "published": "2026-11-17T17:00:09+00:00",
-   "seconds": 3671
-  },
-  {
-   "id": "zwyBezxbhyY",
-   "title": "Can Gen Z Spot AI?",
-   "channel": "Noel Miller",
-   "published": "2026-11-16T22:46:08+00:00",
-   "seconds": 1368
-  },
-  {
-   "id": "sdORrH7d2ug",
-   "title": "This is Nathandriel the Giant. I tried carrying him. It hurt.",
-   "channel": "Tom Scott",
-   "published": "2026-11-16T16:00:24+00:00",
-   "seconds": 1329
   }
  ],
  "failed": []
