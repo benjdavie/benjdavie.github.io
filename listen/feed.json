@@ -1,6 +1,27 @@
 {
  "videos": [
   {
+   "id": "ur_5y3LOIUc",
+   "title": "We found the Saddest, Darkest, Funniest moments in Financial History",
+   "channel": "The Ben and Emil Show",
+   "published": "2026-12-17T19:00:02+00:00",
+   "seconds": 4354
+  },
+  {
+   "id": "8wIoz-qoo2U",
+   "title": "Teenagers Killed Jackie Liang",
+   "channel": "LegalEagle",
+   "published": "2026-12-17T18:47:25+00:00",
+   "seconds": 1617
+  },
+  {
+   "id": "8PxateHU1sU",
+   "title": "Girl Dinner Is 10% Food, 90% Drama",
+   "channel": "Cody & Ko",
+   "published": "2026-12-17T18:01:26+00:00",
+   "seconds": 1691
+  },
+  {
    "id": "vHg56LhKf8w",
    "title": "When Good People are Ruined by Psychotic Beliefs (an open letter to my brother)",
    "channel": "DarkMatter2525",
@@ -9,7 +30,7 @@
   },
   {
    "id": "kzgWkJgoNdM",
-   "title": "How Dan Goldman Set Traps for Bondi and Noem",
+   "title": "Ex-Prosecutor Calls Pam Bondi a LIAR Over Epstein",
    "channel": "Destiny",
    "published": "2026-12-17T14:30:12+00:00",
    "seconds": 3943
@@ -37,7 +58,7 @@
   },
   {
    "id": "Xt3l3GanLms",
-   "title": "Pokemon Scalpers Lives Are Falling Apart... And I Couldn't Be Happier",
+   "title": "Why Dying Civilisations Always Turn To Slop",
    "channel": "Moon",
    "published": "2026-12-17T03:50:16+00:00",
    "seconds": 3873
@@ -540,13 +561,6 @@
    "seconds": 1285
   },
   {
-   "id": "BLoHPMFv2Ic",
-   "title": "AOC Isn't Running For President.",
-   "channel": "HasanAbi",
-   "published": "2026-12-09T12:00:15+00:00",
-   "seconds": 3951
-  },
-  {
    "id": "cA3488PZ5xk",
    "title": "Reading AmITheAsshole Posts That Have The Word \"Stapler\"",
    "channel": "Daniel Hentschel",
@@ -580,13 +594,6 @@
    "channel": "Cody & Ko",
    "published": "2026-12-08T18:00:43+00:00",
    "seconds": 1997
-  },
-  {
-   "id": "YyzAWpEHD-s",
-   "title": "Congress v. SCOTUS Is About to Get Nasty",
-   "channel": "LegalEagle",
-   "published": "2026-12-08T17:11:57+00:00",
-   "seconds": 1508
   },
   {
    "id": "6yzPO1_7-1Q",
@@ -713,13 +720,6 @@
    "channel": "Unsolicited advice",
    "published": "2026-12-05T17:00:30+00:00",
    "seconds": 27917
-  },
-  {
-   "id": "0bNH5XJmKoY",
-   "title": "Sarah Mattered | Post Mortem | \"48 Hours\" Podcast",
-   "channel": "48 Hours",
-   "published": "2026-12-05T14:00:23+00:00",
-   "seconds": 1526
   },
   {
    "id": "WaLBEYOtzhQ",
@@ -1156,13 +1156,6 @@
    "seconds": 1205
   },
   {
-   "id": "NC0BKDcKt3E",
-   "title": "The Most EXHAUSTING 105 Minutes Ever",
-   "channel": "Cody & Ko",
-   "published": "2026-11-25T17:59:49+00:00",
-   "seconds": 6305
-  },
-  {
    "id": "2lVUEUvixcw",
    "title": "Kidnapped Twice & Lost Forever - Cynthia Ann Parker, The White Comanche",
    "channel": "Wendigang",
@@ -1359,13 +1352,6 @@
    "seconds": 2735
   },
   {
-   "id": "_BIs6hvAMgU",
-   "title": "An Open Letter to the Grammy Voters...",
-   "channel": "Professor Skye's Record Review",
-   "published": "2026-11-19T17:00:10+00:00",
-   "seconds": 1548
-  },
-  {
    "id": "wWidJf6XNlc",
    "title": "How Crypto Scammers Infiltrated the U.S. Government - 5CAST (#27) Ft. Ben McKenzie",
    "channel": "Channel 5 with Andrew Callaghan",
@@ -1399,6 +1385,20 @@
    "channel": "Ball Creative",
    "published": "2026-11-17T19:09:00+00:00",
    "seconds": 1446
+  },
+  {
+   "id": "EvBKPWcHqrs",
+   "title": "Evangelical Christianity Ruined My Life",
+   "channel": "Genetically Modified Skeptic",
+   "published": "2026-11-17T17:06:53+00:00",
+   "seconds": 16929
+  },
+  {
+   "id": "TIWB4eURgz4",
+   "title": "The Coercion, Kidnap, & Conspiracy of the DC Sniper",
+   "channel": "Wendigang",
+   "published": "2026-11-17T17:00:17+00:00",
+   "seconds": 3682
   }
  ],
  "failed": []
