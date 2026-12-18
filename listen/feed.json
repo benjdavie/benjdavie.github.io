@@ -1,6 +1,13 @@
 {
  "videos": [
   {
+   "id": "rA2YOslrLO0",
+   "title": "I Got Fired From A Marvel Movie",
+   "channel": "Daniel Hentschel",
+   "published": "2026-12-17T23:50:26+00:00",
+   "seconds": 3750
+  },
+  {
    "id": "ur_5y3LOIUc",
    "title": "We found the Saddest, Darkest, Funniest moments in Financial History",
    "channel": "The Ben and Emil Show",
@@ -1392,13 +1399,6 @@
    "channel": "Genetically Modified Skeptic",
    "published": "2026-11-17T17:06:53+00:00",
    "seconds": 16929
-  },
-  {
-   "id": "TIWB4eURgz4",
-   "title": "The Coercion, Kidnap, & Conspiracy of the DC Sniper",
-   "channel": "Wendigang",
-   "published": "2026-11-17T17:00:17+00:00",
-   "seconds": 3682
   }
  ],
  "failed": []
