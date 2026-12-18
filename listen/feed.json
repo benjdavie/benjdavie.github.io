@@ -1079,13 +1079,6 @@
    "seconds": 13323
   },
   {
-   "id": "x9St29cKZxA",
-   "title": "Good Evening, Again.",
-   "channel": "Sam Hyde",
-   "published": "2026-11-27T18:31:10+00:00",
-   "seconds": 2426
-  },
-  {
    "id": "ntVK7C8U0lI",
    "title": "Best Friends From HELL...",
    "channel": "Cody & Ko",
@@ -1399,6 +1392,13 @@
    "channel": "Ball Creative",
    "published": "2026-11-17T19:09:00+00:00",
    "seconds": 1446
+  },
+  {
+   "id": "EvBKPWcHqrs",
+   "title": "Evangelical Christianity Ruined My Life",
+   "channel": "Genetically Modified Skeptic",
+   "published": "2026-11-17T17:06:53+00:00",
+   "seconds": 16929
   }
  ],
  "failed": []
