@@ -5,12 +5,11 @@
 <link rel="icon" href="/favicon.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sr Studio 1/2 — Ben Davie</title>
-<meta name="claude:search" content="A portfolio website showing one designer's fall semester of studio work, in order, as a list of project rows. Swiss-style black rules, a fixed left index, pink highlight bands and grey placeholder frames for images. Resembles a gallery agenda page or a studio process index.">
+<meta name="claude:search" content="A portfolio website showing one designer's fall semester of studio work, in order, as a list of project rows. Swiss-style black rules, a fixed left index, pink highlight bands and grey placeholder frames for images; prototypes in pink and finals in blue. Resembles a gallery agenda page or a studio process index.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f0f);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#9a9a9a,#5c5c5c);--ph:light-dark(#e9e9e6,#1d1d1d);--pink:#f48cd0;--green:light-dark(#1db84a,#3be36d);--outer:#121212}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#111;--grey:#8a8a8a;--ph:#ecece9;--pink:#f48cd0;--blue:#5b8cff;--green:#1db84a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
@@ -30,7 +29,6 @@ aside nav a{display:flex;gap:8px;padding:2px 0}
 aside nav a span{color:var(--grey);width:20px;flex:none}
 aside nav a:hover,aside nav a.on{font-weight:600}
 aside nav .grp{border-bottom:1px solid var(--ink);padding:4px 0 6px}
-aside nav .sub{padding-left:28px;color:var(--grey)}
 aside .status{color:var(--green);font-size:12px;border-top:1px solid var(--green);padding-top:6px;margin-bottom:8px}
 aside .foot{border-top:1px solid var(--ink);font-size:12px;padding-top:6px}
 @media(max-width:820px){.wrap{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;padding-right:0;margin-bottom:14px}aside nav{columns:2;column-gap:16px}}
@@ -38,7 +36,8 @@ aside .foot{border-top:1px solid var(--ink);font-size:12px;padding-top:6px}
 <aside>
   <div class="who"><a href="/portfolio">Ben Davie</a></div>
   <nav id="nav"></nav>
-  <div class="status">Semester: Fall 2026<br>Sr Studio 1/2 — Prof. Milad<br>14 projects</div>
+  <div class="status">Semester: Fall 2026<br>Sr Studio 1/2 — Prof. Milad<br>17 projects</div>
+  <div class="key"><span class="kp"></span>Prototype <span class="kf"></span>Final</div>
   <div class="foot">Multi-Disciplinary Design<br>University of Utah</div>
 </aside>
 
@@ -68,24 +67,58 @@ main{border-top:4px solid var(--ink)}
 .row h2{margin:0;font-weight:500;font-size:clamp(22px,2.4vw,30px);line-height:1.05;text-transform:uppercase}
 .row .note{margin-top:auto;font-size:13px;color:var(--grey);max-width:52ch}
 .ph{background:var(--ph);border:1px solid var(--ink);aspect-ratio:4/3;display:grid;place-items:center;font-size:11px;color:var(--grey);text-align:center;padding:8px}
-.row:hover{background:var(--ink);color:var(--bg)}
+.row:not(.g):hover{background:var(--ink);color:var(--bg)}
 .row:hover .t{border-color:var(--bg)}
 .row:hover .ph{border-color:var(--bg)}
 .row:hover .note{color:var(--bg)}
-.sub{grid-column:2 / -1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:10px 0 4px}
-.sub h3{grid-column:1/-1;margin:0;background:var(--pink);color:#111;font-weight:500;font-size:18px;padding:4px 8px;text-transform:uppercase}
-.sub .ph{aspect-ratio:1}
-.sub figcaption{font-size:11px;padding-top:4px}
-.sub figure{margin:0}
-.row:hover .sub figcaption{color:var(--bg)}
-@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr) minmax(0,40%)}.row .meta{grid-column:1/-1;display:flex;gap:10px;padding:0 0 6px}.sub{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.row{grid-template-columns:1fr}.row .t{min-height:0}.row .ph{margin-top:8px}.sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grp-h{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 12px;border-bottom:1px solid var(--ink);padding:6px 0;font-size:clamp(22px,2.4vw,30px);line-height:1.05;text-transform:uppercase;font-weight:500;scroll-margin-top:12px}
+.grp-h small{font-size:11px;text-transform:none;font-weight:400;padding-top:6px}
+.grp-h.proto,.row.proto{background:var(--pink)}
+.grp-h.final,.row.final{background:var(--blue)}
+.row.proto .note,.row.final .note{color:#111}
+.row .hd{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--ink);display:block}
+.cards{grid-column:2/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;padding:12px 0 4px}
+.row.g{cursor:pointer}
+.row .open{font-size:13px;margin-top:8px;display:inline-block;border:1px solid var(--ink);padding:3px 8px;align-self:flex-start}
+.row .ext{background:var(--pink);color:#111}.row .ext:hover{background:#111;color:#fff}
+.row.g:hover .open,.row.g.is-open .open{background:var(--ink);color:var(--bg)}
+.cards[hidden]{display:none}
+.gal{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));align-items:start}
+.gal iframe.wide{grid-column:1/-1;width:100%;aspect-ratio:16/10;border:1px solid var(--ink);background:#fff}
+.gal video.wide{grid-column:1/-1;width:100%;display:block;border:1px solid var(--ink);background:#000}
+.try{grid-column:1/-1;justify-self:start;border:1px solid var(--ink);padding:6px 12px;font-size:14px;background:var(--pink);color:#111}
+.try:hover{background:var(--ink);color:#fff}
+.row video.hd{background:#000}
+.row .asc{aspect-ratio:4/3;border:1px solid var(--ink);background:#fff;display:grid;place-items:center;overflow:hidden}
+.asc pre{margin:0;font:10px/1.1 "Space Mono",ui-monospace,Menlo,monospace;color:#b9bcc3}
+.asc .wt{color:#e10600;font-weight:700}
+.shot{all:unset;cursor:zoom-in;display:block}
+.shot img{width:100%;display:block;border:1px solid var(--ink);background:#fff}
+.shot span{display:block;font-size:11px;padding-top:4px}
+.shot:focus-visible{outline:3px solid var(--pink)}
+dialog{border:0;padding:0;max-width:94vw;max-height:94vh;background:transparent}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-width:94vw;max-height:88vh;display:block;cursor:zoom-out}
+dialog p{color:#fff;font-size:12px;margin:6px 0 0}
+.card{all:unset;cursor:pointer;position:relative;aspect-ratio:5/3;display:block;border:1px solid var(--ink)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card .bk{opacity:0;transition:opacity .15s}
+.card:hover .bk,.card:focus-visible .bk,.card.on .bk{opacity:1}
+.card:focus-visible{outline:3px solid var(--pink);outline-offset:1px}
+.row.proto .ph,.row.final .ph{background:rgba(255,255,255,.35)}
+aside nav a i{width:8px;height:8px;flex:none;align-self:center;margin-left:-14px;margin-right:6px;display:none}
+aside nav a.proto i{display:block;background:var(--pink)}aside nav a.final i{display:block;background:var(--blue)}
+aside nav{padding-left:14px}
+aside .key{font-size:12px;display:flex;align-items:center;gap:6px;margin-bottom:8px}aside .key span{width:10px;height:10px;display:inline-block}.kp{background:var(--pink)}.kf{background:var(--blue);margin-left:8px}
+@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr) minmax(0,40%)}.row .meta{grid-column:1/-1;display:flex;gap:10px;padding:0 0 6px}.cards{grid-column:1/-1}.grp-h{grid-template-columns:1fr}}
+@media(max-width:520px){.row{grid-template-columns:1fr}.row .t{min-height:0}.row .ph,.row .hd{margin-top:8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
   <div id="list"></div>
 
 <style>
 footer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0 40px;font-size:12px;border-top:4px solid var(--ink);margin-top:-1px}
 </style>
+  <dialog id="lb" aria-label="Enlarged image"><img alt=""><p></p></dialog>
   <footer><div>→ End of index</div><div>Ben Davie — Fall 2026. Image frames are placeholders until content is added.</div></footer>
 </main>
 </div>
@@ -93,31 +126,45 @@ footer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:1
 <script>
 {
 const P=[
- {id:"50-is",t:"50 I's",m:["Series","Week 1"]},
- {id:"embedment",t:"Embedment, Embodyment, and Expression",m:["Study"]},
- {id:"twinthesizer",t:"Twinthesizer + Digital Bibliography",m:["Object","Research"]},
- {id:"idea-drawings",t:"Idea Drawings",m:["Drawing"],sub:{t:"5 Prototypes",n:5}},
- {id:"stone-chords",t:"Stone Chords",m:["Prototype","Sound"]},
- {id:"xy-synth",t:"XY Movement Synth",m:["Prototype","Sound"]},
- {id:"amsterdam",t:"Amsterdam Trip Inspiration",m:["Research","Travel"]},
- {id:"ellis",t:"Ellis Musical Collaboration",m:["Collaboration","Music"]},
- {id:"icarus",t:"Icarus Study",m:["Study"]},
- {id:"flight-sim",t:"Flight Simulator Experience",m:["Experience"]},
- {id:"laser-synth",t:"Laser Synth",m:["Installation","Sound"]},
- {id:"final-board",t:"Final Board",m:["Presentation"]},
- {id:"zine",t:"Zine",m:["Print","Publication"]},
- {id:"spring",t:"Plans for Spring",m:["Next"]}
+ {id:"50-is",t:"50 I's",m:["Series","Weeks 1–3"],img:"img/50is/board.webp",alt:"The 50 I's cards laid out on the studio table",cards:50,note:"Invention, innovation, intervention: 50 hand-drawn cards. Hover or tap a card to flip it."},
+ {id:"embedment",t:"Embedment, Embodyment, and Expression",m:["Systems drawing","Week 5"],img:"img/02/header.webp",alt:"Systems drawing: Expression Oasis",note:"Design position statement and systems drawing: Expression Oasis, Embodiment City and Embedment Grounds.",gal:[["img/02/system.webp","Full systems drawing"],["img/02/position-1.webp","Design position statement"],["img/02/position-2.webp","Design position statement, text"],["img/02/system-notes.webp","Systems drawing: what it means for the project"]]},
+ {id:"twinthesizer",t:"Twinthesizer + Digital Bibliography",m:["Midterm","Week 7"],img:"img/03/header.webp",alt:"Twinthesizer prototype on a breadboard with an ultrasonic sensor",note:"Twinthesizer: made for 2. One player sets the pitch with a hand over a sensor, the other shapes the sound with buttons and a knob. Neither can make the music alone.",gal:[["img/03/build.webp","Twinthesizer prototype: Elegoo Mega, ultrasonic sensor, four buttons, knob"],["img/03/p01.webp","Cover"],["img/03/p02.webp","Digital bibliography"],["img/03/p03.webp","Digital bibliography, continued"],["img/03/p04.webp","Research findings and precedents"],["img/03/p06.webp","Design position"],["img/03/p07.webp","Initial discoveries"],["img/03/p08.webp","Design study model: Sound Playground"],["img/03/p09.webp","Sound Playground, midterm installation"],["img/03/p10.webp","Proof of concept: the Twinthesizer"],["img/03/p11.webp","Midterm pin-up"],["img/03/p12.webp","After the pin-up"]]},
+ {id:"idea-drawings",t:"Idea Drawings",m:["Drawing","Week 11"],img:"img/04/header.webp",alt:"Presenting the idea drawings at the pin-up",note:"Twelve idea drawings: site markups, chord building blocks, the hug synth, an XY synth and a storyboard.",gal:[["img/04/pinup.webp","Presenting the idea drawings at the pin-up"],["img/04/d01.webp","Site markup: campus aerial"],["img/04/d02.webp","Site markup: campus aerial"],["img/04/d03.webp","Bike noise maker"],["img/04/d04.webp","Chord building blocks: emotional mapping"],["img/04/d05.webp","Verbal communication translated to sound"],["img/04/d06.webp","XY synth noise combination, top-down view"],["img/04/d07.webp","Hug synth: music changes with proximity"],["img/04/d08.webp","Hanging rave installation, based on position"],["img/04/d09.webp","Storyboard"],["img/04/d10.webp","Waterways / sympathetic tone"],["img/04/d11.webp","Sure / unsure"],["img/04/d12.webp","Site markup: campus aerial"]]},
+ {id:"stone-chords",t:"Stone Chords",m:["Prototype","Weeks 11–13"],c:"proto",vid:"img/05/stone-chords.mp4",note:"Painted stones, one chord each. A camera reads the stones in order and plays their chords as wind. Move the stones, change the song.",gal:[["img/05/play.webp","Playing with the stones at the crit"],["img/05/screen-1.webp","Five stones: iii, iii, vii°, vi, IV in F♯"],["img/05/screen-2.webp","Three stones: vi, vii°, IV in C"]],link:["stone-chords/","Try Stone Chords (needs a camera)"]},
+ {id:"xy-synth",t:"XY Movement Synth",m:["Prototype","Week 11"],c:"proto",img:"img/06/header.webp",alt:"Overhead camera tracking two people on the floor",note:"An overhead camera tracks where you stand. The floor is split into four squares, each its own sound, and standing between them blends them.",gal:[["img/06/overhead.webp","Overhead tracking: two people, two sounds"],["img/06/app.webp","Floor XY app: camera, mat calibration, position and synth editor"],["img/06/mat.webp","Printed mat: four squares and corner markers"]]},
+ {id:"amsterdam",t:"Amsterdam Trip Inspiration",m:["Research","Week 7"],img:"img/07/header.webp",alt:"Mirror room of hanging coloured lights",note:"Museums, installations and furniture from a trip to Amsterdam, collected in the zine with quotes from the research.",gal:[["img/07/lights.webp", "Mirror room of hanging lights"], ["img/07/z01.webp", "Zine: Amsterdam inspiration, page 1"], ["img/07/z02.webp", "Zine: Amsterdam inspiration, page 2"], ["img/07/z03.webp", "Zine: Amsterdam inspiration, page 3"], ["img/07/z04.webp", "Zine: Amsterdam inspiration, page 4"], ["img/07/z05.webp", "Zine: Amsterdam inspiration, page 5"], ["img/07/z06.webp", "Zine: Amsterdam inspiration, page 6"], ["img/07/z07.webp", "Zine: Amsterdam inspiration, page 7"], ["img/07/z08.webp", "Zine: Amsterdam inspiration, page 8"], ["img/07/z09.webp", "Zine: Amsterdam inspiration, page 9"], ["img/07/z10.webp", "Zine: Amsterdam inspiration, page 10"], ["img/07/z11.webp", "Zine: Amsterdam inspiration, page 11"], ["img/07/z12.webp", "Zine: Amsterdam inspiration, page 12"], ["img/07/z13.webp", "Zine: Amsterdam inspiration, page 13"]]},
+ {id:"closer",t:"Closer",m:["Prototype","Week 11"],c:"proto",img:"img/08/header.webp",alt:"Closer prototype: cardboard board with yarn",note:"A cardboard and paper prototype tied to two balls of yarn.",gal:[["img/08/01.webp", "Closer: cardboard, paper and two balls of yarn"], ["img/08/02.webp", "Closer at the crit"]]},
+ {id:"ellis",t:"Ellis Musical Collaboration",m:["Collaboration","Week 8"],img:"img/09/header.webp",alt:"Ellis and Ben",note:"Teaming up with Ellis Ivory: LIVE IN COLOR, and the start of Ecstasy of Flight.",gal:[["img/09/01.webp", "Ellis and Ben"], ["img/09/02.webp", "LIVE IN COLOR poster"], ["img/09/03.webp", "LIVE IN COLOR flyer"], ["img/09/04.webp", "LIVE IN COLOR on stage"]]},
+ {id:"icarus",t:"Icarus Study",m:["Study"],img:"img/10/header.webp",alt:"Miro research board: Icarus in art, from Matisse to Michael Ayrton",note:"How do I convey allegory through a system of colour? A research board on Icarus in art, colour and myth.",gal:[["img/10/board.webp","The full Miro research board"],["img/10/01.webp","Daedalus and Icarus text"]],embed:"https://miro.com/app/live-embed/uXjVHuGVFXs=/?embedMode=view_only_without_ui",link:["https://miro.com/app/board/uXjVHuGVFXs=/","Open the Miro board"]},
+ {id:"flight-sim-v1",t:"Flight Simulator Experience v1",m:["Prototype","Week 13"],c:"proto",img:"img/11/header.webp",alt:"Scale model of the tent",note:"Tent patterns and a scale model.",gal:[["img/11/01.webp", "Tent v1: patterns and scale model"], ["img/11/02.webp", "Tent v1: patterns and scale model"], ["img/11/03.webp", "Tent v1: patterns and scale model"], ["img/11/04.webp", "Tent v1: patterns and scale model"], ["img/11/05.webp", "Tent v1: patterns and scale model"], ["img/11/06.webp", "Tent v1: patterns and scale model"], ["img/11/07.webp", "Tent v1: patterns and scale model"], ["img/11/08.webp", "Tent v1: patterns and scale model"]]},
+ {id:"flight-sim-v2",t:"Flight Simulator Experience v2",m:["Prototype","Week 14"],c:"proto",img:"img/12/header.webp",alt:"Tent v2 test hanging",note:"First full-size tests of the tent and ball.",gal:[["img/12/01.webp", "Tent v2: building it full size"], ["img/12/02.webp", "Tent v2: building it full size"], ["img/12/03.webp", "Tent v2: building it full size"], ["img/12/04.webp", "Tent v2: building it full size"]]},
+ {id:"flight-sim-v3",t:"Flight Simulator Experience v3",m:["Final","Week 15"],c:"final",img:"img/13/header.webp",alt:"Final installation with projection inside the tent",note:"Ecstasy of Flight: final assembly in the room, with projections inside the tent.",gal:[["img/13/b01.webp", "Building the final tent"], ["img/13/b02.webp", "Building the final tent"], ["img/13/b03.webp", "Building the final tent"], ["img/13/b04.webp", "Building the final tent"], ["img/13/b05.webp", "Building the final tent"], ["img/13/b06.webp", "Building the final tent"], ["img/13/01.webp", "Final assembly, week 15"], ["img/13/02.webp", "Final assembly, week 15"], ["img/13/03.webp", "Final assembly, week 15"], ["img/13/04.webp", "Final assembly, week 15"], ["img/13/05.webp", "Final assembly, week 15"], ["img/13/06.webp", "Final assembly, week 15"], ["img/13/07.webp", "Final assembly, week 15"], ["img/13/08.webp", "Final assembly, week 15"], ["img/13/09.webp", "Final assembly, week 15"]]},
+ {id:"laser-synth",t:"Laser Synth",m:["Final","Video"],c:"final",vid:"img/laser/laser-synth.mp4",note:"Hands passing through a blue laser line trigger different sounds depending on where they cross. Screen recording of the live camera view and mixer."},
+ {id:"final-board",t:"Final Board",m:["Final"],c:"final",img:"img/15/header.webp",alt:"Final board",note:"Description to come.",gal:[["img/15/01.webp", "Final board"]]},
+ {id:"zine",t:"Zine",m:["Final","Print"],c:"final",ascii:"img/16/wings.json",img:"img/16/header.webp",alt:"ASCII wings from the Ecstasy of Flight zine",note:"The semester as a zine.",link:["https://auxo.love/ecstasyofflight/","Read the zine"]},
+ {id:"spring",t:"Plans for Spring",m:["Next"],img:"img/17/header.webp",alt:"Letter: plans for spring",note:"A letter to Milad on what comes next: a permanent, weatherproof playground in Salt Lake City built around duet interaction.",gal:[["img/17/01.webp", "Plans for spring, page 1"], ["img/17/02.webp", "Plans for spring, page 2"]]}
 ];
-const pad=i=>String(i+1).padStart(2,"0");
-document.getElementById("nav").innerHTML='<div class="grp">'+P.map((p,i)=>
- `<a href="#${p.id}"><span>${pad(i)}</span>${p.t}</a>`+(p.sub?`<a class="sub" href="#${p.id}-sub">${p.sub.t}</a>`:"")).join("")+'</div>';
-document.getElementById("list").innerHTML=P.map((p,i)=>`
-<article class="row" id="${p.id}">
+let k=0;P.forEach(p=>{if(!p.g)p.n=String(++k).padStart(2,"0")});
+document.getElementById("nav").innerHTML='<div class="grp">'+P.filter(p=>!p.g).map(p=>
+ `<a href="#${p.id}" class="${p.c||""}"><i></i><span>${p.n}</span>${p.t}</a>`).join("")+'</div>';
+document.getElementById("list").innerHTML=P.map(p=>p.g?`<div class="grp-h ${p.g}" id="${p.id}"><small>→ ${p.g==="proto"?"Pink":"Blue"}</small><div>${p.t}</div></div>`:`
+<article class="row ${p.c||""}${p.cards||p.gal||p.vid?" g":""}" id="${p.id}">
  <div class="meta">${p.m.map(x=>`<div>${x}</div>`).join("")}</div>
- <div class="t"><div class="n">${pad(i)}</div><h2>${p.t}</h2><div class="note">Description to come.</div></div>
- <div class="ph">Image / video</div>
- ${p.sub?`<div class="sub" id="${p.id}-sub"><h3>${p.sub.t}:</h3>${Array.from({length:p.sub.n},(_,k)=>`<figure><div class="ph">Prototype ${k+1}</div><figcaption>(${String.fromCharCode(65+k)}): Untitled</figcaption></figure>`).join("")}</div>`:""}
+ <div class="t"><div class="n">${p.n}</div><h2>${p.t}</h2>${p.cards||p.gal||p.vid?`<div class="open">+ Open</div>`:p.link?`<a class="open ext" href="${p.link[0]}">${p.link[1]} →</a>`:""}<div class="note">${p.note||"Description to come."}</div></div>
+ ${p.ascii?`<div class="hd asc" data-src="${p.ascii}" role="img" aria-label="${p.alt||""}"><pre></pre></div>`:p.vid?`<video class="hd" src="${p.vid}" muted autoplay loop playsinline aria-label="${p.t} preview"></video>`:p.img?`<img class="hd" src="${p.img}" alt="${p.alt||""}">`:`<div class="ph">Image / video</div>`}
+ ${p.cards?`<div class="cards" hidden>${Array.from({length:p.cards},(_,i)=>{const n=String(i+1).padStart(2,"0");return `<button class="card" aria-label="Card ${i+1}, flip"><img src="img/50is/f${n}.webp" alt="Card ${i+1} front" loading="lazy"><img class="bk" src="img/50is/b${n}.webp" alt="Card ${i+1} back" loading="lazy"></button>`}).join("")}</div>`:""}
+ ${p.vid||p.gal?`<div class="cards gal${p.vid&&!p.gal?" vid":""}" hidden>${p.embed&&/(^|\.)auxo\.love$/.test(location.hostname)?`<iframe class="wide" src="${p.embed}" title="${p.t} board" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen loading="lazy"></iframe>`:""}${p.vid?`<video class="wide" src="${p.vid}" controls playsinline preload="metadata"></video>`:""}${(p.gal||[]).map(([src,a])=>`<button class="shot" aria-label="Enlarge: ${a}"><img src="${src}" alt="${a}" loading="lazy"><span>${a}</span></button>`).join("")}${p.link?`<a class="try" href="${p.link[0]}">${p.link[1]} →</a>`:""}</div>`:""}
 </article>`).join("");
+const lb=document.getElementById("lb"),lbImg=lb.querySelector("img"),lbCap=lb.querySelector("p");lb.addEventListener("click",()=>lb.close());
+const tog=(r,o)=>{const c=r.querySelector(".cards");if(!c)return;o=o??c.hidden;c.hidden=!o;r.classList.toggle("is-open",o);const b=r.querySelector(".open");b.textContent=o?"– Close":"+ Open";if(!o)c.querySelectorAll("video").forEach(v=>v.pause())};
+document.getElementById("list").addEventListener("click",e=>{if(e.target.closest("video,iframe,.try"))return;const c=e.target.closest(".card");if(c){c.classList.toggle("on");return}const sh=e.target.closest(".shot");if(sh){const i=sh.querySelector("img");lbImg.src=i.src;lbImg.alt=i.alt;lbCap.textContent=i.alt;lb.showModal();return}const r=e.target.closest(".row.g");if(r)tog(r)});
+const fromHash=()=>{const r=document.getElementById(location.hash.slice(1));if(r&&r.classList.contains("g"))tog(r,true)};addEventListener("hashchange",fromHash);fromHash();
+const RMq=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.querySelectorAll(".asc").forEach(box=>{const pre=box.querySelector("pre");
+ fetch(box.dataset.src).then(r=>r.json()).then(d=>{
+  const fit=()=>{pre.style.fontSize="10px";const r=pre.getBoundingClientRect();if(!r.width)return;const k=Math.min(box.clientWidth*.88/r.width,box.clientHeight*.88/r.height);pre.style.fontSize=(10*k)+"px"};
+  pre.innerHTML=d.html;fit();new ResizeObserver(fit).observe(box);if(document.fonts)document.fonts.ready.then(fit);
+ }).catch(()=>{})});
 const links=[...document.querySelectorAll("#nav a:not(.sub)")];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-40% 0px -55% 0px"});
 document.querySelectorAll(".row").forEach(r=>io.observe(r));

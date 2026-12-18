@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff">
+<title>Stone Chords</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Doto:wght@500..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111; --paper:#fff; --dot:#e6e7e8; --mute:#6d6e71; --green:#3d9350;
+  --display:"Archivo",system-ui,sans-serif; --dots:"Doto",ui-monospace,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:500 14px/1.45 var(--display);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:22px 28px 18px;border-bottom:2px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand h1{margin:0;font:900 34px/.9 var(--display);font-stretch:125%;letter-spacing:-.01em;text-transform:uppercase}
+.brand .tiles{display:grid;grid-template-columns:repeat(4,13px);gap:3px}
+.brand .tiles i{width:13px;height:13px;border-radius:4px;border:1.5px solid var(--ink)}
+header .sub{font:900 16px/1 var(--dots);color:#c4c5c6;letter-spacing:.06em;text-transform:uppercase}
+main{flex:1;display:flex;flex-direction:column;gap:16px;padding:20px 28px 28px;max-width:1280px;width:100%;margin:0 auto}
+.stage{position:relative;background:#f6f6f6;border:2px solid var(--ink);border-radius:22px;overflow:hidden;width:min(100%,calc(66vh * var(--a,1.7778)));aspect-ratio:var(--a,1.7778);margin:0 auto}
+.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.stage img{display:none}
+#ov{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
+.now{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;
+  pointer-events:none;transition:opacity .6s,transform .6s}
+.now.hide{opacity:0;transform:translateY(-6px)}
+.now .nm{font:900 16px/1 var(--dots);letter-spacing:.02em}
+.now .em{font:800 11px/1 var(--display);font-stretch:125%;text-transform:uppercase;color:var(--mute);letter-spacing:.04em}
+.msg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;font-weight:600}
+.msg.show{display:flex}
+.msg .r{display:flex;gap:8px}
+.tile{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 5px;border:2px solid var(--ink);border-radius:9px;font:900 14px/1 var(--display);font-stretch:125%;flex:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,select{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font:700 13px var(--display);cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--ink);color:var(--paper);min-width:104px}
+button.primary.on{background:var(--green)}
+select{-webkit-appearance:none;appearance:none;padding-right:30px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center}
+label.f{display:flex;align-items:center;gap:8px;font:800 11px/1 var(--display);font-stretch:125%;text-transform:uppercase;letter-spacing:.04em}
+#camSel{max-width:220px}
+.spacer{flex:1}
+.seq{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-height:44px;padding:10px 14px;border:2px solid var(--ink);border-radius:22px}
+.seq .lbl{font:800 11px/1 var(--display);font-stretch:125%;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.seq .it{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border:2px solid transparent;border-radius:999px;transition:border-color .3s,background .3s}
+.seq .it b{font:900 13px/1 var(--dots)}
+.seq .it.on{border-color:var(--ink);background:#f6f6f6}
+.seq .empty{color:var(--mute);font-size:12px;font-weight:600}
+#pick{position:fixed;z-index:9;display:none;gap:8px;padding:8px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;transform:translate(-50%,12px)}
+#pick.show{display:flex}
+#pick button{padding:0;width:38px;height:38px;border-radius:12px;font:900 13px/1 var(--display);font-stretch:125%}
+@media (max-width:700px){
+  header{padding:16px 16px 14px} .brand h1{font-size:24px} header .sub{display:none}
+  main{padding:14px 12px 20px;gap:12px}
+  button,select{padding:7px 12px;font-size:12px} select{padding-right:28px}
+  .now{left:8px;top:8px;padding:4px 12px 4px 4px} .now .tile{min-width:24px;height:24px;font-size:12px} .now .nm{font-size:13px}
+  #camSel{max-width:150px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="tiles" id="brandTiles"></div><h1>Stone Chords</h1></div>
+  <span class="sub">place · listen · drift</span>
+</header>
+<main>
+  <div class="stage" id="stage">
+    <video id="video" playsinline muted autoplay></video><img id="still" alt="">
+    <canvas id="ov"></canvas>
+    <div class="now hide" id="now"><span class="tile" id="nowTile">I</span><div><div class="nm" id="nowName">Cmaj9</div><div class="em" id="nowEm">home</div></div></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="bar">
+    <button class="primary" id="play">Play</button>
+    <label class="f">Key <select id="keySel"></select></label>
+    <label class="f">Pace <select id="paceSel"><option value="6">6 s</option><option value="9">9 s</option><option value="12">12 s</option><option value="16">16 s</option></select></label>
+    <span class="spacer"></span>
+    <label class="f">Camera <select id="camSel"><option value="">—</option></select></label>
+  </div>
+  <div class="seq" id="seq"></div>
+</main>
+<div id="pick"></div>
+
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+/* ── the rocks ─────────────────────────────────────────────── */
+const CH = {
+  I:    {deg:0,  iv:[0,4,7,11,14], sfx:'maj9', color:'#f0c4cf', ink:'#111', em:'home',       cam:[[77,12,-8],[85,11,-9]]},
+  'ii°':{deg:2,  iv:[0,3,6,10],    sfx:'ø7',   color:'#b9cf8f', ink:'#111', em:'unease',     cam:[[73,-6,11],[91,-8,9]]},
+  iii:  {deg:4,  iv:[0,3,7,10],    sfx:'m7',   color:'#c4ecf8', ink:'#111', em:'wistful',    cam:[[87,-6,-13],[98,-10,-3]]},
+  IV:   {deg:5,  iv:[0,4,7,11,14], sfx:'maj9', color:'#c0392f', ink:'#fff', em:'hopeful',    cam:[[44,28,11],[42,39,25]]},
+  V:    {deg:7,  iv:[0,4,7,10,14], sfx:'9',    color:'#6a7fd6', ink:'#fff', em:'tension',    cam:[[59,13,-39],[72,8,-40]]},
+  vi:   {deg:9,  iv:[0,3,7,10,14], sfx:'m9',   color:'#b3a8e6', ink:'#111', em:'melancholy', cam:[[73,13,-25],[88,6,-17]]},
+  'vii°':{deg:11,iv:[0,3,6,10],    sfx:'ø7',   color:'#f3df72', ink:'#111', em:'restless',   cam:[[89,-4,32]]},
+};
+const KEYS=Object.keys(CH);
+const NOTE=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+let key=0, pace=9, camId=null;
+try{ const d=JSON.parse(localStorage.getItem('sc3')||'{}'); if(d.key!=null) key=d.key; if(d.pace) pace=d.pace; if(d.camId) camId=d.camId; }catch(e){}
+const store=()=>{ try{ localStorage.setItem('sc3',JSON.stringify({key,pace,camId})); }catch(e){} };
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+const rgba=(h,a)=>{ const n=parseInt(h.slice(1),16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; };
+const tileHTML=k=>`<span class="tile" style="background:${CH[k].color};color:${CH[k].ink}">${k}</span>`;
+$('brandTiles').innerHTML=KEYS.map(k=>`<i style="background:${CH[k].color}"></i>`).join('');
+
+/* ── wind synth ─────────────────────────────────────────────── */
+let ac=null, out, rev, noise, bed=null;
+function audio(){
+  if(ac){ if(ac.state!=='running') ac.resume(); return; }
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  try{ const a=new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA'); a.loop=true; a.volume=.01; a.play().catch(()=>{}); }catch(e){}
+  const comp=ac.createDynamicsCompressor(); comp.threshold.value=-14; comp.ratio.value=2.5;
+  out=ac.createGain(); out.gain.value=.9; out.connect(comp); comp.connect(ac.destination);
+  // long, soft reverb (open air)
+  const conv=ac.createConvolver(), len=ac.sampleRate*5, ir=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){ const d=ir.getChannelData(c); let lp=0; for(let i=0;i<len;i++){ const t=i/len; lp+=((Math.random()*2-1)-lp)*(.35-.28*t); d[i]=lp*Math.pow(1-t,2.2)*(i<ac.sampleRate*.04?i/(ac.sampleRate*.04):1); } }
+  conv.buffer=ir; rev=ac.createGain(); rev.gain.value=.55; rev.connect(conv); conv.connect(out);
+  noise=ac.createBuffer(1,ac.sampleRate*8,ac.sampleRate); const nd=noise.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+}
+function lfo(freq,depth,target,t,end){ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=freq; g.gain.value=depth; o.connect(g); g.connect(target); o.start(t); o.stop(end); }
+function noiseSrc(t,end){ const s=ac.createBufferSource(); s.buffer=noise; s.loop=true; s.start(t,Math.random()*7); s.stop(end); return s; }
+
+// the air itself: gusting filtered noise that runs while playing
+let gust=0, gustTimer=null;
+function startBed(){
+  const t=ac.currentTime, end=t+36000;
+  const s=noiseSrc(t,end), lp=ac.createBiquadFilter(), hi=ac.createBiquadFilter(), g=ac.createGain(), gh=ac.createGain();
+  lp.type='lowpass'; lp.frequency.value=500; lp.Q.value=.6; hi.type='bandpass'; hi.frequency.value=2200; hi.Q.value=.9;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.16,t+3); gh.gain.value=.015;
+  s.connect(lp); lp.connect(g); s.connect(hi); hi.connect(gh); g.connect(out); g.connect(rev); gh.connect(out); gh.connect(rev);
+  bed={s,lp,hi,g,gh};
+  const step=()=>{ const n=ac.currentTime; gust=Math.random();
+    g.gain.setTargetAtTime(.06+gust*.2, n, 1.4); lp.frequency.setTargetAtTime(260+gust*900, n, 1.6);
+    hi.frequency.setTargetAtTime(1600+Math.random()*1800, n, 2); gh.gain.setTargetAtTime(.006+gust*.03, n, 1.4); };
+  step(); gustTimer=setInterval(step,1700);
+}
+function stopBed(){ if(!bed) return; clearInterval(gustTimer); const t=ac.currentTime; bed.g.gain.setTargetAtTime(0,t,.8); bed.gh.gain.setTargetAtTime(0,t,.8); bed.s.stop(t+4); bed=null; }
+
+// a pitched wind voice: noise through two narrow band-passes, with slow pitch drift and breathing
+function whistle(m,t,dur,vel){
+  const f=mtof(m), atk=Math.min(3.2,dur*.45), rel=5, end=t+dur+rel+.5;
+  const s=noiseSrc(t,end), b1=ac.createBiquadFilter(), b2=ac.createBiquadFilter(), breath=ac.createGain(), env=ac.createGain();
+  b1.type=b2.type='bandpass'; b1.frequency.value=b2.frequency.value=f; b1.Q.value=b2.Q.value=28;
+  lfo(.07+Math.random()*.12, f*.004, b1.frequency, t, end); lfo(.07+Math.random()*.12, f*.004, b2.frequency, t, end);
+  breath.gain.value=.7; lfo(.15+Math.random()*.35,.3,breath.gain,t,end);
+  const amp=vel*10*Math.sqrt(440/f);
+  env.gain.setValueAtTime(0,t); env.gain.linearRampToValueAtTime(amp,t+atk); env.gain.setValueAtTime(amp,t+dur); env.gain.setTargetAtTime(0,t+dur,rel/3.5);
+  s.connect(b1); b1.connect(b2); b2.connect(breath); breath.connect(env);
+  // a faint pure core so the chord reads clearly under the air
+  const o=ac.createOscillator(), og=ac.createGain(); o.type='sine'; o.frequency.value=f; og.gain.value=vel*.22; lfo(.09,f*.003,o.frequency,t,end);
+  o.connect(og); og.connect(breath); o.start(t); o.stop(end);
+  const pan=ac.createStereoPanner? ac.createStereoPanner() : null;
+  if(pan){ pan.pan.value=(Math.random()-.5)*.9; env.connect(pan); pan.connect(out); pan.connect(rev); } else { env.connect(out); env.connect(rev); }
+}
+function drone(m,t,dur){
+  const end=t+dur+6, o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.value=mtof(m);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.09,t+Math.min(4,dur*.5)); g.gain.setValueAtTime(.09,t+dur); g.gain.setTargetAtTime(0,t+dur,1.6);
+  o.connect(g); g.connect(out); g.connect(rev); o.start(t); o.stop(end);
+}
+// wind chimes stirred when a new stone is reached
+function chime(m,t){
+  const f=mtof(m); [[1,.05,3.5],[2.76,.02,1.8],[5.4,.008,.9]].forEach(([r,a,d])=>{
+    const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=f*r; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(a,t+.004);
+    g.gain.setTargetAtTime(0,t+.01,d/4); o.connect(g); g.connect(out); g.connect(rev); o.start(t); o.stop(t+d+.5); });
+}
+let prevV=null;
+function voice(k,center){
+  const c=CH[k], root=(key+c.deg)%12, pcs=c.iv.map(i=>(root+i)%12); let best=null,bc=1e9;
+  for(let r=0;r<pcs.length;r++){ const rot=pcs.slice(r).concat(pcs.slice(0,r));
+    for(let sh=-12;sh<=12;sh+=12){ let n=Math.round(center-7+sh); while(((n%12)+12)%12!==rot[0]) n++;
+      const ns=[n]; for(let i=1;i<rot.length;i++){ let x=ns[i-1]+1; while(((x%12)+12)%12!==rot[i]) x++; ns.push(x); }
+      const avg=ns.reduce((a,b)=>a+b,0)/ns.length; let cost=Math.abs(avg-center)*.7+(ns[ns.length-1]-ns[0])*.15+(ns[0]<52?20:0);
+      if(prevV) for(const x of ns) cost+=Math.min(...prevV.map(p=>Math.abs(p-x)))*.6;
+      if(cost<bc){bc=cost;best=ns;} } }
+  return prevV=best;
+}
+
+
+/* ── tracking ──────────────────────────────────────────────── */
+// each track is a rock the camera has seen; positions are smoothed and it fades in/out instead of popping
+let tracks=[], tid=1;
+const live=()=>tracks.filter(t=>t.conf>=3);
+function ordered(){
+  const ts=live(); if(ts.length<2) return ts;
+  const hs=ts.map(t=>t.ry*2).sort((a,b)=>a-b), mh=hs[hs.length>>1]||.15;
+  const rows=[]; for(const t of ts.slice().sort((a,b)=>a.y-b.y)){
+    const r=rows[rows.length-1]; if(r && t.y-r.y < mh*.6){ r.items.push(t); r.y=r.items.reduce((s,z)=>s+z.y,0)/r.items.length; } else rows.push({y:t.y,items:[t]}); }
+  return rows.flatMap(r=>r.items.sort((a,b)=>a.x-b.x));
+}
+
+/* ── sequencer ─────────────────────────────────────────────── */
+let playing=false, nextT=0, step=0, timer=null; const q=[];
+function tick(){
+  while(nextT<ac.currentTime+.2){
+    const seq=ordered();
+    if(seq.length){
+      const s=seq[step%seq.length], c=CH[s.k], t=nextT, d=pace;
+      const ns=voice(s.k,66), v=.5/Math.sqrt(ns.length);
+      ns.forEach(n=>whistle(n,t,d,v));
+      let r=36+(key+c.deg)%12; if(r>43) r-=12; drone(r,t,d);
+      ns.forEach(n=>chime(n+24, t+.4+Math.random()*2.2));
+      q.push({t,id:s.id,k:s.k,d});
+    }
+    nextT+=pace; step++;
+  }
+}
+const playBtn=$('play');
+playBtn.onclick=()=>{
+  audio();
+  if(playing){ playing=false; clearInterval(timer); q.length=0; cur=null; $('now').classList.add('hide'); stopBed();
+    playBtn.classList.remove('on'); playBtn.textContent='Play';
+    const t=ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value,t); out.gain.linearRampToValueAtTime(0,t+1.2); out.gain.setValueAtTime(.9,t+9);
+  } else { const t=ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(.9,t);
+    playing=true; step=0; prevV=null; nextT=t+.1; startBed(); timer=setInterval(tick,50); tick();
+    playBtn.classList.add('on'); playBtn.textContent='Playing'; }
+};
+const keySel=$('keySel'), paceSel=$('paceSel'), camSel=$('camSel');
+NOTE.forEach((n,i)=>keySel.add(new Option(n,i))); keySel.value=key; paceSel.value=pace;
+keySel.onchange=()=>{ key=+keySel.value; prevV=null; store(); };
+paceSel.onchange=()=>{ pace=+paceSel.value; store(); };
+
+/* ── stage ─────────────────────────────────────────────────── */
+const stage=$('stage'), video=$('video'), still=$('still'), ov=$('ov'), o=ov.getContext('2d'), msg=$('msg'), pick=$('pick');
+let DPR=1, W=1, H=1;
+function layout(){ DPR=Math.min(2,devicePixelRatio||1); const r=stage.getBoundingClientRect(); W=r.width; H=r.height; ov.width=W*DPR; ov.height=H*DPR; }
+function setAspect(a){ stage.style.setProperty('--a',String(a)); requestAnimationFrame(layout); }
+addEventListener('resize',()=>setTimeout(layout,60));
+
+/* ── colour → rock detection ───────────────────────────────── */
+function lab(r,gg,b){
+  const f=c=>{ c/=255; return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4); }, R=f(r),G=f(gg),B=f(b);
+  let x=(R*.4124+G*.3576+B*.1805)/.95047, y=R*.2126+G*.7152+B*.0722, z=(R*.0193+G*.1192+B*.9505)/1.08883;
+  const h=t=>t>.008856?Math.cbrt(t):7.787*t+16/116; x=h(x); y=h(y); z=h(z); return [116*y-16,500*(x-y),200*(y-z)];
+}
+let cal;
+const resetCal=()=>{ cal={refs:{},not:[]}; KEYS.forEach(k=>cal.refs[k]=CH[k].cam.map(a=>a.slice())); };
+resetCal(); try{ const d=JSON.parse(localStorage.getItem('sc5cal')||'null'); if(d&&d.refs&&KEYS.every(k=>d.refs[k])) cal=d; }catch(e){}
+const saveCal=()=>{ try{ localStorage.setItem('sc5cal',JSON.stringify(cal)); }catch(e){} };
+const dist=(p,q2)=>{ const a=(p[0]-q2[0])*.35, b=p[1]-q2[1], c=p[2]-q2[2]; return Math.sqrt(a*a+b*b+c*c); };
+function nearestChord(m){
+  let best=null, bd=1e9; for(const k of KEYS) for(const r of cal.refs[k]){ const d=dist(m,r); if(d<bd){bd=d;best=k;} }
+  for(const r of cal.not) if(dist(m,r)<bd) return null;
+  return bd<26? best : null;
+}
+const sm=document.createElement('canvas'), smc=sm.getContext('2d',{willReadFrequently:true});
+let source=null, lastBlobs=[], lastComp=null;
+function srcEl(){ return source==='photo'? {el:still,w:still.naturalWidth,h:still.naturalHeight} : {el:video,w:video.videoWidth,h:video.videoHeight}; }
+function median(arr){ const a=Array.from(arr).sort((x,y)=>x-y); return a[a.length>>1]; }
+const BG_STATIC=[[95,1,-4],[57,6,5],[18,0,0],[40,0,0],[62,0,0]];
+function analyze(){
+  const S=srcEl(); if(!S.w) return;
+  const SW=320, SH=Math.round(320*S.h/S.w), N=SW*SH; sm.width=SW; sm.height=SH;
+  smc.drawImage(S.el,0,0,SW,SH); const px=smc.getImageData(0,0,SW,SH).data;
+  const L=new Float32Array(N), A=new Float32Array(N), B=new Float32Array(N);
+  for(let i=0,p=0;i<N;i++,p+=4){ const l=lab(px[p],px[p+1],px[p+2]); L[i]=l[0]; A[i]=l[1]; B[i]=l[2]; }
+  // 1. learn the surfaces in view (paper, table, laptop, bag…): big uniform areas that aren't rock-coloured
+  const rockRefs=[]; KEYS.forEach((k,ki)=>cal.refs[k].forEach(r=>rockRefs.push([r,ki])));
+  const C=12, clusters=[];
+  for(let cy=0;cy+C<=SH;cy+=C) for(let cx=0;cx+C<=SW;cx+=C){ const l=[],a=[],b=[];
+    for(let y=cy;y<cy+C;y+=2) for(let x=cx;x<cx+C;x+=2){ const i=y*SW+x; l.push(L[i]); a.push(A[i]); b.push(B[i]); }
+    const m=[median(l),median(a),median(b)];
+    if(rockRefs.some(([r])=>dist(m,r)<9)) continue;
+    let c=clusters.find(c=>dist(c.m,m)<7);
+    if(c){ c.n++; for(let t=0;t<3;t++) c.m[t]+=(m[t]-c.m[t])/c.n; } else clusters.push({m:m.slice(),n:1}); }
+  const bgRefs=BG_STATIC.concat(cal.not, clusters.filter(c=>c.n>=6).sort((u,v)=>v.n-u.n).slice(0,14).map(c=>c.m));
+  // 2. every pixel: nearest rock colour vs nearest surface colour
+  const lbl=new Int8Array(N).fill(-1);
+  for(let i=0;i<N;i++){ const m=[L[i],A[i],B[i]];
+    let rb=1e9, rk=-1; for(const [r,ki] of rockRefs){ const d=dist(m,r); if(d<rb){rb=d;rk=ki;} }
+    if(rb>20) continue;
+    let bb=1e9; for(const r of bgRefs){ const d=dist(m,r); if(d<bb) bb=d; }
+    if(rb<bb*.92) lbl[i]=rk; }
+  // 3. drop isolated speckle
+  const cl=new Int8Array(N).fill(-1);
+  for(let y=1;y<SH-1;y++) for(let x=1;x<SW-1;x++){ const i=y*SW+x, k=lbl[i]; if(k<0) continue; let c=0;
+    for(const d of [-SW-1,-SW,-SW+1,-1,1,SW-1,SW,SW+1]) if(lbl[i+d]===k) c++; if(c>=4) cl[i]=k; }
+  // 4. connected pieces per colour, then join pieces of the same colour that touch (numerals split rocks)
+  const comp=new Int32Array(N).fill(-1), pieces=[], st=[];
+  for(let i=0;i<N;i++){ const k=cl[i]; if(k<0||comp[i]>=0) continue; const id=pieces.length, pix=[]; st.push(i); comp[i]=id;
+    let x0=1e9,y0=1e9,x1=0,y1=0;
+    while(st.length){ const j=st.pop(), x=j%SW, y=(j/SW)|0; pix.push(j); if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y;
+      for(const q2 of [x>0?j-1:-1, x<SW-1?j+1:-1, j-SW, j+SW]) if(q2>=0&&q2<N&&cl[q2]===k&&comp[q2]<0){ comp[q2]=id; st.push(q2); } }
+    if(pix.length>=6) pieces.push({k,pix,x0,y0,x1,y1}); }
+  for(let i=0;i<pieces.length;i++) for(let j=pieces.length-1;j>i;j--){ const a=pieces[i], b=pieces[j], g=4;
+    if(a.k===b.k && a.x0-g<=b.x1 && b.x0-g<=a.x1 && a.y0-g<=b.y1 && b.y0-g<=a.y1){
+      a.pix=a.pix.concat(b.pix); a.x0=Math.min(a.x0,b.x0); a.y0=Math.min(a.y0,b.y0); a.x1=Math.max(a.x1,b.x1); a.y1=Math.max(a.y1,b.y1); pieces.splice(j,1); j=pieces.length; } }
+  // 5. rock-shaped pieces only (fill the numeral holes first)
+  let rocks=[];
+  for(const pc of pieces){
+    const bw=pc.x1-pc.x0+1, bh=pc.y1-pc.y0+1;
+    if(pc.x0<=3||pc.y0<=3||pc.x1>=SW-4||pc.y1>=SH-4) continue;            // cut off by the frame edge
+    if(Math.max(bw,bh)/Math.min(bw,bh)>2.2) continue;
+    const box=new Uint8Array(bw*bh); for(const j of pc.pix) box[((j/SW|0)-pc.y0)*bw+(j%SW-pc.x0)]=1;
+    const out=new Uint8Array(bw*bh), s2=[]; for(let x=0;x<bw;x++){ s2.push(x,(bh-1)*bw+x); } for(let y=0;y<bh;y++){ s2.push(y*bw,y*bw+bw-1); }
+    while(s2.length){ const j=s2.pop(); if(out[j]||box[j]) continue; out[j]=1; const x=j%bw; if(x>0) s2.push(j-1); if(x<bw-1) s2.push(j+1); if(j>=bw) s2.push(j-bw); if(j<bw*bh-bw) s2.push(j+bw); }
+    const filled=[]; for(let j=0;j<bw*bh;j++) if(!out[j]) filled.push((pc.y0+((j/bw)|0))*SW+pc.x0+j%bw);
+    const n=filled.length;
+    if(n<N*.0012||n>N*.08) continue;
+    if(n/(bw*bh)<.55) continue;
+    let mx=0,my=0; for(const j of filled){ mx+=j%SW; my+=(j/SW)|0; } mx/=n; my/=n; let xx=0,yy=0,xy=0;
+    for(const j of filled){ const dx=j%SW-mx, dy=((j/SW)|0)-my; xx+=dx*dx; yy+=dy*dy; xy+=dx*dy; } xx/=n; yy/=n; xy/=n;
+    const tr=(xx+yy)/2, dd=Math.sqrt(((xx-yy)/2)**2+xy*xy), pl=[],pa=[],pb=[]; for(const j of pc.pix){ pl.push(L[j]); pa.push(A[j]); pb.push(B[j]); }
+    rocks.push({k:KEYS[pc.k],n,sol:n/(bw*bh),x:(mx+.5)/SW,y:(my+.5)/SH,ang:.5*Math.atan2(2*xy,xx-yy),ra:2*Math.sqrt(tr+dd)/SW,rb:2*Math.sqrt(Math.max(.01,tr-dd))/SW,lab:[median(pl),median(pa),median(pb)],aspect:SW/SH});
+  }
+  // one of each colour: if a colour shows up twice, keep the bigger one
+  if(rocks.length>2){ const med=median(rocks.map(b=>b.n)); rocks=rocks.filter(b=>b.n>med*.3 && b.n<med*3); }
+  if(rocks.length>2){ const med=median(rocks.map(b=>b.n)); const score=r=>r.sol-Math.abs(Math.log(r.n/med))*.5;
+    const best={}; for(const r of rocks) if(!best[r.k]||score(best[r.k])<score(r)) best[r.k]=r; rocks=Object.values(best); }
+  lastBlobs=rocks;
+  update(rocks, SW/SH);
+}
+function update(rocks, asp){
+  const used=new Set();
+  for(const b of rocks){
+    let best=null,bd=.1;
+    for(const t of tracks){ if(used.has(t)) continue; const d=Math.hypot(t.tx-b.x,t.ty-b.y); if(d<bd){bd=d;best=t;} }
+    // ellipse in normalised stage units (x radius relative to width, y relative to height)
+    const rx=Math.hypot(b.ra*Math.cos(b.ang), b.rb*Math.sin(b.ang)), ry=Math.hypot(b.ra*Math.sin(b.ang), b.rb*Math.cos(b.ang))*asp;
+    if(best){ used.add(best);
+      best.tx=b.x; best.ty=b.y; best.trx=rx; best.try_=ry; best.conf=Math.min(best.conf+1,8); best.miss=0;
+      if(b.k!==best.k){ best.vote=(best.vote&&best.vote.k===b.k)? {k:b.k,n:best.vote.n+1} : {k:b.k,n:1}; if(best.vote.n>=4){ best.k=b.k; best.vote=null; } } else best.vote=null;
+    } else { const t={id:tid++,k:b.k,x:b.x,y:b.y,tx:b.x,ty:b.y,rx:rx*.6,ry:ry*.6,trx:rx,try_:ry,conf:source==='photo'?3:1,miss:0,a:0,born:performance.now()};
+      tracks.push(t); used.add(t); }
+  }
+  for(const t of tracks) if(!used.has(t)){ t.miss++; t.conf=Math.max(0,t.conf-1); }
+  tracks=tracks.filter(t=>t.miss<(source==='photo'?1:10) || t.a>.02);
+}
+
+/* ── camera ────────────────────────────────────────────────── */
+let stream=null, scanTimer=null;
+async function listCams(){
+  const cams=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+  camSel.innerHTML=''; cams.forEach((d,i)=>camSel.add(new Option(d.label||`Camera ${i+1}`, d.deviceId))); camSel.value=camId||''; return cams;
+}
+async function startCam(id){
+  msg.classList.remove('show');
+  try{
+    if(stream) stream.getTracks().forEach(t=>t.stop());
+    const vc= id? {deviceId:{exact:id},width:{ideal:1920},height:{ideal:1080}} : {facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}};
+    stream=await navigator.mediaDevices.getUserMedia({video:vc,audio:false});
+    video.srcObject=stream; await video.play(); source='cam'; still.style.display='none'; video.style.display='';
+    setAspect(video.videoWidth/video.videoHeight||16/9); tracks=[];
+    const set=stream.getVideoTracks()[0].getSettings?stream.getVideoTracks()[0].getSettings():{};
+    const cams=await listCams();
+    if(!id){ const doc=cams.find(d=>/ipevo|vz-?x|document/i.test(d.label)); if(doc && doc.deviceId!==set.deviceId) return startCam(doc.deviceId); }
+    camId=set.deviceId||id; camSel.value=camId; store();
+    if(!scanTimer) scanTimer=setInterval(()=>{ if(source==='cam') analyze(); },120);
+  }catch(e){ if(id){ camId=null; store(); return startCam(null); } fallback(); }
+}
+camSel.onchange=()=>{ if(camSel.value) startCam(camSel.value); };
+function fallback(){
+  camSel.closest('label').style.display='none';
+  msg.innerHTML=`<div>Live camera isn’t available here.<br>Open the HTML file in Safari or Chrome to track your stones live.</div>
+    <div class="r"><button id="phBtn">Photo</button><button id="demoBtn">Demo</button></div><input type="file" accept="image/*" capture="environment" id="ph" hidden>`;
+  msg.classList.add('show');
+  $('phBtn').onclick=()=>$('ph').click();
+  $('ph').onchange=e=>{ const f=e.target.files[0]; if(!f) return;
+    still.onload=()=>{ source='photo'; still.style.display='block'; video.style.display='none'; setAspect(still.naturalWidth/still.naturalHeight); tracks=[]; msg.classList.remove('show'); analyze(); };
+    still.src=URL.createObjectURL(f); };
+  $('demoBtn').onclick=()=>{ source='demo'; msg.classList.remove('show'); video.style.display='none';
+    tracks=[['I',.3,.4],['IV',.43,.42],['vi',.57,.44],['iii',.72,.46],['V',.38,.72],['ii',.52,.73]].map(([k,x,y])=>({id:tid++,k,x,y,tx:x,ty:y,rx:.055,ry:.09,trx:.055,try_:.09,conf:8,miss:0,a:0,born:performance.now()})); };
+}
+
+/* ── tap a rock to correct it ──────────────────────────────── */
+let pickLab=null;
+KEYS.concat(['x','r']).forEach(k=>{ const b=document.createElement('button');
+  if(k==='x'){ b.textContent='✕'; b.title='not a rock'; } else if(k==='r'){ b.textContent='↺'; b.title='reset colours'; }
+  else { b.textContent=k; b.style.background=CH[k].color; b.style.color=CH[k].ink; }
+  b.onclick=()=>{
+    if(k==='r') resetCal();
+    else if(pickLab){ if(k==='x') cal.not.push(pickLab); else { cal.refs[k].push(pickLab); if(cal.refs[k].length>5) cal.refs[k].splice(1,1); } }
+    saveCal(); pickLab=null; pick.classList.remove('show'); if(source==='photo'){ tracks=[]; analyze(); } };
+  pick.append(b); });
+ov.addEventListener('pointerdown',e=>{
+  audio(); if(source!=='cam'&&source!=='photo') return;
+  if(pick.classList.contains('show')){ pick.classList.remove('show'); return; }
+  const r=ov.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+  const SW=sm.width, SH=sm.height; if(!SW) return;
+  const j=clamp(y*SH|0,0,SH-1)*SW+clamp(x*SW|0,0,SW-1);
+  let m=null; { let bd=1e9; for(const r of lastBlobs){ const d=Math.hypot(r.x-x,(r.y-y)/r.aspect); if(d<Math.max(r.ra,r.rb)*1.2&&d<bd){bd=d;m=r.lab;} } }
+  if(!m){ const d=smc.getImageData(clamp((x*SW|0)-2,0,SW-5),clamp((y*SH|0)-2,0,SH-5),5,5).data; let rr=0,gg=0,bb=0; for(let i=0;i<100;i+=4){ rr+=d[i]; gg+=d[i+1]; bb+=d[i+2]; } m=lab(rr/25,gg/25,bb/25); }
+  pickLab=m; pick.style.left=clamp(e.clientX,170,innerWidth-170)+'px'; pick.style.top=e.clientY+'px'; pick.classList.add('show');
+});
+
+/* ── drawing ───────────────────────────────────────────────── */
+let cur=null, ripples=[], lastNow=performance.now(), seqKey='';
+function frame(now){
+  const dt=Math.min(64,now-lastNow); lastNow=now;
+  if(ac) while(q.length&&q[0].t<=ac.currentTime){ const e=q.shift(); cur=e;
+    const t=tracks.find(z=>z.id===e.id); if(t) for(let i=0;i<3;i++) ripples.push({id:t.id,t0:now+i*650,c:CH[e.k].color});
+    $('nowTile').textContent=e.k; $('nowTile').style.background=CH[e.k].color; $('nowTile').style.color=CH[e.k].ink;
+    $('nowName').textContent=NOTE[(key+CH[e.k].deg)%12]+CH[e.k].sfx; $('nowEm').textContent=CH[e.k].em; $('now').classList.remove('hide'); }
+  // glide every track toward its measured position/size, and fade with confidence
+  const k=1-Math.pow(.86,dt/16);
+  for(const t of tracks){ t.x+=(t.tx-t.x)*k; t.y+=(t.ty-t.y)*k; t.rx+=(t.trx-t.rx)*k; t.ry+=(t.try_-t.ry)*k;
+    const target= t.conf>=3? 1 : (t.miss? 0 : t.a); t.a+=(target-t.a)*(1-Math.pow(.9,dt/16)); }
+  o.setTransform(DPR,0,0,DPR,0,0); o.clearRect(0,0,W,H);
+  const seq=ordered(), P=t=>({x:t.x*W,y:t.y*H,rx:t.rx*W*1.1+4,ry:t.ry*H*1.1+4});
+  if(source==='demo'){ o.fillStyle='#ece9e3'; o.fillRect(0,0,W,H);
+    for(const t of seq){ const p=P(t); o.fillStyle=CH[t.k].color; o.strokeStyle='#111'; o.lineWidth=2; o.beginPath(); o.ellipse(p.x,p.y,p.rx-8,p.ry-8,0,0,7); o.fill(); } }
+  // dotted path in play order
+  if(seq.length>1){ o.fillStyle='rgba(17,17,17,.55)';
+    for(let i=0;i<seq.length-1;i++){ const a=P(seq[i]), b=P(seq[i+1]), d=Math.hypot(b.x-a.x,b.y-a.y), n=Math.floor(d/9);
+      for(let s=1;s<n;s++){ const x=a.x+(b.x-a.x)*s/n, y=a.y+(b.y-a.y)*s/n; if(Math.hypot((x-a.x)/a.rx,(y-a.y)/a.ry)<1.05||Math.hypot((x-b.x)/b.rx,(y-b.y)/b.ry)<1.05) continue;
+        o.beginPath(); o.arc(x,y,1.6,0,7); o.fill(); } } }
+  // ripples
+  ripples=ripples.filter(r=>now-r.t0<5200);
+  for(const r of ripples){ const t=tracks.find(z=>z.id===r.id); if(!t) continue; const kk=(now-r.t0)/5200; if(kk<0) continue; const p=P(t), e=1+kk*1.4;
+    o.strokeStyle=rgba(r.c,(1-kk)*.9); o.lineWidth=3*(1-kk)+.5; o.beginPath(); o.ellipse(p.x,p.y,p.rx*e,p.ry*e,0,0,7); o.stroke(); }
+  // rock outlines: white + black double ring, label pill, progress dots on the playing rock
+  const sc=clamp(W/1000,.62,1);
+  seq.forEach((t,i)=>{ const p=P(t), on=playing&&cur&&cur.id===t.id; o.globalAlpha=t.a;
+    o.lineWidth=on?5:4; o.strokeStyle='#fff'; o.beginPath(); o.ellipse(p.x,p.y,p.rx,p.ry,0,0,7); o.stroke();
+    o.lineWidth=on?2.5:2; o.strokeStyle='#111'; o.beginPath(); o.ellipse(p.x,p.y,p.rx+ (on?3:2.5),p.ry+(on?3:2.5),0,0,7); o.stroke();
+    if(on&&ac){ const pr=clamp((ac.currentTime-cur.t)/cur.d,0,1), n=36;
+      for(let s=0;s<n;s++){ const ang=-Math.PI/2+s/n*Math.PI*2; o.fillStyle= s/n<pr? '#111' : 'rgba(255,255,255,.85)';
+        o.beginPath(); o.arc(p.x+Math.cos(ang)*(p.rx+11*sc),p.y+Math.sin(ang)*(p.ry+11*sc),2.3*sc,0,7); o.fill(); } }
+    // label pill
+    const fs=Math.round(13*sc), FD=`900 ${fs}px Doto,ui-monospace,monospace`, FA=`900 ${fs}px Archivo,system-ui,sans-serif`;
+    const lbl=String(i+1).padStart(2,'0'); o.font=FD; const w1=o.measureText(lbl).width;
+    o.font=FA; const w2=o.measureText(t.k).width;
+    const pw=w1+w2+30*sc, ph=24*sc, lx=p.x-pw/2, ly=p.y-p.ry-(on?22:14)*sc-ph;
+    o.fillStyle='#fff'; o.strokeStyle='#111'; o.lineWidth=2; rr(o,lx,ly,pw,ph,ph/2); o.fill(); o.stroke();
+    o.fillStyle=CH[t.k].color; rr(o,lx+pw-w2-16*sc,ly+3*sc,w2+13*sc,ph-6*sc,(ph-6*sc)/2.2); o.fill(); o.lineWidth=1.5; o.stroke();
+    o.fillStyle='#111'; o.textBaseline='middle'; o.textAlign='left'; o.font=FD; o.fillText(lbl,lx+9*sc,ly+ph/2+1);
+    o.fillStyle=CH[t.k].ink; o.font=FA; o.fillText(t.k,lx+pw-w2-9.5*sc,ly+ph/2+1);
+    o.globalAlpha=1; });
+  // travelling dot glides toward the next rock across the whole stone
+  if(playing&&cur&&seq.length>1&&ac){ const i=seq.findIndex(t=>t.id===cur.id);
+    if(i>=0){ const a=P(seq[i]), b=P(seq[(i+1)%seq.length]), pr=clamp((ac.currentTime-cur.t)/cur.d,0,1), s=pr*pr*(3-2*pr);
+      const x=a.x+(b.x-a.x)*s, y=a.y+(b.y-a.y)*s; o.fillStyle='#fff'; o.strokeStyle='#111'; o.lineWidth=2.5; o.beginPath(); o.arc(x,y,7,0,7); o.fill(); o.stroke(); } }
+  if(!seq.length&&source&&source!=='demo'&&!msg.classList.contains('show')){
+    o.font='800 12px Archivo,system-ui,sans-serif'; const tx='PLACE YOUR STONES IN VIEW', w=o.measureText(tx).width+28;
+    o.fillStyle='#fff'; o.strokeStyle='#111'; o.lineWidth=2; rr(o,W/2-w/2,H/2-15,w,30,15); o.fill(); o.stroke();
+    o.fillStyle='#111'; o.textAlign='center'; o.textBaseline='middle'; o.fillText(tx,W/2,H/2+1); }
+  // sequence strip under the stage
+  const key2=seq.map(t=>t.id+t.k).join()+'|'+(playing&&cur?cur.id:'');
+  if(key2!==seqKey){ seqKey=key2; $('seq').innerHTML='<span class="lbl">Order</span>'+(seq.length? seq.map((t,i)=>
+    `<span class="it${playing&&cur&&cur.id===t.id?' on':''}">${tileHTML(t.k)}<b>${String(i+1).padStart(2,'0')}</b></span>`).join('') : '<span class="empty">No stones tracked yet</span>'); }
+  requestAnimationFrame(frame);
+}
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+
+layout();
+if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia) startCam(camId); else fallback();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
