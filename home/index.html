@@ -14,6 +14,7 @@
 <style>
 /* Swiss poster layout. Written for old iPad Safari (iOS 10+): no CSS variables, no flex gap, no grid. */
 * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(0,0,0,0); }
+html { font-size: 1vw; }
 html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
 body {
   color: #000;
@@ -22,63 +23,63 @@ body {
   -webkit-user-select: none; user-select: none; -webkit-font-smoothing: antialiased;
 }
 #wrap {
-  position: absolute; top: 0; left: 0; right: 0; bottom: 0; padding: 1.6vw;
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; padding: 1.6rem;
   display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
   -webkit-transition: -webkit-transform 2s ease; transition: transform 2s ease;
 }
 .cols { display: -webkit-flex; display: flex; }
-.cols > .c { -webkit-flex: 1; flex: 1; min-width: 0; margin-left: 1.4vw; }
+.cols > .c { -webkit-flex: 1; flex: 1; min-width: 0; margin-left: 1.4rem; }
 .cols > .c:first-child { margin-left: 0; }
 .ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Header row */
-#head .c { font-size: 3vw; white-space: nowrap; overflow: hidden; }
+#head .c { font-size: 3rem; white-space: nowrap; overflow: hidden; }
 #head .c:nth-child(2) { text-align: center; }
 #head .c:last-child { text-align: right; }
 
 /* Giant clock */
-#clockRow { position: relative; overflow: hidden; line-height: 0; margin: 1vw 0 1vw; }
+#clockRow { position: relative; overflow: hidden; line-height: 0; margin: 1rem 0 1rem; }
 #clock {
   display: inline-block; white-space: nowrap; line-height: .78; -webkit-transform-origin: 0 50%; transform-origin: 0 50%;
   font-family: "Anybody", "Helvetica Neue", sans-serif; font-weight: 900; letter-spacing: -.02em;
-  font-variation-settings: "wght" 900, "wdth" 150; font-size: 20vw;
+  font-variation-settings: "wght" 900, "wdth" 150; font-size: 20rem;
   padding-top: .02em;
 }
 
 /* Pills */
 .pill {
   display: block; background: #000; color: #fff; border-radius: 99px; text-align: center;
-  font-size: 1.9vw; padding: .55vw 1vw .65vw; white-space: nowrap; overflow: hidden;
+  font-size: 1.9rem; padding: .55rem 1rem .65rem; white-space: nowrap; overflow: hidden;
 }
 
 /* Middle: the info paragraph in the right column */
-#mid { -webkit-flex: 1; flex: 1; min-height: 0; }
-#info { font-size: 2.05vw; line-height: 1.08; padding-top: 2vw; }
+#mid { -webkit-flex: 1; flex: 1; min-height: 0; overflow: hidden; }
+#info { font-size: 2.05rem; line-height: 1.08; padding-top: 2rem; }
 #info .u { text-decoration: underline; text-decoration-thickness: .12em; text-underline-offset: .12em; }
-#info .gap { height: .9vw; }
+#info .gap { height: .9rem; }
 
 /* Bottom: three cards */
-#bottom h2 { margin: 0; font-size: 3.3vw; font-weight: 700; letter-spacing: -.045em; }
-#bottom .lbl { font-size: 1.15vw; margin: .5vw 0 .7vw; letter-spacing: -.01em; }
-#bottom .lbl span { margin-right: 1.6vw; }
+#bottom h2 { margin: 0; font-size: 3.3rem; font-weight: 700; letter-spacing: -.045em; }
+#bottom .lbl { font-size: 1.15rem; margin: .5rem 0 .7rem; letter-spacing: -.01em; }
+#bottom .lbl span { margin-right: 1.6rem; }
 .card {
-  background: #000; color: #fff; border-radius: 1.4vw; height: 22vw; padding: 1.3vw 1.5vw;
-  overflow: hidden; font-size: 1.75vw; letter-spacing: -.02em;
+  background: #000; color: #fff; border-radius: 1.4rem; height: 22rem; padding: 1.3rem 1.5rem;
+  overflow: hidden; font-size: 1.75rem; letter-spacing: -.02em;
 }
-.rw { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: .32vw 0; border-bottom: 1px solid #2a2a2a; }
+.rw { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: .32rem 0; border-bottom: 1px solid #2a2a2a; }
 .rw:last-child { border-bottom: 0; }
 .rw .a { width: 24%; }
 .rw .b { width: 18%; text-align: right; }
 .rw .d { -webkit-flex: 1; flex: 1; min-width: 0; text-align: right; color: #9a9a9a; font-weight: 600; }
-.rw .bar { -webkit-flex: 1; flex: 1; height: .5vw; background: #333; border-radius: 1vw; margin: 0 1vw; position: relative; }
-.rw .bar i { position: absolute; top: 0; bottom: 0; background: #fff; border-radius: 1vw; }
+.rw .bar { -webkit-flex: 1; flex: 1; height: .5rem; background: #333; border-radius: 1rem; margin: 0 1rem; position: relative; }
+.rw .bar i { position: absolute; top: 0; bottom: 0; background: #fff; border-radius: 1rem; }
 .rw .e { width: 14%; text-align: right; }
 #bigTemp {
   font-family: "Anybody", "Helvetica Neue", sans-serif; font-variation-settings: "wght" 900, "wdth" 150;
-  font-weight: 900; font-size: 11vw; line-height: .85; letter-spacing: -.03em; margin-top: .4vw;
+  font-weight: 900; font-size: 11rem; line-height: .85; letter-spacing: -.03em; margin-top: .4rem;
 }
-#nowCond { font-size: 2.4vw; margin-top: 1vw; }
-#nowMore { font-size: 1.4vw; color: #9a9a9a; margin-top: .5vw; font-weight: 600; letter-spacing: -.01em; }
+#nowCond { font-size: 2.4rem; margin-top: 1rem; }
+#nowMore { font-size: 1.4rem; color: #9a9a9a; margin-top: .5rem; font-weight: 600; letter-spacing: -.01em; }
 
 /* Settings */
 #settings { display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); z-index: 10; overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -105,6 +106,11 @@ body.night #pills, body.night #mid, body.night #bottom, body.night #head { displ
 body.night #clockRow { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
 body.night #clock { color: #5c100b; }
 </style>
+<script>
+/* 1rem = 1% of the width, but never more than the height allows (keeps a 4:3 layout from overlapping) */
+(function(){function r(){document.documentElement.style.fontSize=Math.min(window.innerWidth,window.innerHeight*4/3)/100+"px";}
+r();window.addEventListener("resize",r,false);window.addEventListener("orientationchange",function(){setTimeout(r,300);},false);})();
+</script>
 </head>
 <body>
 <div id="wrap">
