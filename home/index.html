@@ -2,188 +2,150 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Home Display</title>
+<title>Home</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Home">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Written for old iPad Safari (iOS 10+): no CSS variables, no flex gap, no grid. */
+/* Swiss poster layout. Written for old iPad Safari (iOS 10+): no CSS variables, no flex gap, no grid. */
 * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(0,0,0,0); }
-html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
 body {
-  color: #f5f5f7;
-  font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  -webkit-user-select: none; user-select: none;
-  -webkit-font-smoothing: antialiased;
+  color: #000;
+  font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700; letter-spacing: -.035em; line-height: 1.05;
+  -webkit-user-select: none; user-select: none; -webkit-font-smoothing: antialiased;
 }
-.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 #wrap {
-  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-  display: -webkit-flex; display: flex;
-  padding: 3vw;
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; padding: 1.6vw;
+  display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
   -webkit-transition: -webkit-transform 2s ease; transition: transform 2s ease;
 }
+.cols { display: -webkit-flex; display: flex; }
+.cols > .c { -webkit-flex: 1; flex: 1; min-width: 0; margin-left: 1.4vw; }
+.cols > .c:first-child { margin-left: 0; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* ---------- Clock + agenda side ---------- */
-#clockSide {
-  -webkit-flex: 1.2; flex: 1.2; min-width: 0;
-  display: -webkit-flex; display: flex;
-  -webkit-flex-direction: column; flex-direction: column;
-  -webkit-justify-content: center; justify-content: center;
-  padding-right: 3vw;
-}
-#date { font-size: 2.4vw; font-weight: 600; color: #ff9f0a; margin-bottom: .3vw; letter-spacing: .02em; }
-/* Clock font morphs with the time: weight follows the sun (thin at night, heavy at midday),
-   width sweeps across each hour (wide at :00, narrow by :59), colors follow the sky. */
+/* Header row */
+#head .c { font-size: 3vw; white-space: nowrap; overflow: hidden; }
+#head .c:nth-child(2) { text-align: center; }
+#head .c:last-child { text-align: right; }
+
+/* Giant clock */
+#clockRow { position: relative; overflow: hidden; line-height: 0; margin: .4vw 0 .6vw; }
 #clock {
-  font-family: "Anybody", -apple-system, "Helvetica Neue", sans-serif;
-  font-size: 14vw; font-weight: 400; line-height: .95; letter-spacing: -.01em; white-space: nowrap;
-  font-variation-settings: "wght" 400, "wdth" 100;
-  -webkit-transition: font-variation-settings 2.5s ease; transition: font-variation-settings 2.5s ease;
-  color: #fff;
-  background: -webkit-linear-gradient(left, #ffffff, #64d2ff); background: linear-gradient(to right, #ffffff, #64d2ff);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  padding-bottom: .05em;
+  display: inline-block; white-space: nowrap; line-height: .78;
+  font-family: "Anybody", "Helvetica Neue", sans-serif; font-weight: 900; letter-spacing: -.02em;
+  font-variation-settings: "wght" 900, "wdth" 150; font-size: 20vw;
+  padding-top: .02em;
 }
-#date { font-family: "Anybody", -apple-system, sans-serif; font-variation-settings: "wght" 650, "wdth" 120; }
-#clock .colon { opacity: 1; -webkit-transition: opacity .4s; transition: opacity .4s; }
-#clock .colon.off { opacity: .25; }
-#ampm { font-family: -apple-system, "Helvetica Neue", sans-serif; font-size: 3vw; font-weight: 500; margin-left: .6vw; color: #8e8e93; -webkit-text-fill-color: #8e8e93; letter-spacing: 0; }
-#sun { margin-top: 1.2vw; font-size: 1.6vw; color: #8e8e93; }
-#sun span { margin-right: 2.5vw; white-space: nowrap; }
 
-#agenda { margin-top: 2.6vw; }
-.agh { font-size: 1.3vw; color: #8e8e93; font-weight: 600; margin: 1.2vw 0 .3vw; letter-spacing: .04em; }
-.ev { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 1.85vw; padding: .45vw 0; }
-.ev .dot { width: .9vw; height: .9vw; border-radius: 50%; margin-right: 1.2vw; -webkit-flex: none; flex: none; background: #0a84ff; }
-.ev .tm { width: 10vw; color: #8e8e93; -webkit-flex: none; flex: none; white-space: nowrap; }
-.ev .ti { -webkit-flex: 1; flex: 1; font-weight: 500; }
-.ev.now .tm { color: #ff9f0a; font-weight: 600; }
-.empty { font-size: 1.6vw; color: #636366; padding: .4vw 0; }
-
-/* ---------- Weather + mail side ---------- */
-#side {
-  -webkit-flex: 1; flex: 1; min-width: 0;
-  display: -webkit-flex; display: flex;
-  -webkit-flex-direction: column; flex-direction: column;
-  -webkit-justify-content: center; justify-content: center;
+/* Pills */
+.pill {
+  display: block; background: #000; color: #fff; border-radius: 99px; text-align: center;
+  font-size: 1.9vw; padding: .55vw 1vw .65vw; white-space: nowrap; overflow: hidden;
 }
-.card { background: #1c1c1e; border-radius: 2vw; padding: 1.8vw 2.2vw; margin-bottom: 1.4vw; }
-.card:last-child { margin-bottom: 0; }
-.label { font-size: 1.25vw; color: #8e8e93; font-weight: 600; margin-bottom: .7vw; letter-spacing: .04em; }
 
-#now { background: -webkit-linear-gradient(top, #2a5bd7, #173a8f); background: linear-gradient(to bottom, #2a5bd7, #173a8f); }
-#now.night-sky { background: -webkit-linear-gradient(top, #1d2340, #0c1022); background: linear-gradient(to bottom, #1d2340, #0c1022); }
-#place { font-size: 1.6vw; font-weight: 600; opacity: .9; }
-.nowRow { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
-#temp { font-size: 6vw; font-weight: 200; line-height: 1; -webkit-flex: 1; flex: 1; }
-#icon { font-size: 4.6vw; line-height: 1; }
-#cond { font-size: 1.75vw; font-weight: 600; margin-top: .3vw; }
-#extra { font-size: 1.35vw; opacity: .8; margin-top: .2vw; }
-#msg { font-size: 1.3vw; opacity: .8; }
-#hours { display: -webkit-flex; display: flex; margin-top: 1.2vw; padding-top: 1vw; border-top: 1px solid rgba(255,255,255,.18); }
-.hr { text-align: center; -webkit-flex: 1; flex: 1; }
-.hr .t { font-size: 1.2vw; opacity: .7; }
-.hr .i { font-size: 2.2vw; margin: .3vw 0; }
-.hr .v { font-size: 1.55vw; font-weight: 600; }
-.hr .p { font-size: 1.05vw; color: #9be3ff; height: 1.3vw; }
+/* Middle: the info paragraph in the right column */
+#mid { -webkit-flex: 1; flex: 1; min-height: 0; }
+#info { font-size: 2.05vw; line-height: 1.08; padding-top: 2vw; }
+#info .u { text-decoration: underline; text-decoration-thickness: .12em; text-underline-offset: .12em; }
+#info .gap { height: .9vw; }
 
-.day { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: .35vw 0; font-size: 1.6vw; }
-.day + .day { border-top: 1px solid #2c2c2e; }
-.day .n { width: 20%; font-weight: 600; }
-.day .i { width: 12%; text-align: center; font-size: 1.8vw; }
-.day .lo { width: 12%; text-align: right; color: #8e8e93; }
-.day .bar { -webkit-flex: 1; flex: 1; height: .45vw; background: #2c2c2e; border-radius: 1vw; margin: 0 1.2vw; position: relative; }
-.day .bar i { position: absolute; top: 0; bottom: 0; border-radius: 1vw; background: -webkit-linear-gradient(left, #64d2ff, #ffd60a, #ff9f0a); background: linear-gradient(to right, #64d2ff, #ffd60a, #ff9f0a); }
-.day .hi { width: 10%; text-align: right; font-weight: 600; }
+/* Bottom: three cards */
+#bottom h2 { margin: 0; font-size: 3.3vw; font-weight: 700; letter-spacing: -.045em; }
+#bottom .lbl { font-size: 1.15vw; margin: .5vw 0 .7vw; letter-spacing: -.01em; }
+#bottom .lbl span { margin-right: 1.6vw; }
+.card {
+  background: #000; color: #fff; border-radius: 1.4vw; height: 22vw; padding: 1.3vw 1.5vw;
+  overflow: hidden; font-size: 1.75vw; letter-spacing: -.02em;
+}
+.rw { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: .32vw 0; border-bottom: 1px solid #2a2a2a; }
+.rw:last-child { border-bottom: 0; }
+.rw .a { width: 24%; }
+.rw .b { width: 18%; text-align: right; }
+.rw .d { -webkit-flex: 1; flex: 1; min-width: 0; text-align: right; color: #9a9a9a; font-weight: 600; }
+.rw .bar { -webkit-flex: 1; flex: 1; height: .5vw; background: #333; border-radius: 1vw; margin: 0 1vw; position: relative; }
+.rw .bar i { position: absolute; top: 0; bottom: 0; background: #fff; border-radius: 1vw; }
+.rw .e { width: 14%; text-align: right; }
+#bigTemp {
+  font-family: "Anybody", "Helvetica Neue", sans-serif; font-variation-settings: "wght" 900, "wdth" 150;
+  font-weight: 900; font-size: 11vw; line-height: .85; letter-spacing: -.03em; margin-top: .4vw;
+}
+#nowCond { font-size: 2.4vw; margin-top: 1vw; }
+#nowMore { font-size: 1.4vw; color: #9a9a9a; margin-top: .5vw; font-weight: 600; letter-spacing: -.01em; }
 
-.mailTop { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; -webkit-justify-content: space-between; justify-content: space-between; }
-#unread { font-size: 1.5vw; font-weight: 600; color: #0a84ff; }
-.ml { padding: .45vw 0; }
-.ml + .ml { border-top: 1px solid #2c2c2e; }
-.ml .top { display: -webkit-flex; display: flex; }
-.ml .f { -webkit-flex: 1; flex: 1; font-size: 1.5vw; font-weight: 600; }
-.ml .w { font-size: 1.2vw; color: #8e8e93; margin-left: 1vw; white-space: nowrap; }
-.ml .s { font-size: 1.3vw; color: #aeaeb2; }
-
-/* ---------- Gear + settings ---------- */
-#gear { position: absolute; right: 1.2vw; bottom: 1.2vw; width: 44px; height: 44px; font-size: 22px; line-height: 44px; text-align: center; color: #48484a; z-index: 5; }
-#settings { display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.85); z-index: 10; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+/* Settings */
+#settings { display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); z-index: 10; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 #settings.open { display: block; }
-#panel { max-width: 560px; margin: 40px auto; background: #1c1c1e; border-radius: 18px; padding: 24px; font-size: 17px; }
-#panel h2 { margin: 0 0 16px; font-size: 24px; font-weight: 600; }
-#panel .sec { margin-bottom: 22px; }
-#panel .sec > div:first-child { color: #8e8e93; font-size: 14px; margin-bottom: 8px; }
-#panel input[type=text] { width: 70%; font-size: 17px; padding: 11px 12px; border-radius: 10px; border: 0; background: #2c2c2e; color: #fff; -webkit-appearance: none; margin-bottom: 6px; }
+#panel { max-width: 600px; margin: 40px auto; padding: 0 24px; font-size: 18px; }
+#panel h2 { font-size: 44px; margin: 0 0 20px; letter-spacing: -.05em; }
+#panel .sec { margin-bottom: 26px; }
+#panel .sec > div:first-child { font-size: 14px; margin-bottom: 8px; letter-spacing: -.01em; }
+#panel input[type=text] { width: 68%; font: 600 17px "Inter Tight", Helvetica, sans-serif; padding: 12px 16px; border-radius: 99px; border: 2px solid #000; background: #fff; color: #000; -webkit-appearance: none; margin-bottom: 6px; }
 #panel input.full { width: 100%; }
-#panel button { font-size: 17px; padding: 11px 16px; border-radius: 10px; border: 0; background: #2c2c2e; color: #fff; margin: 0 6px 6px 0; min-height: 44px; -webkit-appearance: none; }
-#panel button.on { background: #0a84ff; }
-#panel button.primary { background: #0a84ff; width: 100%; margin-top: 6px; }
-#results div { padding: 12px; border-bottom: 1px solid #2c2c2e; }
-#panel .hint { font-size: 13px; color: #8e8e93; line-height: 1.4; }
+#panel button { font: 700 17px "Inter Tight", Helvetica, sans-serif; letter-spacing: -.02em; padding: 11px 20px; border-radius: 99px; border: 2px solid #000; background: #fff; color: #000; margin: 0 6px 6px 0; min-height: 44px; -webkit-appearance: none; }
+#panel button.on, #panel button.primary { background: #000; color: #fff; }
+#panel button.primary { width: 100%; margin-top: 8px; }
+#results div { padding: 12px 0; border-bottom: 2px solid #000; }
+#panel .hint { font-size: 13px; font-weight: 600; letter-spacing: -.01em; line-height: 1.35; }
 
-/* ---------- Big clock mode (tap the clock) ---------- */
-body.big #side, body.big #agenda { display: none; }
-body.big #clockSide { padding-right: 0; -webkit-align-items: center; align-items: center; }
-body.big #clock { font-size: 24vw; }
-body.big #date { font-size: 3.6vw; }
-body.big #sun { font-size: 2.2vw; }
+/* Big clock mode (tap the clock) */
+body.big #pills, body.big #mid, body.big #bottom { display: none; }
+body.big #clockRow { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
 
-/* ---------- Night mode: dim red clock only ---------- */
-body.night #side, body.night #sun, body.night #gear, body.night #agenda { display: none; }
-body.night #clockSide { padding-right: 0; -webkit-align-items: center; align-items: center; }
-body.night #clock { font-size: 22vw; background: none; -webkit-text-fill-color: #7a1a14; color: #7a1a14; }
-body.night #date, body.night #ampm { color: #4d110d !important; -webkit-text-fill-color: #4d110d; }
-
-/* ---------- Portrait: stack, drop the 5-day card to keep everything on one screen ---------- */
-@media (orientation: portrait) {
-  #wrap { -webkit-flex-direction: column; flex-direction: column; padding: 5vw; }
-  #clockSide { -webkit-flex: none; flex: none; padding: 2vw 0 4vw; }
-  #date { font-size: 4vw; } #clock { font-size: 22vw; } #ampm { font-size: 5vw; } #sun { font-size: 2.8vw; }
-  #agenda { margin-top: 3vw; }
-  .agh { font-size: 2.2vw; } .ev { font-size: 3.1vw; padding: .8vw 0; } .ev .dot { width: 1.6vw; height: 1.6vw; margin-right: 2vw; } .ev .tm { width: 17vw; }
-  .empty { font-size: 2.8vw; }
-  #fiveDay { display: none; }
-  .card { border-radius: 3.5vw; padding: 3vw 3.5vw; margin-bottom: 2.5vw; } .label { font-size: 2.1vw; }
-  #place { font-size: 2.7vw; } #temp { font-size: 10vw; } #icon { font-size: 8vw; }
-  #cond { font-size: 3vw; } #extra, #msg { font-size: 2.3vw; }
-  .hr .t { font-size: 2.1vw; } .hr .i { font-size: 3.8vw; } .hr .v { font-size: 2.7vw; } .hr .p { font-size: 1.8vw; height: 2.2vw; }
-  #unread { font-size: 2.6vw; } .ml { padding: .9vw 0; } .ml .f { font-size: 2.6vw; } .ml .w { font-size: 2.1vw; } .ml .s { font-size: 2.3vw; }
-  body.big #clock, body.night #clock { font-size: 30vw; }
-}
+/* Night: black, dim red clock only */
+body.night, body.night #wrap { background: #000; }
+body.night #pills, body.night #mid, body.night #bottom, body.night #head { display: none; }
+body.night #clockRow { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+body.night #clock { color: #5c100b; }
 </style>
 </head>
 <body>
 <div id="wrap">
-  <div id="clockSide">
-    <div id="date">&nbsp;</div>
-    <div id="clock">--<span class="colon">:</span>--</div>
-    <div id="sun"></div>
-    <div id="agenda"></div>
+  <div class="cols" id="head">
+    <div class="c" id="hPlace">Home ©</div>
+    <div class="c" id="hDate">&nbsp;</div>
+    <div class="c" id="hTemp">&nbsp;</div>
   </div>
-  <div id="side">
-    <div class="card" id="now">
-      <div id="place">Loading weather…</div>
-      <div class="nowRow"><div id="temp">--°</div><div id="icon"></div></div>
-      <div id="cond">&nbsp;</div>
-      <div id="extra">&nbsp;</div>
-      <div id="msg"></div>
-      <div id="hours"></div>
+
+  <div id="clockRow"><span id="clock">0:00</span></div>
+
+  <div class="cols" id="pills">
+    <div class="c"><div class="pill" id="pSun">Sunrise</div></div>
+    <div class="c"><div class="pill" id="pSet">Sunset</div></div>
+    <div class="c"><div class="pill" id="gear">Settings</div></div>
+  </div>
+
+  <div class="cols" id="mid">
+    <div class="c"></div>
+    <div class="c"></div>
+    <div class="c" id="info">&nbsp;</div>
+  </div>
+
+  <div class="cols" id="bottom">
+    <div class="c">
+      <h2>Next hours</h2>
+      <div class="lbl"><span>Hourly</span><span id="lblPlace"></span></div>
+      <div class="card" id="hours"></div>
     </div>
-    <div class="card" id="fiveDay"><div class="label">5-DAY FORECAST</div><div id="days"></div></div>
-    <div class="card" id="mail">
-      <div class="mailTop"><div class="label">MAIL</div><div id="unread"></div></div>
-      <div id="mailList"></div>
+    <div class="c">
+      <h2>5 days</h2>
+      <div class="lbl"><span>Forecast</span><span>Low / High</span></div>
+      <div class="card" id="days"></div>
+    </div>
+    <div class="c">
+      <h2>Now</h2>
+      <div class="lbl"><span>Outside</span><span id="lblUpd"></span></div>
+      <div class="card"><div id="bigTemp">--°</div><div id="nowCond"></div><div id="nowMore"></div></div>
     </div>
   </div>
 </div>
-
-<div id="gear">⚙︎</div>
 
 <div id="settings">
   <div id="panel">
@@ -195,24 +157,14 @@ body.night #date, body.night #ampm { color: #4d110d !important; -webkit-text-fil
       <div id="results"></div>
     </div>
     <div class="sec">
-      <div>Google Calendar &amp; Gmail</div>
+      <div>Google Calendar &amp; Gmail (optional)</div>
       <input type="text" class="full" id="gurl" placeholder="Apps Script web app URL (…/exec)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-      <input type="text" class="full" id="gkey" placeholder="Key (same as KEY in the script)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-      <div class="hint">Paste the link and key from the Google Apps Script setup. Leave blank to hide calendar and mail.</div>
+      <input type="text" class="full" id="gkey" placeholder="Key" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
     </div>
-    <div class="sec">
-      <div>Temperature</div>
-      <button id="uF">°F</button><button id="uC">°C</button>
-    </div>
-    <div class="sec">
-      <div>Clock</div>
-      <button id="h12">12-hour</button><button id="h24">24-hour</button>
-    </div>
-    <div class="sec">
-      <div>Night mode (dim red clock, 10 PM – 6 AM)</div>
-      <button id="nOn">Auto</button><button id="nOff">Off</button>
-    </div>
-    <div class="hint">Tap the clock for a big full-screen clock. Weather updates every 15 minutes, calendar and mail every 5.</div>
+    <div class="sec"><div>Temperature</div><button id="uF">°F</button><button id="uC">°C</button></div>
+    <div class="sec"><div>Clock</div><button id="h12">12-hour</button><button id="h24">24-hour</button></div>
+    <div class="sec"><div>Night mode, 10 PM – 6 AM</div><button id="nOn">Auto</button><button id="nOff">Off</button></div>
+    <div class="hint">Tap the clock for clock-only mode. The clock gets heavier toward midday and lighter at night, and narrower as each hour goes on.</div>
     <button class="primary" id="close">Done</button>
   </div>
 </div>
@@ -221,7 +173,6 @@ body.night #date, body.night #ampm { color: #4d110d !important; -webkit-text-fil
 (function () {
   "use strict";
 
-  /* ---------- Settings (saved on this iPad) ---------- */
   var cfg = { lat: 40.7608, lon: -111.891, name: "Salt Lake City", unit: "F", h24: false, night: true, gurl: "", gkey: "" };
   try {
     var saved = JSON.parse(localStorage.getItem("homeDisplay") || "null");
@@ -232,78 +183,79 @@ body.night #date, body.night #ampm { color: #4d110d !important; -webkit-text-fil
   function $(id) { return document.getElementById(id); }
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function hasClass(c) { return new RegExp("\\b" + c + "\\b").test(document.body.className); }
+  function setClass(c, on) {
+    var b = document.body.className.replace(new RegExp("\\b" + c + "\\b", "g"), "").replace(/\s+/g, " ");
+    document.body.className = on ? b + " " + c : b;
+  }
 
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-  /* ---------- Clock ---------- */
   function fmtHour(h, withMin, m) {
     if (cfg.h24) return pad(h) + (withMin ? ":" + pad(m) : "");
     return (h % 12 || 12) + (withMin ? ":" + pad(m) : "") + (h < 12 ? " AM" : " PM");
   }
-  // Sky colors through the day: [hour, left color, right color]
-  var SKY = [
-    [0, [122, 140, 255], [191, 90, 242]],   // midnight: indigo to violet
-    [5, [122, 140, 255], [255, 100, 130]],  // pre-dawn
-    [7, [255, 159, 10], [255, 100, 130]],   // sunrise: orange to pink
-    [10, [255, 255, 255], [255, 214, 10]],  // morning: white to gold
-    [13, [255, 255, 255], [100, 210, 255]], // midday: white to sky blue
-    [17, [255, 214, 10], [255, 159, 10]],   // golden hour
-    [19, [255, 100, 130], [191, 90, 242]],  // sunset: pink to purple
-    [21, [122, 140, 255], [191, 90, 242]],  // night
-    [24, [122, 140, 255], [191, 90, 242]]
-  ];
-  function mix(a, b, t) { return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * t) + "," + Math.round(a[1] + (b[1] - a[1]) * t) + "," + Math.round(a[2] + (b[2] - a[2]) * t) + ")"; }
-  var lastMorph = "";
-  function morph(d) {
-    var hf = d.getHours() + d.getMinutes() / 60;
-    // weight: 120 at 1 AM, 880 at 1 PM, smooth like the sun
-    var wght = Math.round(500 - 380 * Math.cos((hf - 1) / 24 * 2 * Math.PI));
-    // width: 140 at the top of the hour down to 60 at :59
-    var wdth = Math.round(140 - (d.getMinutes() / 59) * 80);
-    var i = 0; while (i < SKY.length - 2 && SKY[i + 1][0] <= hf) i++;
-    var t = (hf - SKY[i][0]) / (SKY[i + 1][0] - SKY[i][0]);
-    var c1 = mix(SKY[i][1], SKY[i + 1][1], t), c2 = mix(SKY[i][2], SKY[i + 1][2], t);
-    var key = wght + "," + wdth + c1 + c2;
-    if (key === lastMorph) return;
-    lastMorph = key;
-    var el = $("clock"), fvs = '"wght" ' + wght + ', "wdth" ' + wdth;
-    el.style.webkitFontVariationSettings = fvs; el.style.fontVariationSettings = fvs;
-    el.style.backgroundImage = "-webkit-linear-gradient(left, " + c1 + ", " + c2 + ")";
-    el.style.backgroundImage = "linear-gradient(to right, " + c1 + ", " + c2 + ")";
-    $("date").style.color = c1 === "rgb(255,255,255)" ? c2 : c1;
+  function partOfDay(h) {
+    if (h < 5) return "Late night";
+    if (h < 8) return "Early morning";
+    if (h < 12) return "Morning";
+    if (h < 17) return "Afternoon";
+    if (h < 21) return "Evening";
+    return "Night";
   }
 
-  var colonOn = true;
+  /* ---------- Giant clock: morphs with the time, always fills the width ---------- */
+  var lastText = "", lastAxes = "";
+  function fitClock() {
+    var row = $("clockRow"), el = $("clock");
+    el.style.fontSize = "100px";
+    var w = el.offsetWidth, h = el.offsetHeight;
+    if (!w || !h) return;
+    var vh = window.innerHeight;
+    var maxH = (hasClass("big") || hasClass("night")) ? vh * 0.62 : vh * (window.innerWidth > vh ? 0.3 : 0.24);
+    var fs = Math.min(100 * row.clientWidth / w, 100 * maxH / h);
+    el.style.fontSize = Math.floor(fs * 10) / 10 + "px";
+  }
+  function morph(d) {
+    var hf = d.getHours() + d.getMinutes() / 60;
+    var wght = Math.round(530 - 370 * Math.cos((hf - 1) / 24 * 2 * Math.PI)); // 160 at 1 AM, 900 at 1 PM
+    var wdth = Math.round(150 - (d.getMinutes() / 59) * 70);                  // 150 at :00 to 80 at :59
+    var axes = '"wght" ' + wght + ', "wdth" ' + wdth;
+    if (axes === lastAxes) return false;
+    lastAxes = axes;
+    $("clock").style.webkitFontVariationSettings = axes;
+    $("clock").style.fontVariationSettings = axes;
+    return true;
+  }
   function tick() {
     var d = new Date(), h = d.getHours(), m = d.getMinutes();
-    var hh = cfg.h24 ? pad(h) : (h % 12 || 12);
-    colonOn = !colonOn;
-    $("clock").innerHTML = hh + '<span class="colon' + (colonOn ? "" : " off") + '">:</span>' + pad(m) +
-      (cfg.h24 ? "" : '<span id="ampm">' + (h < 12 ? "AM" : "PM") + "</span>");
-    $("date").innerHTML = DAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
-    morph(d);
-    var isNight = cfg.night && (h >= 22 || h < 6);
-    document.body.className = document.body.className.replace(/\bnight\b/g, "").replace(/\s+/g, " ") + (isNight ? " night" : "");
+    var text = (cfg.h24 ? pad(h) : (h % 12 || 12)) + ":" + pad(m);
+    var changed = morph(d);
+    if (text !== lastText) { $("clock").innerHTML = text; lastText = text; changed = true; }
+    $("hDate").innerHTML = DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
+    var isNight = cfg.night && !wakeUntil && (h >= 22 || h < 6);
+    if (isNight !== hasClass("night")) { setClass("night", isNight); changed = true; }
+    if (changed) fitClock();
+    if (lastWeather && m !== lastInfoMin) { lastInfoMin = m; renderInfo(); }
   }
 
   /* ---------- Weather (Open-Meteo, no key) ---------- */
-  function wx(code, day) {
-    if (code === 0) return [day ? "☀️" : "🌙", "Clear"];
-    if (code === 1) return [day ? "🌤️" : "🌙", "Mostly clear"];
-    if (code === 2) return ["⛅", "Partly cloudy"];
-    if (code === 3) return ["☁️", "Cloudy"];
-    if (code === 45 || code === 48) return ["🌫️", "Fog"];
-    if (code >= 51 && code <= 57) return ["🌦️", "Drizzle"];
-    if (code >= 61 && code <= 67) return ["🌧️", "Rain"];
-    if (code >= 71 && code <= 77) return ["🌨️", "Snow"];
-    if (code >= 80 && code <= 82) return ["🌦️", "Showers"];
-    if (code === 85 || code === 86) return ["🌨️", "Snow showers"];
-    if (code >= 95) return ["⛈️", "Thunderstorms"];
-    return ["☁️", ""];
+  function wx(code) {
+    if (code === 0) return "Clear";
+    if (code === 1) return "Mostly clear";
+    if (code === 2) return "Partly cloudy";
+    if (code === 3) return "Cloudy";
+    if (code === 45 || code === 48) return "Fog";
+    if (code >= 51 && code <= 57) return "Drizzle";
+    if (code >= 61 && code <= 67) return "Rain";
+    if (code >= 71 && code <= 77) return "Snow";
+    if (code >= 80 && code <= 82) return "Showers";
+    if (code === 85 || code === 86) return "Snow showers";
+    if (code >= 95) return "Thunder";
+    return "—";
   }
-
   function getJSON(url, ok, fail) {
     var x = new XMLHttpRequest();
     x.open("GET", url, true);
@@ -316,142 +268,124 @@ body.night #date, body.night #ampm { color: #4d110d !important; -webkit-text-fil
     x.ontimeout = function () { if (fail) fail(); };
     x.send();
   }
-
-  // "2026-12-20T07:41" -> "7:41 AM" without relying on old Safari's date parsing
   function timeStr(s) { var t = s.split("T")[1].split(":"); return fmtHour(+t[0], true, +t[1]); }
 
+  var lastWeather = null, lastInfoMin = -1, wxError = false;
   function loadWeather() {
     var u = "https://api.open-meteo.com/v1/forecast?latitude=" + cfg.lat + "&longitude=" + cfg.lon +
-      "&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m" +
-      "&hourly=temperature_2m,weather_code,precipitation_probability,is_day" +
+      "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m" +
+      "&hourly=temperature_2m,weather_code,precipitation_probability" +
       "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset" +
       "&temperature_unit=" + (cfg.unit === "C" ? "celsius" : "fahrenheit") +
       "&wind_speed_unit=" + (cfg.unit === "C" ? "kmh" : "mph") +
       "&timezone=auto&forecast_days=6";
-    getJSON(u, renderWeather, function () { $("msg").innerHTML = "Couldn’t reach weather — retrying soon."; });
+    getJSON(u, function (d) { wxError = false; lastWeather = d; renderWeather(d); renderInfo(); },
+      function () { wxError = true; renderInfo(); });
   }
 
   function renderWeather(d) {
-    var c = d.current, w = wx(c.weather_code, c.is_day);
-    $("place").innerHTML = esc(cfg.name);
-    $("temp").innerHTML = Math.round(c.temperature_2m) + "°";
-    $("icon").innerHTML = w[0];
-    $("cond").innerHTML = w[1] + " · H " + Math.round(d.daily.temperature_2m_max[0]) + "°  L " + Math.round(d.daily.temperature_2m_min[0]) + "°";
-    $("extra").innerHTML = "Feels like " + Math.round(c.apparent_temperature) + "° · Wind " + Math.round(c.wind_speed_10m) +
-      (cfg.unit === "C" ? " km/h" : " mph") + " · Humidity " + c.relative_humidity_2m + "%";
-    $("now").className = "card" + (c.is_day ? "" : " night-sky");
-    $("msg").innerHTML = "";
+    var c = d.current, D = d.daily, H = d.hourly, i, j, k;
+    $("hPlace").innerHTML = esc(cfg.name) + " ©";
+    $("hTemp").innerHTML = Math.round(c.temperature_2m) + "° " + wx(c.weather_code);
+    $("lblPlace").innerHTML = esc(cfg.name);
+    $("pSun").innerHTML = "Sunrise " + timeStr(D.sunrise[0]);
+    $("pSet").innerHTML = "Sunset " + timeStr(D.sunset[0]);
 
-    var H = d.hourly, nowHour = c.time.substr(0, 13), start = 0;
-    for (var i = 0; i < H.time.length; i++) { if (H.time[i].substr(0, 13) >= nowHour) { start = i; break; } }
-    var hrs = "";
-    for (var j = start; j < start + 6 && j < H.time.length; j++) {
-      var hw = wx(H.weather_code[j], H.is_day[j]), hr = +H.time[j].substr(11, 2), p = H.precipitation_probability[j];
-      hrs += '<div class="hr"><div class="t">' + (j === start ? "Now" : (cfg.h24 ? pad(hr) : (hr % 12 || 12) + (hr < 12 ? "a" : "p"))) +
-        '</div><div class="i">' + hw[0] + '</div><div class="v">' + Math.round(H.temperature_2m[j]) + '°</div><div class="p">' +
-        (p >= 20 ? p + "%" : "") + "</div></div>";
+    // Hourly: next 6 hours
+    var nowHour = c.time.substr(0, 13), start = 0, hrs = "";
+    for (i = 0; i < H.time.length; i++) { if (H.time[i].substr(0, 13) >= nowHour) { start = i; break; } }
+    for (j = start; j < start + 6 && j < H.time.length; j++) {
+      var hr = +H.time[j].substr(11, 2), p = H.precipitation_probability[j];
+      hrs += '<div class="rw"><div class="a">' + (j === start ? "Now" : fmtHour(hr, false)) + '</div><div class="b">' +
+        Math.round(H.temperature_2m[j]) + '°</div><div class="d ell">' + wx(H.weather_code[j]) + (p >= 30 ? " " + p + "%" : "") + "</div></div>";
     }
     $("hours").innerHTML = hrs;
 
-    var D = d.daily, lo = 999, hi = -999, k;
+    // 5 days with range bars
+    var lo = 999, hi = -999, days = "";
     for (k = 0; k < 5; k++) { lo = Math.min(lo, D.temperature_2m_min[k]); hi = Math.max(hi, D.temperature_2m_max[k]); }
-    var span = (hi - lo) || 1, days = "";
+    var span = (hi - lo) || 1;
     for (k = 0; k < 5 && k < D.time.length; k++) {
       var p2 = D.time[k].split("-"), dt = new Date(+p2[0], +p2[1] - 1, +p2[2]);
       var left = (D.temperature_2m_min[k] - lo) / span * 100, width = (D.temperature_2m_max[k] - D.temperature_2m_min[k]) / span * 100;
-      days += '<div class="day"><div class="n">' + (k === 0 ? "Today" : SHORT[dt.getDay()]) + '</div><div class="i">' + wx(D.weather_code[k], 1)[0] +
-        '</div><div class="lo">' + Math.round(D.temperature_2m_min[k]) + '°</div><div class="bar"><i style="left:' + left + "%;width:" + Math.max(width, 4) +
-        '%"></i></div><div class="hi">' + Math.round(D.temperature_2m_max[k]) + "°</div></div>";
+      days += '<div class="rw"><div class="a">' + (k === 0 ? "Today" : SHORT[dt.getDay()]) + '</div><div class="b">' + Math.round(D.temperature_2m_min[k]) +
+        '°</div><div class="bar"><i style="left:' + left + "%;width:" + Math.max(width, 5) + '%"></i></div><div class="e">' + Math.round(D.temperature_2m_max[k]) + "°</div></div>";
     }
     $("days").innerHTML = days;
-    $("sun").innerHTML = "<span>☀︎ Sunrise " + timeStr(D.sunrise[0]) + "</span><span>☾ Sunset " + timeStr(D.sunset[0]) + "</span>";
+
+    // Now card
+    $("bigTemp").innerHTML = Math.round(c.temperature_2m) + "°";
+    $("nowCond").innerHTML = wx(c.weather_code) + ". H " + Math.round(D.temperature_2m_max[0]) + "° L " + Math.round(D.temperature_2m_min[0]) + "°";
+    $("nowMore").innerHTML = "Feels like " + Math.round(c.apparent_temperature) + "°<br>Wind " + Math.round(c.wind_speed_10m) +
+      (cfg.unit === "C" ? " km/h" : " mph") + "<br>Humidity " + c.relative_humidity_2m + "%";
+    var u = new Date();
+    $("lblUpd").innerHTML = "Updated " + fmtHour(u.getHours(), true, u.getMinutes());
   }
 
-  /* ---------- Google Calendar + Gmail (via your own Apps Script, loaded as JSONP) ---------- */
+  /* ---------- The paragraph: time of day, weather, and calendar/mail when connected ---------- */
+  function renderInfo() {
+    var d = new Date(), lines = [];
+    lines.push(partOfDay(d.getHours()) + ".");
+    if (lastWeather) {
+      var c = lastWeather.current, D = lastWeather.daily;
+      lines.push(wx(c.weather_code) + ", " + Math.round(c.temperature_2m) + "°. Feels like " + Math.round(c.apparent_temperature) + "°.");
+      lines.push("High " + Math.round(D.temperature_2m_max[0]) + "°, low " + Math.round(D.temperature_2m_min[0]) + "°.");
+      var tm = D.weather_code[1];
+      lines.push("Tomorrow: " + wx(tm).toLowerCase() + ", " + Math.round(D.temperature_2m_max[1]) + "°.");
+    } else if (wxError) lines.push("Weather offline. Retrying.");
+    var html = lines.join("<br>");
+    var g = googleLines();
+    if (g) html += '<div class="gap"></div>' + g;
+    html += '<div class="gap"></div><span class="u" id="infoSet">Settings</span>';
+    $("info").innerHTML = html;
+    $("infoSet").addEventListener("click", openSettings, false);
+  }
+
+  /* ---------- Optional Google Calendar + Gmail via your Apps Script (JSONP) ---------- */
   var gData = null;
   function loadGoogle() {
-    if (!cfg.gurl) { gData = null; renderGoogle(); return; }
+    if (!cfg.gurl) { gData = null; renderInfo(); return; }
     var cb = "hdG" + new Date().getTime(), s = document.createElement("script"), done = false;
     function cleanup() { window[cb] = function () {}; if (s.parentNode) s.parentNode.removeChild(s); }
-    function fail() { if (done) return; done = true; cleanup(); if (!gData) { gData = { error: "offline" }; renderGoogle(); } }
-    window[cb] = function (d) { if (done) return; done = true; cleanup(); gData = d; renderGoogle(); };
+    function fail() { if (done) return; done = true; cleanup(); if (!gData) { gData = { error: "offline" }; renderInfo(); } }
+    window[cb] = function (d) { if (done) return; done = true; cleanup(); gData = d; renderInfo(); };
     s.onerror = fail;
     setTimeout(fail, 30000);
     s.src = cfg.gurl + (cfg.gurl.indexOf("?") < 0 ? "?" : "&") + "key=" + encodeURIComponent(cfg.gkey || "") + "&callback=" + cb;
     document.body.appendChild(s);
   }
-
   function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
-  function safeColor(c) { return /^#[0-9a-fA-F]{3,8}$/.test(c || "") ? c : "#0a84ff"; }
-
-  function renderGoogle() {
-    var ag = $("agenda"), ml = $("mailList"), un = $("unread");
-    if (!cfg.gurl) {
-      ag.innerHTML = "";
-      $("mail").style.display = "none";
-      return;
-    }
-    $("mail").style.display = "";
-    if (!gData) { ag.innerHTML = '<div class="empty">Loading calendar…</div>'; ml.innerHTML = ""; un.innerHTML = ""; return; }
-    if (gData.error) {
-      var why = gData.error === "bad key" ? "Key doesn’t match — check ⚙︎ settings." : "Can’t reach Google — retrying.";
-      ag.innerHTML = '<div class="empty">' + why + "</div>"; ml.innerHTML = '<div class="empty">' + why + "</div>"; un.innerHTML = "";
-      return;
-    }
-
-    // Calendar: what's left of today, then tomorrow
-    var now = new Date(), tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    var today = [], tmr = [], evs = gData.events || [];
-    for (var i = 0; i < evs.length; i++) {
+  function googleLines() {
+    if (!cfg.gurl || !gData) return "";
+    if (gData.error) return gData.error === "bad key" ? "Calendar key doesn’t match." : "Calendar offline. Retrying.";
+    var now = new Date(), out = [], evs = gData.events || [];
+    for (var i = 0; i < evs.length && out.length < 3; i++) {
       var e = evs[i], st = new Date(e.start), en = new Date(e.end);
-      if (en <= now) continue;
-      if (e.allDay ? (st <= now) : sameDay(st, now) || st < now) today.push(e);
-      else if (sameDay(st, tom) || (e.allDay && st <= tom)) tmr.push(e);
+      if (en <= now || !(sameDay(st, now) || st < now)) continue;
+      var t = e.allDay ? "All day" : (st <= now ? "Now" : fmtHour(st.getHours(), true, st.getMinutes()));
+      out.push('<div class="ell">' + t + " — " + esc(e.title || "Untitled") + "</div>");
     }
-    function row(e, isToday) {
-      var st = new Date(e.start), en = new Date(e.end), live = isToday && !e.allDay && st <= now && en > now;
-      var tm = e.allDay ? "All day" : live ? "Now" : fmtHour(st.getHours(), true, st.getMinutes());
-      return '<div class="ev' + (live ? " now" : "") + '"><div class="dot" style="background:' + safeColor(e.color) + '"></div>' +
-        '<div class="tm">' + tm + '</div><div class="ti ell">' + esc(e.title || "(no title)") + "</div></div>";
-    }
-    var html = '<div class="agh">TODAY</div>', shown = 0, max = 6;
-    if (!today.length) html += '<div class="empty">Nothing else today</div>';
-    for (i = 0; i < today.length && shown < max; i++, shown++) html += row(today[i], true);
-    if (tmr.length && shown < max) {
-      html += '<div class="agh">TOMORROW</div>';
-      for (i = 0; i < tmr.length && shown < max; i++, shown++) html += row(tmr[i], false);
-    }
-    ag.innerHTML = html;
-
-    // Mail: unread count + latest unread
-    var n = gData.unread || 0, list = gData.mail || [], m = "";
-    un.innerHTML = n ? n + " unread" : "";
-    if (!list.length) m = '<div class="empty">Inbox zero ✓</div>';
-    for (i = 0; i < list.length && i < 3; i++) {
-      var t = new Date(list[i].time);
-      var when = sameDay(t, now) ? fmtHour(t.getHours(), true, t.getMinutes()) : SHORT[t.getDay()];
-      m += '<div class="ml"><div class="top"><div class="f ell">' + esc(list[i].from) + '</div><div class="w">' + when +
-        '</div></div><div class="s ell">' + esc(list[i].subject) + "</div></div>";
-    }
-    ml.innerHTML = m;
+    var s = out.length ? "Today:" + out.join("") : "Nothing else today.";
+    if (typeof gData.unread === "number") s += "<div>Mail: " + gData.unread + " unread.</div>";
+    return s;
   }
 
   /* ---------- Burn-in protection ---------- */
   function drift() {
-    var t = "translate(" + Math.round(Math.random() * 16 - 8) + "px," + Math.round(Math.random() * 16 - 8) + "px)";
+    var t = "translate(" + Math.round(Math.random() * 10 - 5) + "px," + Math.round(Math.random() * 10 - 5) + "px)";
     $("wrap").style.webkitTransform = t; $("wrap").style.transform = t;
   }
 
   /* ---------- Controls ---------- */
   function tap(el, fn) { el.addEventListener("click", fn, false); }
-  tap($("clock"), function () {
-    if (/\bbig\b/.test(document.body.className)) document.body.className = document.body.className.replace(/\bbig\b/g, "");
-    else document.body.className += " big";
-  });
-  tap($("wrap"), function () { // tap at night = wake for 30 s
-    if (!/\bnight\b/.test(document.body.className)) return;
-    var was = cfg.night; cfg.night = false; tick();
-    setTimeout(function () { cfg.night = was; tick(); }, 30000);
+  var wakeUntil = 0;
+  tap($("clockRow"), function () {
+    if (hasClass("night")) { // tap at night = wake for 30 s
+      wakeUntil = 1; tick();
+      setTimeout(function () { wakeUntil = 0; tick(); }, 30000);
+      return;
+    }
+    setClass("big", !hasClass("big")); fitClock();
   });
 
   function syncButtons() {
@@ -459,10 +393,11 @@ body.night #date, body.night #ampm { color: #4d110d !important; -webkit-text-fil
     $("h12").className = cfg.h24 ? "" : "on"; $("h24").className = cfg.h24 ? "on" : "";
     $("nOn").className = cfg.night ? "on" : ""; $("nOff").className = cfg.night ? "" : "on";
   }
-  tap($("gear"), function () { $("city").value = cfg.name; $("gurl").value = cfg.gurl; $("gkey").value = cfg.gkey; syncButtons(); $("settings").className = "open"; });
+  function openSettings() { $("city").value = cfg.name; $("gurl").value = cfg.gurl; $("gkey").value = cfg.gkey; syncButtons(); $("settings").className = "open"; }
+  tap($("gear"), openSettings);
   tap($("close"), function () {
     cfg.gurl = $("gurl").value.replace(/^\s+|\s+$/g, ""); cfg.gkey = $("gkey").value.replace(/^\s+|\s+$/g, "");
-    $("settings").className = ""; save(); tick(); loadWeather(); gData = null; renderGoogle(); loadGoogle();
+    $("settings").className = ""; save(); lastText = ""; tick(); loadWeather(); gData = null; loadGoogle();
   });
   tap($("uF"), function () { cfg.unit = "F"; syncButtons(); });
   tap($("uC"), function () { cfg.unit = "C"; syncButtons(); });
@@ -491,17 +426,20 @@ body.night #date, body.night #ampm { color: #4d110d !important; -webkit-text-fil
           $("results").appendChild(row);
         })(list[i]);
       }
-    }, function () { $("results").innerHTML = "<div>Search failed — check Wi-Fi.</div>"; });
+    }, function () { $("results").innerHTML = "<div>Search failed. Check Wi-Fi.</div>"; });
   }
   tap($("search"), search);
   $("city").addEventListener("keydown", function (e) { if (e.keyCode === 13) { e.preventDefault(); search(); } }, false);
+  window.addEventListener("resize", fitClock, false);
+  window.addEventListener("orientationchange", function () { setTimeout(fitClock, 300); }, false);
 
   /* ---------- Start ---------- */
-  tick(); loadWeather(); drift(); renderGoogle(); loadGoogle();
+  tick(); renderInfo(); loadWeather(); loadGoogle(); drift();
+  setTimeout(fitClock, 800); setTimeout(fitClock, 3000); // refit once the web fonts arrive
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitClock);
   setInterval(tick, 1000);
   setInterval(loadWeather, 15 * 60 * 1000);
   setInterval(loadGoogle, 5 * 60 * 1000);
-  setInterval(function () { if (gData) renderGoogle(); }, 60 * 1000); // keep "Now" labels fresh
   setInterval(drift, 60 * 1000);
   setTimeout(function () { location.reload(); }, 6 * 60 * 60 * 1000); // old iPads leak memory
 })();
