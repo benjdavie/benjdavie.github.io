@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Home">
 <meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap" rel="stylesheet">
 <style>
 /* Written for old iPad Safari (iOS 10+): no CSS variables, no flex gap, no grid. */
 * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(0,0,0,0); }
@@ -36,10 +38,22 @@ body {
   padding-right: 3vw;
 }
 #date { font-size: 2.4vw; font-weight: 600; color: #ff9f0a; margin-bottom: .3vw; letter-spacing: .02em; }
-#clock { font-size: 14vw; font-weight: 200; line-height: .95; letter-spacing: -.03em; white-space: nowrap; }
+/* Clock font morphs with the time: weight follows the sun (thin at night, heavy at midday),
+   width sweeps across each hour (wide at :00, narrow by :59), colors follow the sky. */
+#clock {
+  font-family: "Anybody", -apple-system, "Helvetica Neue", sans-serif;
+  font-size: 14vw; font-weight: 400; line-height: .95; letter-spacing: -.01em; white-space: nowrap;
+  font-variation-settings: "wght" 400, "wdth" 100;
+  -webkit-transition: font-variation-settings 2.5s ease; transition: font-variation-settings 2.5s ease;
+  color: #fff;
+  background: -webkit-linear-gradient(left, #ffffff, #64d2ff); background: linear-gradient(to right, #ffffff, #64d2ff);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  padding-bottom: .05em;
+}
+#date { font-family: "Anybody", -apple-system, sans-serif; font-variation-settings: "wght" 650, "wdth" 120; }
 #clock .colon { opacity: 1; -webkit-transition: opacity .4s; transition: opacity .4s; }
 #clock .colon.off { opacity: .25; }
-#ampm { font-size: 3vw; font-weight: 500; margin-left: .6vw; color: #8e8e93; letter-spacing: 0; }
+#ampm { font-family: -apple-system, "Helvetica Neue", sans-serif; font-size: 3vw; font-weight: 500; margin-left: .6vw; color: #8e8e93; -webkit-text-fill-color: #8e8e93; letter-spacing: 0; }
 #sun { margin-top: 1.2vw; font-size: 1.6vw; color: #8e8e93; }
 #sun span { margin-right: 2.5vw; white-space: nowrap; }
 
@@ -123,8 +137,8 @@ body.big #sun { font-size: 2.2vw; }
 /* ---------- Night mode: dim red clock only ---------- */
 body.night #side, body.night #sun, body.night #gear, body.night #agenda { display: none; }
 body.night #clockSide { padding-right: 0; -webkit-align-items: center; align-items: center; }
-body.night #clock { font-size: 22vw; color: #7a1a14; }
-body.night #date, body.night #ampm { color: #4d110d; }
+body.night #clock { font-size: 22vw; background: none; -webkit-text-fill-color: #7a1a14; color: #7a1a14; }
+body.night #date, body.night #ampm { color: #4d110d !important; -webkit-text-fill-color: #4d110d; }
 
 /* ---------- Portrait: stack, drop the 5-day card to keep everything on one screen ---------- */
 @media (orientation: portrait) {
@@ -228,6 +242,39 @@ body.night #date, body.night #ampm { color: #4d110d; }
     if (cfg.h24) return pad(h) + (withMin ? ":" + pad(m) : "");
     return (h % 12 || 12) + (withMin ? ":" + pad(m) : "") + (h < 12 ? " AM" : " PM");
   }
+  // Sky colors through the day: [hour, left color, right color]
+  var SKY = [
+    [0, [122, 140, 255], [191, 90, 242]],   // midnight: indigo to violet
+    [5, [122, 140, 255], [255, 100, 130]],  // pre-dawn
+    [7, [255, 159, 10], [255, 100, 130]],   // sunrise: orange to pink
+    [10, [255, 255, 255], [255, 214, 10]],  // morning: white to gold
+    [13, [255, 255, 255], [100, 210, 255]], // midday: white to sky blue
+    [17, [255, 214, 10], [255, 159, 10]],   // golden hour
+    [19, [255, 100, 130], [191, 90, 242]],  // sunset: pink to purple
+    [21, [122, 140, 255], [191, 90, 242]],  // night
+    [24, [122, 140, 255], [191, 90, 242]]
+  ];
+  function mix(a, b, t) { return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * t) + "," + Math.round(a[1] + (b[1] - a[1]) * t) + "," + Math.round(a[2] + (b[2] - a[2]) * t) + ")"; }
+  var lastMorph = "";
+  function morph(d) {
+    var hf = d.getHours() + d.getMinutes() / 60;
+    // weight: 120 at 1 AM, 880 at 1 PM, smooth like the sun
+    var wght = Math.round(500 - 380 * Math.cos((hf - 1) / 24 * 2 * Math.PI));
+    // width: 140 at the top of the hour down to 60 at :59
+    var wdth = Math.round(140 - (d.getMinutes() / 59) * 80);
+    var i = 0; while (i < SKY.length - 2 && SKY[i + 1][0] <= hf) i++;
+    var t = (hf - SKY[i][0]) / (SKY[i + 1][0] - SKY[i][0]);
+    var c1 = mix(SKY[i][1], SKY[i + 1][1], t), c2 = mix(SKY[i][2], SKY[i + 1][2], t);
+    var key = wght + "," + wdth + c1 + c2;
+    if (key === lastMorph) return;
+    lastMorph = key;
+    var el = $("clock"), fvs = '"wght" ' + wght + ', "wdth" ' + wdth;
+    el.style.webkitFontVariationSettings = fvs; el.style.fontVariationSettings = fvs;
+    el.style.backgroundImage = "-webkit-linear-gradient(left, " + c1 + ", " + c2 + ")";
+    el.style.backgroundImage = "linear-gradient(to right, " + c1 + ", " + c2 + ")";
+    $("date").style.color = c1 === "rgb(255,255,255)" ? c2 : c1;
+  }
+
   var colonOn = true;
   function tick() {
     var d = new Date(), h = d.getHours(), m = d.getMinutes();
@@ -236,6 +283,7 @@ body.night #date, body.night #ampm { color: #4d110d; }
     $("clock").innerHTML = hh + '<span class="colon' + (colonOn ? "" : " off") + '">:</span>' + pad(m) +
       (cfg.h24 ? "" : '<span id="ampm">' + (h < 12 ? "AM" : "PM") + "</span>");
     $("date").innerHTML = DAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
+    morph(d);
     var isNight = cfg.night && (h >= 22 || h < 6);
     document.body.className = document.body.className.replace(/\bnight\b/g, "").replace(/\s+/g, " ") + (isNight ? " night" : "");
   }
