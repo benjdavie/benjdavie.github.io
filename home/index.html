@@ -37,9 +37,9 @@ body {
 #head .c:last-child { text-align: right; }
 
 /* Giant clock */
-#clockRow { position: relative; overflow: hidden; line-height: 0; margin: .4vw 0 .6vw; }
+#clockRow { position: relative; overflow: hidden; line-height: 0; margin: 1vw 0 1vw; }
 #clock {
-  display: inline-block; white-space: nowrap; line-height: .78;
+  display: inline-block; white-space: nowrap; line-height: .78; -webkit-transform-origin: 0 50%; transform-origin: 0 50%;
   font-family: "Anybody", "Helvetica Neue", sans-serif; font-weight: 900; letter-spacing: -.02em;
   font-variation-settings: "wght" 900, "wdth" 150; font-size: 20vw;
   padding-top: .02em;
@@ -217,6 +217,10 @@ body.night #clock { color: #5c100b; }
     var maxH = (hasClass("big") || hasClass("night")) ? vh * 0.62 : vh * (window.innerWidth > vh ? 0.3 : 0.24);
     var fs = Math.min(100 * row.clientWidth / w, 100 * maxH / h);
     el.style.fontSize = Math.floor(fs * 10) / 10 + "px";
+    // If height capped it, stretch sideways so it always runs edge to edge
+    var sx = Math.max(1, row.clientWidth / el.offsetWidth);
+    var t = sx > 1.01 ? "scaleX(" + sx.toFixed(3) + ")" : "none";
+    el.style.webkitTransform = t; el.style.transform = t;
   }
   function morph(d) {
     var hf = d.getHours() + d.getMinutes() / 60;
@@ -336,9 +340,7 @@ body.night #clock { color: #5c100b; }
     var html = lines.join("<br>");
     var g = googleLines();
     if (g) html += '<div class="gap"></div>' + g;
-    html += '<div class="gap"></div><span class="u" id="infoSet">Settings</span>';
     $("info").innerHTML = html;
-    $("infoSet").addEventListener("click", openSettings, false);
   }
 
   /* ---------- Optional Google Calendar + Gmail via your Apps Script (JSONP) ---------- */
