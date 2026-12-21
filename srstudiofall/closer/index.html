@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Closer · proximity symphony</title>
+<style>
+:root{--bg:#0e0f11;--panel:#16171a;--line:#2a2c31;--text:#ececee;--mute:#8d9098;--a:#ff8a3d;--b:#3dd6c6;--ok:#3ccf7a;--warn:#f5c542;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
+header{display:flex;align-items:baseline;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0;letter-spacing:.04em}
+header span{color:var(--mute);font-size:12px}
+#hint{margin-left:auto;color:var(--warn);font-size:12px}
+main{display:grid;grid-template-columns:330px 1fr 320px;gap:12px;padding:12px;min-height:calc(100vh - 50px)}
+section{background:var(--panel);border:1px solid var(--line);padding:12px;overflow:auto}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:14px 0 8px}
+h2:first-child{margin-top:0}
+button,select,input[type=number]{background:#202226;color:var(--text);border:1px solid var(--line);padding:6px 9px;font:inherit;border-radius:0}
+button{cursor:pointer}button:hover{border-color:#555}
+button.on{background:var(--ok);color:#000;border-color:var(--ok)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.row label{color:var(--mute);min-width:92px}
+input[type=range]{flex:1;accent-color:var(--a)}
+.val{min-width:44px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+#camWrap{position:relative;background:#000;aspect-ratio:4/3}
+#view{width:100%;height:100%;display:block;cursor:crosshair}
+#mapWrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+#map{width:100%;max-width:760px;aspect-ratio:1/1;background:#0a0b0c;border:1px solid var(--line);cursor:grab}
+#readout{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:760px}
+.tile{border:1px solid var(--line);padding:8px}
+.tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.tile span{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.layer{display:grid;grid-template-columns:18px 1fr 90px;gap:6px;align-items:center;margin:3px 0}
+.bar{height:8px;background:#222;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--b),var(--a))}
+small{color:var(--mute)}
+.mute{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><h1>CLOSER</h1><span>two people · one room · the closer they get, the more it sings</span><div id="hint">1 · Pick a camera and press Start, or press Demo to hear it first.</div></header>
+<main>
+<section>
+  <h2>Camera</h2>
+  <div class="row"><select id="camSel" style="flex:1"></select><button id="startBtn">Start</button></div>
+  <div id="camWrap"><canvas id="view" width="640" height="480"></canvas></div>
+  <h2>Calibrate the room</h2>
+  <div class="row"><button id="findBtn">Find colour markers</button><button id="clickBtn">Click 4 corners</button></div>
+  <small id="markerInfo">Put the red / green / blue / yellow markers at the room's corners (clockwise from top-left), or click the corners by hand.</small>
+  <div class="row" style="margin-top:8px"><button id="bgBtn">Capture empty room</button><small>everyone step out first</small></div>
+  <h2>Tracking</h2>
+  <div class="row"><label>Sensitivity</label><input type="range" id="sens" min="10" max="120" value="45"><span class="val" id="sensV"></span></div>
+  <div class="row"><label>Shadow filter</label><input type="range" id="shadow" min="0" max="100" value="60"><span class="val" id="shadowV"></span></div>
+  <div class="row"><label>Smoothing</label><input type="range" id="smooth" min="0" max="95" value="70"><span class="val" id="smoothV"></span></div>
+  <div class="row"><label>Adapt to light</label><input type="checkbox" id="adapt" checked><small>slowly relearns the empty floor</small></div>
+  <h2>What counts as a person</h2>
+  <div class="row"><label>Smallest</label><input type="range" id="minFt2" min="0.5" max="6" step="0.25" value="1.5"><span class="val" id="minFt2V"></span></div>
+  <div class="row"><label>Largest</label><input type="range" id="maxFt2" min="3" max="20" step="0.5" value="8"><span class="val" id="maxFt2V"></span></div>
+  <div class="row"><label>Forget still things</label><input type="range" id="stillSec" min="4" max="120" value="15"><span class="val" id="stillSecV"></span></div>
+  <div class="row"><label>Show why</label><input type="checkbox" id="why" checked><small>labels everything it rejects</small></div>
+  <div class="row"><button id="zoneBtn">Draw ignore zone</button><button id="zoneClr">Clear zones</button></div>
+  <small>Drag a box on the room map over tables, screens, doorways or anything that keeps fooling it.</small>
+  <h2>Room</h2>
+  <div class="row"><label>Width (ft)</label><input type="number" id="roomW" value="40" min="5" max="300" style="width:70px"><label style="min-width:auto">Length</label><input type="number" id="roomL" value="40" min="5" max="300" style="width:70px"></div>
+  <div class="row"><label>Full symphony at</label><input type="range" id="nearFt" min="0" max="10" step="0.5" value="1.5"><span class="val" id="nearFtV"></span></div>
+  <div class="row"><label>Silence beyond</label><input type="range" id="farFt" min="5" max="120" value="25"><span class="val" id="farFtV"></span></div>
+</section>
+
+<section id="mapWrap">
+  <canvas id="map" width="900" height="900"></canvas>
+  <div id="readout">
+    <div class="tile"><span>Distance</span><b id="rDist">–</b></div>
+    <div class="tile"><span>Closeness</span><b id="rClose">–</b></div>
+    <div class="tile"><span>Chord</span><b id="rChord">–</b></div>
+    <div class="tile"><span>Orbit</span><b id="rAng">–</b></div>
+  </div>
+  <div class="row"><button id="demoBtn">Demo (auto walk)</button><button id="simBtn">Drag mode</button><small>In drag mode, drag the orange and teal dots. Drag the white speakers to where yours really are.</small></div>
+</section>
+
+<section>
+  <h2>Sound</h2>
+  <div class="row"><button id="audioBtn" style="flex:1">Turn sound on</button></div>
+  <div class="row"><label>Volume</label><input type="range" id="vol" min="0" max="100" value="75"><span class="val" id="volV"></span></div>
+  <div class="row"><label>Key</label><select id="key"></select></div>
+  <div class="row"><label>Progression</label><select id="prog" style="flex:1"></select></div>
+  <div class="row"><label>Reverb</label><input type="range" id="verb" min="0" max="100" value="45"><span class="val" id="verbV"></span></div>
+  <div class="row"><label>Glide</label><input type="range" id="glide" min="1" max="40" value="10"><span class="val" id="glideV"></span></div>
+  <h2>Layers <small style="text-transform:none;letter-spacing:0">(join in as they get closer)</small></h2>
+  <div id="layers"></div>
+  <h2>Speakers</h2>
+  <div class="row"><label>Output</label><select id="outSel" style="flex:1"><option value="">Default output</option></select></div>
+  <div class="row"><label>Speakers</label><select id="spkN"><option>2</option><option>4</option><option>6</option><option>8</option></select><small id="chanInfo"></small></div>
+  <small>Each person's sounds come from the speakers nearest them, so the music follows them around the room. More than 2 speakers needs a multi-output audio interface.</small>
+  <h2>MIDI out (optional)</h2>
+  <div class="row"><select id="midiSel" style="flex:1"><option value="">Off</option></select></div>
+  <small>Sends CC 20 closeness, 21 orbit angle, 22 middle X, 23 middle Y on channel 1, so you can also drive Logic.</small>
+</section>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const smoothstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const hint = h => { $('hint').innerHTML = h; };
+const store = { get(k, d) { try { const v = localStorage.getItem('closer.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem('closer.' + k, JSON.stringify(v)); } catch (e) {} } };
+
+// ================= settings =================
+const S = {};
+let audio = null;
+function bindRange(id, fmt, onChange) {
+  const el = $(id), v = $(id + 'V');
+  const saved = store.get(id, null); if (saved != null) el.value = saved;
+  const upd = () => { S[id] = +el.value; if (v) v.textContent = fmt(S[id]); store.set(id, el.value); onChange && onChange(); };
+  el.addEventListener('input', upd); upd();
+}
+bindRange('sens', x => x);
+bindRange('shadow', x => x ? x + '%' : 'off');
+bindRange('minFt2', x => x + ' ft²');
+bindRange('maxFt2', x => x + ' ft²');
+bindRange('stillSec', x => x + ' s');
+bindRange('smooth', x => x + '%');
+bindRange('nearFt', x => x + ' ft');
+bindRange('farFt', x => x + ' ft');
+bindRange('vol', x => x + '%', () => audio && audio.setVolume());
+bindRange('verb', x => x + '%', () => audio && audio.setVerb());
+bindRange('glide', x => (x / 10).toFixed(1) + ' s');
+['roomW', 'roomL'].forEach(id => { const el = $(id); el.value = store.get(id, el.value); const u = () => { S[id] = Math.max(5, +el.value || 40); store.set(id, el.value); }; el.addEventListener('input', u); u(); });
+$('adapt').checked = store.get('adapt', true); $('adapt').onchange = () => store.set('adapt', $('adapt').checked);
+
+// ================= music theory =================
+const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+const Q = { maj: [0, 4, 7], min: [0, 3, 7], maj7: [0, 4, 7, 11], min7: [0, 3, 7, 10], add9: [0, 4, 7, 14], sus2: [0, 2, 7], sus4: [0, 5, 7], six: [0, 4, 7, 9], m9: [0, 3, 7, 14] };
+const QN = { maj: '', min: 'm', maj7: 'maj7', min7: 'm7', add9: 'add9', sus2: 'sus2', sus4: 'sus4', six: '6', m9: 'm9' };
+const PROGS = {
+  'Wholesome · I V vi IV':        [[0, 'add9'], [7, 'maj'], [9, 'min7'], [5, 'maj7']],
+  'Lullaby · I IV I V':           [[0, 'maj'], [5, 'add9'], [0, 'six'], [7, 'sus4']],
+  'Sunday Morning · I iii vi IV': [[0, 'maj7'], [4, 'min7'], [9, 'min7'], [5, 'maj7']],
+  'Golden Hour · IV V iii vi':    [[5, 'maj7'], [7, 'six'], [4, 'min7'], [9, 'm9']],
+  'Snow Globe · I ii IV V':       [[0, 'add9'], [2, 'min7'], [5, 'add9'], [7, 'sus2']],
+  'Six-step orbit':               [[0, 'add9'], [9, 'min7'], [5, 'maj7'], [7, 'six'], [4, 'min7'], [2, 'm9']],
+};
+NOTE_NAMES.forEach((n, i) => $('key').insertAdjacentHTML('beforeend', `<option value="${i}">${n} major</option>`));
+Object.keys(PROGS).forEach(n => $('prog').insertAdjacentHTML('beforeend', `<option value="${n}">${n}</option>`));
+$('key').value = store.get('key', 7); // G major by default: warm
+$('prog').value = store.get('prog', Object.keys(PROGS)[0]);
+$('key').onchange = () => { store.set('key', $('key').value); lastChordIdx = -1; };
+$('prog').onchange = () => { store.set('prog', $('prog').value); lastChordIdx = -1; };
+
+function chordAt(idx) {
+  const prog = PROGS[$('prog').value] || PROGS[Object.keys(PROGS)[0]];
+  const [r, q] = prog[((idx % prog.length) + prog.length) % prog.length];
+  const key = +$('key').value, root = 60 + key;
+  const notes = Q[q].map(iv => { let n = root + (((r + iv) % 12) + 12) % 12; if (n > root + 7) n -= 12; return n; }).sort((a, b) => a - b);
+  if (notes.length < 4) notes.push(notes[0] + 12);
+  const bass = root - 24 + r - (r > 6 ? 12 : 0);
+  return { notes: notes.slice(0, 4), bass, name: NOTE_NAMES[(key + r) % 12] + QN[q], tones: Q[q].map(iv => (key + r + iv) % 12) };
+}
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+
+// ================= layers =================
+const LAYERS = [
+  { id: 'air',    name: 'Room air',     from: 0.00, to: 0.15 },
+  { id: 'drone',  name: 'Low hum',      from: 0.08, to: 0.30 },
+  { id: 'pad',    name: 'Felt pad',     from: 0.20, to: 0.45 },
+  { id: 'birds',  name: 'Birdsong',     from: 0.30, to: 0.55 },
+  { id: 'box',    name: 'Music box',    from: 0.42, to: 0.65 },
+  { id: 'str',    name: 'Strings',      from: 0.52, to: 0.75 },
+  { id: 'choir',  name: 'Choir',        from: 0.64, to: 0.85 },
+  { id: 'bells',  name: 'Bells',        from: 0.76, to: 0.92 },
+  { id: 'heart',  name: 'Heartbeat',    from: 0.86, to: 0.97 },
+  { id: 'shine',  name: 'Shimmer',      from: 0.90, to: 1.00 },
+];
+const layerOn = store.get('layerOn', {});
+LAYERS.forEach(L => {
+  if (layerOn[L.id] === undefined) layerOn[L.id] = true;
+  $('layers').insertAdjacentHTML('beforeend', `<div class="layer"><input type="checkbox" id="L_${L.id}" ${layerOn[L.id] ? 'checked' : ''}><span>${L.name}</span><div class="bar"><i id="B_${L.id}" style="width:0"></i></div></div>`);
+  $('L_' + L.id).onchange = e => { layerOn[L.id] = e.target.checked; store.set('layerOn', layerOn); };
+});
+
+// ================= audio engine =================
+class Engine {
+  constructor(nSpk) {
+    const ctx = this.ctx = new AudioContext({ latencyHint: 'interactive' });
+    this.nSpk = nSpk;
+    const maxCh = ctx.destination.maxChannelCount;
+    this.outCh = Math.min(Math.max(2, nSpk), Math.max(2, maxCh));
+    try { ctx.destination.channelCount = this.outCh; ctx.destination.channelInterpretation = 'discrete'; ctx.destination.channelCountMode = 'explicit'; } catch (e) {}
+    $('chanInfo').textContent = nSpk > maxCh ? `this output only has ${maxCh} channels, using ${this.outCh}` : `output has ${maxCh} channels`;
+    this.merger = ctx.createChannelMerger(this.outCh);
+    this.master = ctx.createGain(); this.master.gain.value = 0;
+        // soft clipper so a full symphony never distorts harshly
+    this.clip = ctx.createWaveShaper(); const cv = new Float32Array(2048); for (let i = 0; i < 2048; i++) { const x = i / 1023.5 - 1; cv[i] = Math.tanh(x * 1.4) / Math.tanh(1.4); } this.clip.curve = cv;
+    this.clip.channelCountMode = 'max';
+    this.merger.connect(this.master); this.master.connect(this.clip); this.clip.connect(ctx.destination);
+
+    // reverb
+    this.verb = ctx.createConvolver(); this.verb.buffer = this.makeImpulse(4.5);
+    this.verbOut = ctx.createGain();
+    this.verb.connect(this.verbOut);
+    for (let c = 0; c < this.outCh; c++) this.verbOut.connect(this.merger, 0, c);
+
+    // buses: shared (everywhere), A (follows person A), B (follows person B)
+    this.buses = {};
+    for (const k of ['shared', 'A', 'B']) {
+      const inp = ctx.createGain(); const send = ctx.createGain(); inp.connect(send); send.connect(this.verb);
+      const spk = [];
+      for (let c = 0; c < this.outCh; c++) { const g = ctx.createGain(); g.gain.value = k === 'shared' ? 1 / Math.sqrt(this.outCh) : 0; inp.connect(g); g.connect(this.merger, 0, c); spk.push(g); }
+      this.buses[k] = { inp, send, spk };
+    }
+    this.setVerb();
+    this.layerGain = {};
+    for (const L of LAYERS) { const g = ctx.createGain(); g.gain.value = 0; this.layerGain[L.id] = g; }
+    this.bright = 0.5;
+    this.build();
+    this.setVolume();
+    this.nextBox = 0; this.boxStep = 0; this.nextBird = 0; this.nextBell = 0; this.nextBeat = 0;
+    this.sched = setInterval(() => this.schedule(), 25);
+  }
+  makeImpulse(sec) {
+    const ctx = this.ctx, len = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < len; i++) { const t = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 3.2) * (i < 200 ? i / 200 : 1); } }
+    return b;
+  }
+  setVolume() { const v = S.vol / 100; this.master.gain.setTargetAtTime(v * v * 0.9, this.ctx.currentTime, 0.1); }
+  setVerb() { const w = S.verb / 100; this.verbOut.gain.setTargetAtTime(0.9 * w, this.ctx.currentTime, 0.1); for (const k in this.buses) this.buses[k].send.gain.setTargetAtTime(0.25 + w * 0.9, this.ctx.currentTime, 0.1); }
+  osc(type, f) { const o = this.ctx.createOscillator(); o.type = type; o.frequency.value = f; o.start(); return o; }
+  build() {
+    const ctx = this.ctx, sh = this.buses.shared.inp, LG = this.layerGain;
+    for (const id of ['air', 'drone', 'pad', 'str', 'choir', 'heart', 'shine']) LG[id].connect(sh);
+    // person buses get the "voice" layers
+    this.boxA = ctx.createGain(); this.boxB = ctx.createGain(); LG.box.connect(this.boxA); LG.box.connect(this.boxB);
+    this.boxA.connect(this.buses.A.inp); this.boxB.connect(this.buses.B.inp); this.boxA.gain.value = 0; this.boxB.gain.value = 0;
+    // birds and bells are routed per-event, so their layer gains just act as a level reference
+    LG.birds.connect(this.buses.A.inp); // (unused path keeps node alive)
+    this.birdLevel = 0; this.bellLevel = 0;
+
+    // air: noise -> bandpass with slow swell
+    const nb = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), nd = nb.getChannelData(0);
+    let last = 0; for (let i = 0; i < nd.length; i++) { last = 0.97 * last + 0.03 * (Math.random() * 2 - 1); nd[i] = last * 4; }
+    this.noiseBuf = nb;
+    const ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true; ns.start();
+    const bp = ctx.createBiquadFilter(); bp.type = 'lowpass'; bp.frequency.value = 700; bp.Q.value = 0.3;
+    const sw = ctx.createGain(); sw.gain.value = 0.35; const lfo = this.osc('sine', 0.09); const lg = ctx.createGain(); lg.gain.value = 0.2; lfo.connect(lg); lg.connect(sw.gain);
+    ns.connect(bp); bp.connect(sw); sw.connect(LG.air);
+    // drone: root + fifth
+    this.drone = [this.osc('sine', 55), this.osc('triangle', 82.5)];
+    const dg = ctx.createGain(); dg.gain.value = 0.22; this.drone.forEach(o => o.connect(dg)); dg.connect(LG.drone);
+    // pad: 4 voices x 2 detuned saws -> lowpass
+    this.padF = ctx.createBiquadFilter(); this.padF.type = 'lowpass'; this.padF.frequency.value = 900; this.padF.Q.value = 0.5;
+    const pg = ctx.createGain(); pg.gain.value = 0.045; this.padF.connect(pg); pg.connect(LG.pad);
+    this.pad = []; for (let i = 0; i < 4; i++) { const a = this.osc('sawtooth', 220), b = this.osc('sawtooth', 220); a.detune.value = -9; b.detune.value = 9; a.connect(this.padF); b.connect(this.padF); this.pad.push([a, b]); }
+    // strings: 4 voices x 3 saws with vibrato, an octave up
+    this.strF = ctx.createBiquadFilter(); this.strF.type = 'lowpass'; this.strF.frequency.value = 2200; this.strF.Q.value = 0.7;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 250;
+    const stg = ctx.createGain(); stg.gain.value = 0.028; this.strF.connect(hp); hp.connect(stg); stg.connect(LG.str);
+    const vib = this.osc('sine', 5.2), vg = ctx.createGain(); vg.gain.value = 7; vib.connect(vg);
+    this.str = []; for (let i = 0; i < 4; i++) { const v = []; for (const d of [-12, 0, 13]) { const o = this.osc('sawtooth', 440); o.detune.value = d; vg.connect(o.detune); o.connect(this.strF); v.push(o); } this.str.push(v); }
+    // choir: 3 voices, saw -> two formant bandpasses ("ahh")
+    const cg = ctx.createGain(); cg.gain.value = 0.11; cg.connect(LG.choir);
+    this.choir = [];
+    for (let i = 0; i < 3; i++) {
+      const o = this.osc('sawtooth', 330), o2 = this.osc('sawtooth', 330); o2.detune.value = 14;
+      const vib2 = this.osc('sine', 4.6 + i * 0.3), v2 = ctx.createGain(); v2.gain.value = 9; vib2.connect(v2); v2.connect(o.detune); v2.connect(o2.detune);
+      for (const [f, q, g] of [[800, 6, 1], [1150, 7, 0.6], [2900, 9, 0.25]]) { const bf = ctx.createBiquadFilter(); bf.type = 'bandpass'; bf.frequency.value = f; bf.Q.value = q; const fg = ctx.createGain(); fg.gain.value = g; o.connect(bf); o2.connect(bf); bf.connect(fg); fg.connect(cg); }
+      this.choir.push([o, o2]);
+    }
+    // shimmer: high sines with tremolo
+    const shg = ctx.createGain(); shg.gain.value = 0.05; shg.connect(LG.shine);
+    const trem = this.osc('sine', 0.7), tg = ctx.createGain(); tg.gain.value = 0.025; trem.connect(tg); tg.connect(shg.gain);
+    this.shine = []; for (let i = 0; i < 4; i++) { const o = this.osc('sine', 1760); o.connect(shg); this.shine.push(o); }
+    LG.heart.gain.value = 1; // heartbeat level is applied per thump
+  }
+  setChord(ch, glide) {
+    const t = this.ctx.currentTime, tc = glide / 3;
+    const set = (p, f) => p.setTargetAtTime(f, t, tc);
+    set(this.drone[0].frequency, mtof(ch.bass)); set(this.drone[1].frequency, mtof(ch.bass + 7));
+    ch.notes.forEach((n, i) => {
+      this.pad[i].forEach(o => set(o.frequency, mtof(n)));
+      this.str[i].forEach(o => set(o.frequency, mtof(n + 12)));
+      set(this.shine[i].frequency, mtof(n + 24 + (i % 2) * 12));
+      if (i < 3) this.choir[i].forEach(o => set(o.frequency, mtof(n + (i === 0 ? 0 : 0))));
+    });
+    this.chord = ch;
+  }
+  // per-frame control
+  update(st) {
+    const t = this.ctx.currentTime;
+    this.st = st;
+    for (const L of LAYERS) {
+      let g = st.present ? smoothstep(L.from, L.to, st.c) : 0;
+      if (!layerOn[L.id]) g = 0;
+      st.layer[L.id] = g;
+      if (L.id === 'birds') { this.birdLevel = g; continue; }
+      if (L.id === 'bells') { this.bellLevel = g; continue; }
+      if (L.id === 'heart') { this.heartLevel = g; continue; }
+      this.layerGain[L.id].gain.setTargetAtTime(g * (L.id === 'air' ? 0.6 + 0.4 * (1 - st.c) : 1), t, 0.35);
+    }
+    this.boxA.gain.setTargetAtTime(1, t, 0.2); this.boxB.gain.setTargetAtTime(1, t, 0.2);
+    // brightness: closeness + where their middle point is (towards the top of the map = brighter)
+    const br = clamp(0.25 + 0.55 * st.c + 0.3 * (1 - st.my) - 0.15 + 0.25 * st.swell);
+    this.padF.frequency.setTargetAtTime(350 + 2600 * br * br, t, 0.3);
+    this.strF.frequency.setTargetAtTime(900 + 4200 * br, t, 0.3);
+    // spatialise person buses
+    this.pan(this.buses.A, st.A); this.pan(this.buses.B, st.B);
+  }
+  spkGains(p) {
+    const spk = speakers.slice(0, this.outCh);
+    if (!p) return spk.map(() => 1 / Math.sqrt(spk.length));
+    const w = spk.map(s => 1 / (0.04 + Math.pow(Math.hypot(s.x - p.x, s.y - p.y), 2)));
+    const n = Math.sqrt(w.reduce((a, b) => a + b * b, 0)); return w.map(x => x / n);
+  }
+  pan(bus, p) { const g = this.spkGains(p), t = this.ctx.currentTime; bus.spk.forEach((n, i) => n.gain.setTargetAtTime(g[i] || 0, t, 0.15)); }
+  // ---------- event scheduler ----------
+  schedule() {
+    const ctx = this.ctx, st = this.st; if (!st || !this.chord) return;
+    const ahead = ctx.currentTime + 0.12;
+    // music box arpeggio, alternating between the two people
+    const boxLvl = st.layer.box || 0;
+    if (this.nextBox < ctx.currentTime) this.nextBox = ctx.currentTime + 0.05;
+    while (this.nextBox < ahead) {
+      const bpm = 64 + 40 * st.c, div = st.c > 0.85 ? 4 : 2, dt = 60 / bpm / div;
+      if (boxLvl > 0.01) {
+        const pool = []; for (const n of this.chord.notes) pool.push(n + 12, n + 24);
+        pool.sort((a, b) => a - b);
+        const pattern = Math.floor(clamp(st.mx, 0, 0.999) * 4); // middle point X picks the pattern
+        const L = pool.length, s = this.boxStep++;
+        let idx;
+        if (pattern === 0) idx = s % L;
+        else if (pattern === 1) idx = L - 1 - (s % L);
+        else if (pattern === 2) { const p = s % (2 * L - 2); idx = p < L ? p : 2 * L - 2 - p; }
+        else idx = [0, 2, 4, 1, 3, 5, 2, 7][s % 8] % L;
+        const toA = s % 2 === 0;
+        if (Math.random() < 0.88) this.pluck(pool[idx], this.nextBox, 0.12 * boxLvl, toA ? this.buses.A.inp : this.buses.B.inp);
+      }
+      this.nextBox += dt;
+    }
+    // birds, from wherever each person is
+    if (this.birdLevel > 0.01 && ctx.currentTime > this.nextBird) {
+      this.chirp(ctx.currentTime + 0.02, this.birdLevel, Math.random() < 0.5 ? this.buses.A.inp : this.buses.B.inp);
+      this.nextBird = ctx.currentTime + (0.6 + Math.random() * 2.4) / (0.4 + this.birdLevel * 1.4);
+    }
+    // bells
+    if (this.bellLevel > 0.01 && ctx.currentTime > this.nextBell) {
+      const n = this.chord.notes[Math.floor(Math.random() * 4)] + 24;
+      this.bell(n, ctx.currentTime + 0.02, 0.09 * this.bellLevel, this.buses.shared.inp);
+      this.nextBell = ctx.currentTime + 1.2 + Math.random() * 3.5 * (1.2 - this.bellLevel);
+    }
+    // heartbeat (lub-dub ~ 62 bpm)
+    if (this.heartLevel > 0.01) {
+      if (this.nextBeat < ctx.currentTime) this.nextBeat = ctx.currentTime + 0.05;
+      while (this.nextBeat < ahead) { this.thump(this.nextBeat, 0.5 * this.heartLevel); this.thump(this.nextBeat + 0.26, 0.32 * this.heartLevel); this.nextBeat += 60 / 62; }
+    }
+  }
+  pluck(m, t, amp, dest) {
+    const ctx = this.ctx, f = mtof(m);
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 4.02;
+    const g2 = ctx.createGain(); g2.gain.value = 0.18;
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(dest);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0008, t + 1.6);
+    o.start(t); o2.start(t); o.stop(t + 1.7); o2.stop(t + 1.7);
+  }
+  chirp(t, lvl, dest) {
+    const ctx = this.ctx, n = 2 + Math.floor(Math.random() * 4), base = 2600 + Math.random() * 1800;
+    for (let i = 0; i < n; i++) {
+      const s = t + i * (0.09 + Math.random() * 0.05), d = 0.05 + Math.random() * 0.05;
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine';
+      o.frequency.setValueAtTime(base * (0.85 + Math.random() * 0.2), s); o.frequency.exponentialRampToValueAtTime(base * (1.25 + Math.random() * 0.3), s + d * 0.6); o.frequency.exponentialRampToValueAtTime(base * 0.9, s + d);
+      g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(0.035 * lvl, s + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, s + d);
+      o.connect(g); g.connect(dest); o.start(s); o.stop(s + d + 0.02);
+    }
+  }
+  bell(m, t, amp, dest) {
+    const ctx = this.ctx, f = mtof(m);
+    const c = ctx.createOscillator(), md = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain();
+    c.frequency.value = f; md.frequency.value = f * 3.5; mg.gain.setValueAtTime(f * 2.2, t); mg.gain.exponentialRampToValueAtTime(f * 0.05, t + 2.5);
+    md.connect(mg); mg.connect(c.frequency); c.connect(g); g.connect(dest);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0005, t + 3.8);
+    c.start(t); md.start(t); c.stop(t + 4); md.stop(t + 4);
+  }
+  thump(t, amp) {
+    const ctx = this.ctx, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.18);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.3);
+    o.connect(g); g.connect(this.layerGain.heart); o.start(t); o.stop(t + 0.32);
+  }
+  close() { clearInterval(this.sched); this.ctx.close(); }
+}
+
+async function startAudio() {
+  if (audio) { audio.close(); audio = null; $('audioBtn').classList.remove('on'); $('audioBtn').textContent = 'Turn sound on'; return; }
+  audio = new Engine(+$('spkN').value);
+  const sink = $('outSel').value;
+  if (sink && audio.ctx.setSinkId) { try { await audio.ctx.setSinkId(sink); } catch (e) { hint('Could not switch output: ' + e.message); } }
+  await audio.ctx.resume();
+  lastChordIdx = -1;
+  $('audioBtn').classList.add('on'); $('audioBtn').textContent = 'Sound on';
+}
+$('audioBtn').onclick = startAudio;
+$('spkN').value = store.get('spkN', '2');
+$('spkN').onchange = () => { store.set('spkN', $('spkN').value); layoutSpeakers(+$('spkN').value, true); if (audio) { audio.close(); audio = null; startAudio(); } };
+$('outSel').onchange = () => { store.set('out', $('outSel').value); if (audio) { audio.close(); audio = null; startAudio(); } };
+
+// ================= speakers (room coords 0..1) =================
+let speakers = store.get('speakers', null);
+function layoutSpeakers(n, force) {
+  if (speakers && speakers.length === n && !force) return;
+  const presets = {
+    2: [[0.05, 0.5], [0.95, 0.5]],
+    4: [[0.05, 0.05], [0.95, 0.05], [0.95, 0.95], [0.05, 0.95]],
+    6: [[0.05, 0.05], [0.5, 0.03], [0.95, 0.05], [0.95, 0.95], [0.5, 0.97], [0.05, 0.95]],
+    8: [[0.05, 0.05], [0.5, 0.03], [0.95, 0.05], [0.97, 0.5], [0.95, 0.95], [0.5, 0.97], [0.05, 0.95], [0.03, 0.5]],
+  };
+  speakers = presets[n].map(([x, y]) => ({ x, y })); store.set('speakers', speakers);
+}
+layoutSpeakers(+$('spkN').value, !speakers || speakers.length !== +$('spkN').value);
+
+// ================= tracking state =================
+const P = { A: null, B: null };           // smoothed positions in room coords
+let present = false, mode = 'idle';        // 'camera' | 'demo' | 'sim'
+let lastChordIdx = -1, prevDist = null, swell = 0, lastT = performance.now();
+const state = { c: 0, layer: {} };
+
+// ================= camera + calibration =================
+const vid = document.createElement('video'); vid.muted = true; vid.playsInline = true;
+const view = $('view'), vctx = view.getContext('2d', { willReadFrequently: true });
+const PW = 320, PH = 240, proc = document.createElement('canvas'); proc.width = PW; proc.height = PH;
+const pctx = proc.getContext('2d', { willReadFrequently: true });
+const N = 100;                              // room grid resolution
+let H = null, sampleIdx = null, bg = null, wantBg = 0, corners = store.get('corners', null);
+const cur = new Float32Array(N * N * 3), mask = new Uint8Array(N * N), lab = new Int32Array(N * N);
+const MCOL = ['#ff3b3b', '#3bd16f', '#3b7bff', '#ffd23b'], MNAME = ['red', 'green', 'blue', 'yellow'], MPOS = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
+const MHUE = [0, 130, 220, 52];
+
+async function listDevices() {
+  try {
+    const devs = await navigator.mediaDevices.enumerateDevices();
+    const cams = devs.filter(d => d.kind === 'videoinput'), outs = devs.filter(d => d.kind === 'audiooutput');
+    $('camSel').innerHTML = cams.map((d, i) => `<option value="${d.deviceId}">${d.label || 'Camera ' + (i + 1)}</option>`).join('') || '<option value="">No camera found</option>';
+    const sc = store.get('cam', ''); if (sc && cams.some(c => c.deviceId === sc)) $('camSel').value = sc;
+    $('outSel').innerHTML = '<option value="">Default output</option>' + outs.filter(d => d.deviceId !== 'default').map(d => `<option value="${d.deviceId}">${d.label || 'Output'}</option>`).join('');
+    const so = store.get('out', ''); if (so && outs.some(o => o.deviceId === so)) $('outSel').value = so;
+  } catch (e) {}
+}
+listDevices();
+$('startBtn').onclick = async () => {
+  try {
+    const id = $('camSel').value; store.set('cam', id);
+    const stream = await navigator.mediaDevices.getUserMedia({ video: id ? { deviceId: { exact: id }, width: 1280, height: 720 } : { width: 1280, height: 720 }, audio: false });
+    vid.srcObject = stream; await vid.play(); await listDevices();
+    mode = 'camera'; $('demoBtn').classList.remove('on'); $('simBtn').classList.remove('on');
+    if (corners) { setCorners(corners); hint('Corners loaded from last time. Everyone step out, then press <b>Capture empty room</b>.'); }
+    else hint('2 · Press <b>Find colour markers</b> or <b>Click 4 corners</b>.');
+  } catch (e) { hint('Camera failed: ' + e.message); }
+};
+
+function solve(A, b) { // gaussian elimination
+  const n = b.length; for (let i = 0; i < n; i++) A[i].push(b[i]);
+  for (let i = 0; i < n; i++) { let m = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[m][i])) m = r; [A[i], A[m]] = [A[m], A[i]];
+    for (let r = 0; r < n; r++) if (r !== i) { const f = A[r][i] / A[i][i]; for (let c = i; c <= n; c++) A[r][c] -= f * A[i][c]; } }
+  return A.map((row, i) => row[n] / row[i]);
+}
+function homography(dst) { // unit square -> image points
+  const src = [[0, 0], [1, 0], [1, 1], [0, 1]], A = [], b = [];
+  for (let i = 0; i < 4; i++) { const [x, y] = src[i], [u, v] = dst[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); }
+  const h = solve(A, b); return [...h, 1];
+}
+const applyH = (h, x, y) => { const w = h[6] * x + h[7] * y + h[8]; return [(h[0] * x + h[1] * y + h[2]) / w, (h[3] * x + h[4] * y + h[5]) / w]; };
+function setCorners(c) {
+  corners = c; store.set('corners', c); H = homography(c); bg = null;
+  sampleIdx = new Int32Array(N * N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const [u, v] = applyH(H, (i + 0.5) / N, (j + 0.5) / N), x = Math.round(u), y = Math.round(v);
+    sampleIdx[j * N + i] = (x >= 0 && y >= 0 && x < PW && y < PH) ? (y * PW + x) * 4 : -1;
+  }
+}
+function rgb2hsv(r, g, b) { const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0;
+  if (d) { if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+  return [h, mx ? d / mx : 0, mx / 255]; }
+$('findBtn').onclick = () => {
+  if (mode !== 'camera') { hint('Start the camera first.'); return; }
+  pctx.drawImage(vid, 0, 0, PW, PH); const d = pctx.getImageData(0, 0, PW, PH).data;
+  const found = [], miss = [];
+  for (let k = 0; k < 4; k++) {
+    let sx = 0, sy = 0, n = 0;
+    for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) { const p = (y * PW + x) * 4, [h, s, v] = rgb2hsv(d[p], d[p + 1], d[p + 2]);
+      let dh = Math.abs(h - MHUE[k]); dh = Math.min(dh, 360 - dh);
+      if (s > 0.55 && v > 0.35 && dh < (k === 3 ? 12 : 18)) { sx += x; sy += y; n++; } }
+    if (n > 6) found.push([sx / n, sy / n]); else { found.push(null); miss.push(MNAME[k]); }
+  }
+  if (miss.length) { hint('Could not see the ' + miss.join(', ') + ' marker. Try <b>Click 4 corners</b>.'); return; }
+  setCorners(found); $('markerInfo').textContent = 'All 4 markers found and locked. Re-run if the camera moves.';
+  hint('3 · Everyone step out of the room, then press <b>Capture empty room</b>.');
+};
+let clickMode = false, clickPts = [];
+$('clickBtn').onclick = () => { if (mode !== 'camera') { hint('Start the camera first.'); return; } clickMode = true; clickPts = []; hint(`Click the <b style="color:${MCOL[0]}">top-left</b> corner of the room.`); };
+view.addEventListener('click', e => {
+  if (!clickMode) return; const r = view.getBoundingClientRect();
+  clickPts.push([(e.clientX - r.left) / r.width * PW, (e.clientY - r.top) / r.height * PH]);
+  if (clickPts.length < 4) hint(`Now click the <b style="color:${MCOL[clickPts.length]}">${MPOS[clickPts.length]}</b> corner.`);
+  else { clickMode = false; setCorners(clickPts); $('markerInfo').textContent = 'Corners set by hand and locked.'; hint('3 · Everyone step out of the room, then press <b>Capture empty room</b>.'); }
+});
+$('bgBtn').onclick = () => { if (!H) { hint('Set the room corners first.'); return; } wantBg = 4; hint('Capturing the empty room…'); };
+
+// ---------- person detection ----------
+// A person seen from above is a compact, roughly oval blob, about 1.5–8 sq ft,
+// that has moved around at some point. Shadows, light patches, furniture, pets,
+// bags and screens fail one or more of those tests and are thrown out.
+const shadowMap = new Uint8Array(N * N), rawFg = new Uint8Array(N * N), zoneMask = new Uint8Array(N * N);
+let zones = store.get('zones', []);
+function rebuildZones() { zoneMask.fill(0); for (const z of zones) { const x0 = Math.floor(Math.min(z.x0, z.x1) * N), x1 = Math.ceil(Math.max(z.x0, z.x1) * N), y0 = Math.floor(Math.min(z.y0, z.y1) * N), y1 = Math.ceil(Math.max(z.y0, z.y1) * N); for (let y = Math.max(0, y0); y < Math.min(N, y1); y++) for (let x = Math.max(0, x0); x < Math.min(N, x1); x++) zoneMask[y * N + x] = 1; } }
+rebuildZones();
+let tracks = [], nextTrackId = 1, blobsShown = [];
+const who = { A: null, B: null };            // track ids assigned to the two people
+const lastPos = { A: null, B: null }, lostAt = { A: 0, B: 0 };
+
+function track() {
+  pctx.drawImage(vid, 0, 0, PW, PH); const d = pctx.getImageData(0, 0, PW, PH).data;
+  for (let i = 0; i < N * N; i++) { const k = sampleIdx[i]; if (k < 0) { cur[i * 3] = cur[i * 3 + 1] = cur[i * 3 + 2] = 0; continue; } cur[i * 3] = d[k]; cur[i * 3 + 1] = d[k + 1]; cur[i * 3 + 2] = d[k + 2]; }
+  if (wantBg > 0) {
+    if (!bg || wantBg === 4) bg = new Float32Array(cur); else for (let i = 0; i < bg.length; i++) bg[i] = (bg[i] + cur[i]) / 2;
+    if (--wantBg === 0) { tracks = []; who.A = who.B = null; hint('Ready. Two people walk in. Turn the sound on if you haven’t.'); }
+    return [];
+  }
+  if (!bg) return [];
+  const th = S.sens * 1.5, sh = S.shadow / 100, sLo = 0.92 - 0.42 * sh, sHi = 1 + 0.3 * sh;
+  shadowMap.fill(0);
+  for (let i = 0; i < N * N; i++) {
+    mask[i] = 0; rawFg[i] = 0; if (sampleIdx[i] < 0) continue;
+    const a = i * 3, r = cur[a], g = cur[a + 1], b = cur[a + 2], R = bg[a], G = bg[a + 1], B = bg[a + 2];
+    if (Math.abs(r - R) + Math.abs(g - G) + Math.abs(b - B) <= th * 0.6) continue;
+    rawFg[i] = 1; if (zoneMask[i] || Math.abs(r - R) + Math.abs(g - G) + Math.abs(b - B) <= th) continue;
+    if (sh > 0) { // same colour, just darker (shadow) or lighter (light patch)? -> not a person
+      const I = r + g + b + 1, Ib = R + G + B + 1, ratio = I / Ib, cd = Math.abs(r / I - R / Ib) + Math.abs(g / I - G / Ib);
+      if ((ratio > sLo && ratio < 0.95 && cd < 0.035) || (ratio > 1.05 && ratio < sHi && cd < 0.025)) { shadowMap[i] = 1; continue; }
+    }
+    mask[i] = 1;
+  }
+  const m2 = new Uint8Array(N * N);
+  for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) { const i = y * N + x; if (!mask[i]) continue; let s = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) s += mask[i + dy * N + dx]; m2[i] = s >= 4 ? 1 : 0; }
+  if ($('adapt').checked) for (let i = 0; i < N * N; i++) if (!rawFg[i]) { const a = i * 3; bg[a] += (cur[a] - bg[a]) * 0.01; bg[a + 1] += (cur[a + 1] - bg[a + 1]) * 0.01; bg[a + 2] += (cur[a + 2] - bg[a + 2]) * 0.01; }
+  // connected components with shape statistics (in feet)
+  const fx = S.roomW / N, fy = S.roomL / N, cellFt2 = fx * fy;
+  lab.fill(0); const blobs = [], stack = [];
+  for (let i = 0; i < N * N; i++) {
+    if (!m2[i] || lab[i]) continue; const id = blobs.length + 1; let n = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0, x0 = N, x1 = 0, y0 = N, y1 = 0; const cells = [];
+    stack.push(i); lab[i] = id;
+    while (stack.length) { const j = stack.pop(), x = j % N, y = (j / N) | 0, X = x * fx, Y = y * fy; n++; sx += X; sy += Y; sxx += X * X; syy += Y * Y; sxy += X * Y; cells.push(j);
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      for (const k of [j - 1, j + 1, j - N, j + N]) { if (k < 0 || k >= N * N) continue; if ((k === j - 1 && x === 0) || (k === j + 1 && x === N - 1)) continue; if (m2[k] && !lab[k]) { lab[k] = id; stack.push(k); } } }
+    const mx = sx / n, my = sy / n, cxx = sxx / n - mx * mx, cyy = syy / n - my * my, cxy = sxy / n - mx * my;
+    const tr = cxx + cyy, det = cxx * cyy - cxy * cxy, disc = Math.sqrt(Math.max(0, tr * tr / 4 - det)), l1 = tr / 2 + disc, l2 = Math.max(1e-6, tr / 2 - disc);
+    blobs.push({ n, cells, ft2: n * cellFt2, x: (mx / fx + 0.5) / N, y: (my / fy + 0.5) / N, elong: Math.sqrt(l1 / l2), fill: n / ((x1 - x0 + 1) * (y1 - y0 + 1)), box: [x0 / N, y0 / N, (x1 + 1) / N, (y1 + 1) / N] });
+  }
+  view._m2 = m2;
+  return blobs.filter(b => b.ft2 >= 0.35);   // ignore crumbs entirely
+}
+
+function classify(b) {
+  const pairMax = S.maxFt2 * 2.2;
+  if (b.ft2 < S.minFt2) return 'too small';
+  if (b.ft2 > pairMax) return 'too big';
+  if (b.elong > 3.2) return 'too long/thin';
+  if (b.fill < 0.28) return 'wrong shape';
+  return b.ft2 > S.maxFt2 ? 'pair' : 'ok';
+}
+
+function runTracking(now) {
+  const blobs = track(), t = now / 1000, ftX = S.roomW, ftY = S.roomL;
+  const distFt = (a, b) => Math.hypot((a.x - b.x) * ftX, (a.y - b.y) * ftY);
+  for (const b of blobs) b.why = classify(b);
+  // match blobs to existing tracks (nearest first, within 5 ft)
+  const pairs = [];
+  tracks.forEach(tr => blobs.forEach(b => { const d = distFt(tr, b); if (d < 5) pairs.push({ tr, b, d }); }));
+  pairs.sort((p, q) => p.d - q.d);
+  const usedT = new Set(), usedB = new Set();
+  for (const { tr, b, d } of pairs) { if (usedT.has(tr) || usedB.has(b)) continue; usedT.add(tr); usedB.add(b);
+    if (d > 0.25) tr.path += d;                              // ignore wobble
+    tr.x = b.x; tr.y = b.y; tr.seen++; tr.last = t; tr.blob = b; b.track = tr; }
+  for (const b of blobs) if (!usedB.has(b)) { const tr = { id: nextTrackId++, x: b.x, y: b.y, bx: b.x, by: b.y, born: t, last: t, seen: 1, path: 0, blob: b }; tracks.push(tr); b.track = tr; }
+  for (const tr of tracks) if (tr.last < t) tr.blob = null;
+  for (const b of blobs) if (b.track && (b.track.id === who.A || b.track.id === who.B) && b.why !== 'ok' && b.why !== 'too small' && b.ft2 < S.maxFt2 * 3.5) b.why = 'pair';
+  // things that appeared and never moved (bags, chairs, a light left on): melt them into the empty-room picture
+  for (const tr of tracks) {
+    const b = tr.blob; if (!b) continue;
+    const roam = Math.max(tr.path * 0.3, distFt(tr, { x: tr.bx, y: tr.by }));
+    const rejected = !['ok', 'pair'].includes(b.why);
+    if (tr.id !== who.A && tr.id !== who.B && t - tr.born > S.stillSec && (roam < 1.5 || (rejected && roam < 4))) {
+      for (const c of b.cells) { const a = c * 3; bg[a] = cur[a]; bg[a + 1] = cur[a + 1]; bg[a + 2] = cur[a + 2]; }
+      tr.dead = true; b.why = 'not moving';
+    } else if (b.why === 'ok' || b.why === 'pair') {
+      if (tr.seen < 6) b.why = 'checking…';
+      else if (tr.id !== who.A && tr.id !== who.B && tr.path < 1 && t - tr.born > 2.5 && roam < 1) b.why = 'not moving yet';
+    }
+  }
+  tracks = tracks.filter(tr => !tr.dead && t - tr.last < 1.2);
+  // keep the two people we already know; fill empty slots with the best new candidate
+  const alive = id => tracks.find(tr => tr.id === id && tr.blob && (tr.blob.why === 'ok' || tr.blob.why === 'pair'));
+  for (const k of ['A', 'B']) {
+    if (who[k] && !alive(who[k])) { lostAt[k] = lostAt[k] || t; if (t - lostAt[k] > 1.0) who[k] = null; }
+    else if (who[k]) lostAt[k] = 0;
+  }
+  for (const k of ['A', 'B']) if (!who[k]) {
+    const other = k === 'A' ? who.B : who.A;
+    const cands = tracks.filter(tr => tr.id !== other && tr.blob && tr.blob.why === 'ok').sort((p, q) => q.path - p.path || p.born - q.born);
+    if (cands.length) { who[k] = cands[0].id; lostAt[k] = 0; }
+  }
+  blobsShown = blobs;
+  // positions; if one person "disappears" next to the other, they merged (hugging / very close)
+  const a = S.smooth / 100, ema = (p, q) => p ? { x: p.x * a + q.x * (1 - a), y: p.y * a + q.y * (1 - a) } : { x: q.x, y: q.y };
+  const trA = alive(who.A), trB = alive(who.B);
+  if (trA && trB) { P.A = ema(P.A, trA); P.B = ema(P.B, trB); }
+  else if ((trA || trB) && P.A && P.B) {
+    const live = trA || trB, k = trA ? 'B' : 'A', kk = trA ? 'A' : 'B';
+    if (distFt(P[k], live) < 4) {                          // merged into one shape
+      const dAB = Math.hypot(P.B.x - P.A.x, P.B.y - P.A.y) || 1, ux = (P.B.x - P.A.x) / dAB, uy = (P.B.y - P.A.y) / dAB, s = kk === 'A' ? 1 : -1;
+      P[kk] = ema(P[kk], { x: live.x - s * 0.004 * ux, y: live.y - s * 0.004 * uy }); P[k] = ema(P[k], { x: live.x + s * 0.004 * ux, y: live.y + s * 0.004 * uy });
+      who[k] = null; lostAt[k] = 0; mergedWith = live.id;
+    } else P[kk] = ema(P[kk], live);
+  }
+  present = !!((trA && trB) || ((trA || trB) && mergedWith === (trA || trB).id && P.A && P.B));
+  if (trA && trB) mergedWith = null;
+  if (!trA && !trB) { if (!P._goneAt) P._goneAt = t; if (t - P._goneAt > 1.5) { P.A = P.B = null; present = false; } } else P._goneAt = 0;
+  // a merged pair that splits again: the new blob becomes the missing person automatically (slot is empty)
+}
+let missing = 0, mergedWith = null;
+
+// ================= demo + drag =================
+let demoT = 0, demoAng = 0;
+$('demoBtn').onclick = () => { mode = mode === 'demo' ? 'idle' : 'demo'; demoT = 0; $('demoBtn').classList.toggle('on', mode === 'demo'); $('simBtn').classList.remove('on'); if (mode === 'demo' && !audio) startAudio(); };
+$('simBtn').onclick = () => { mode = mode === 'sim' ? 'idle' : 'sim'; $('simBtn').classList.toggle('on', mode === 'sim'); $('demoBtn').classList.remove('on'); if (mode === 'sim') { P.A = P.A || { x: 0.2, y: 0.5 }; P.B = P.B || { x: 0.8, y: 0.5 }; present = true; } };
+function demoStep(dt) {
+  demoT += dt; const T = demoT % 70; demoAng += dt * (T < 18 ? 0.12 : T < 50 ? 0.55 : 0.2); // 70 s loop: approach, orbit closer and closer, hug, drift apart
+  let r; const ang = demoAng;
+  if (T < 18) r = 0.42 - 0.3 * (T / 18);
+  else if (T < 42) r = 0.12 - 0.08 * ((T - 18) / 24);
+  else if (T < 50) r = 0.025;
+  else r = 0.025 + 0.4 * ((T - 50) / 20);
+  const cx = 0.5 + 0.12 * Math.sin(demoT * 0.11), cy = 0.5 + 0.12 * Math.cos(demoT * 0.08);
+  P.A = { x: cx - r * Math.cos(ang), y: cy - r * Math.sin(ang) }; P.B = { x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) }; present = true;
+}
+const map = $('map'), mctx = map.getContext('2d');
+let drag = null;
+const toRoom = e => { const r = map.getBoundingClientRect(), pad = 0.06; return { x: clamp(((e.clientX - r.left) / r.width - pad) / (1 - 2 * pad)), y: clamp(((e.clientY - r.top) / r.height - pad) / (1 - 2 * pad)) }; };
+let zoneMode = false, zoneDraft = null;
+$('zoneBtn').onclick = () => { zoneMode = !zoneMode; $('zoneBtn').classList.toggle('on', zoneMode); hint(zoneMode ? 'Drag a box on the room map to ignore that area.' : ''); };
+$('zoneClr').onclick = () => { zones = []; store.set('zones', zones); rebuildZones(); };
+map.addEventListener('pointerdown', e => {
+  const p = toRoom(e), cand = [];
+  if (zoneMode) { zoneDraft = { x0: p.x, y0: p.y, x1: p.x, y1: p.y }; map.setPointerCapture(e.pointerId); return; }
+  speakers.forEach((s, i) => cand.push({ k: 's' + i, d: Math.hypot(s.x - p.x, s.y - p.y) }));
+  if (mode === 'sim') { if (P.A) cand.push({ k: 'A', d: Math.hypot(P.A.x - p.x, P.A.y - p.y) }); if (P.B) cand.push({ k: 'B', d: Math.hypot(P.B.x - p.x, P.B.y - p.y) }); }
+  cand.sort((a, b) => a.d - b.d); if (cand.length && cand[0].d < 0.06) { drag = cand[0].k; map.setPointerCapture(e.pointerId); }
+});
+map.addEventListener('pointermove', e => { if (zoneDraft) { const p = toRoom(e); zoneDraft.x1 = p.x; zoneDraft.y1 = p.y; return; } if (!drag) return; const p = toRoom(e); if (drag[0] === 's') { speakers[+drag.slice(1)] = p; store.set('speakers', speakers); } else P[drag] = p; });
+map.addEventListener('pointerup', () => { drag = null; if (zoneDraft) { if (Math.abs(zoneDraft.x1 - zoneDraft.x0) > 0.01 && Math.abs(zoneDraft.y1 - zoneDraft.y0) > 0.01) { zones.push(zoneDraft); store.set('zones', zones); rebuildZones(); } zoneDraft = null; zoneMode = false; $('zoneBtn').classList.remove('on'); hint('Zone added. Anything inside it is ignored.'); } });
+
+// ================= main loop =================
+function frame(now) {
+  const dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
+  if (mode === 'camera' && vid.readyState >= 2) {
+    vctx.drawImage(vid, 0, 0, view.width, view.height);
+    if (H) runTracking(now);
+    drawCamOverlay();
+  } else if (mode === 'demo') demoStep(dt);
+
+  // derived musical state
+  const st = state; st.present = present && P.A && P.B;
+  if (st.present) {
+    const dx = (P.B.x - P.A.x) * S.roomW, dy = (P.B.y - P.A.y) * S.roomL, dFt = Math.hypot(dx, dy);
+    st.dFt = dFt; st.c = 1 - clamp((dFt - S.nearFt) / Math.max(0.5, S.farFt - S.nearFt)); st.c = Math.pow(st.c, 1.3);
+    st.ang = ((Math.atan2(dy, dx) * 180 / Math.PI) % 180 + 180) % 180; // 0..180: half an orbit = whole progression
+    st.mx = (P.A.x + P.B.x) / 2; st.my = (P.A.y + P.B.y) / 2;
+    if (prevDist != null && dt > 0) { const v = (prevDist - dFt) / dt; swell += (clamp(v / 4, 0, 1) - swell) * Math.min(1, dt * 2); }
+    prevDist = dFt;
+    st.A = P.A; st.B = P.B; st.swell = swell;
+  } else { st.c = 0; st.A = st.B = null; st.mx = st.my = 0.5; st.swell = 0; prevDist = null; }
+  const prog = PROGS[$('prog').value] || PROGS[Object.keys(PROGS)[0]];
+  const ci = st.present ? Math.floor(st.ang / (180 / prog.length)) % prog.length : (lastChordIdx < 0 ? 0 : lastChordIdx);
+  const ch = chordAt(ci);
+  if (audio) {
+    if (ci !== lastChordIdx) { audio.setChord(ch, S.glide / 10); if (lastChordIdx >= 0 && st.present && st.c > 0.7) audio.bell(ch.notes[3] + 24, audio.ctx.currentTime + 0.03, 0.06 * st.c, audio.buses.shared.inp); }
+    audio.update(st);
+  } else for (const L of LAYERS) st.layer[L.id] = st.present && layerOn[L.id] ? smoothstep(L.from, L.to, st.c) : 0;
+  lastChordIdx = audio ? ci : -1;
+  sendMidi(st);
+  // readouts
+  $('rDist').textContent = st.present ? st.dFt.toFixed(1) + ' ft' : '–';
+  $('rClose').textContent = st.present ? Math.round(st.c * 100) + '%' : '–';
+  $('rChord').textContent = ch.name; $('rAng').textContent = st.present ? Math.round(st.ang) + '°' : '–';
+  for (const L of LAYERS) $('B_' + L.id).style.width = Math.round((st.layer[L.id] || 0) * 100) + '%';
+  drawMap(st, ch, prog.length);
+  requestAnimationFrame(frame);
+}
+
+function drawCamOverlay() {
+  const sx = view.width / PW, sy = view.height / PH;
+  if (corners) { vctx.strokeStyle = '#fff'; vctx.lineWidth = 2; vctx.beginPath(); corners.forEach(([x, y], i) => i ? vctx.lineTo(x * sx, y * sy) : vctx.moveTo(x * sx, y * sy)); vctx.closePath(); vctx.stroke();
+    corners.forEach(([x, y], i) => { vctx.fillStyle = MCOL[i]; vctx.fillRect(x * sx - 7, y * sy - 7, 14, 14); }); }
+  if (H && view._m2) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const q = j * N + i; if (!view._m2[q] && !(shadowMap[q] && $('why').checked) && !zoneMask[q]) continue; const [u, v] = applyH(H, (i + 0.5) / N, (j + 0.5) / N);
+    vctx.fillStyle = zoneMask[q] ? 'rgba(255,60,60,0.12)' : view._m2[q] ? 'rgba(255,255,255,0.35)' : 'rgba(80,140,255,0.35)'; vctx.fillRect(u * sx - 2, v * sy - 2, 4, 4); }
+  if (H && $('why').checked) for (const b of blobsShown) { const ok = b.track && (b.track.id === who.A || b.track.id === who.B), [x0, y0, x1, y1] = b.box;
+    const pts = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => applyH(H, x, y)); vctx.strokeStyle = ok ? '#3ccf7a' : b.why === 'checking…' || b.why === 'ok' || b.why === 'pair' ? '#f5c542' : '#ff5a5a'; vctx.lineWidth = 1.5;
+    vctx.beginPath(); pts.forEach(([u, v], i) => i ? vctx.lineTo(u * sx, v * sy) : vctx.moveTo(u * sx, v * sy)); vctx.closePath(); vctx.stroke();
+    if (!ok) { vctx.fillStyle = vctx.strokeStyle; vctx.font = '11px system-ui'; vctx.fillText(b.why === 'ok' ? 'spare person?' : b.why, pts[0][0] * sx, pts[0][1] * sy - 3); } }
+  for (const [k, col] of [['A', '#ff8a3d'], ['B', '#3dd6c6']]) if (P[k] && H) { const [u, v] = applyH(H, P[k].x, P[k].y); vctx.fillStyle = col; vctx.fillRect(u * sx - 9, v * sy - 9, 18, 18); }
+}
+
+function drawMap(st, ch, nCh) {
+  const W = map.width, pad = W * 0.06, R = W - 2 * pad, X = x => pad + x * R, Y = y => pad + y * R;
+  mctx.clearRect(0, 0, W, W);
+  // room
+  mctx.strokeStyle = '#2f3237'; mctx.lineWidth = 2; mctx.strokeRect(pad, pad, R, R);
+  mctx.strokeStyle = '#1b1d20'; mctx.lineWidth = 1;
+  for (let i = 1; i < 8; i++) { mctx.beginPath(); mctx.moveTo(X(i / 8), pad); mctx.lineTo(X(i / 8), pad + R); mctx.moveTo(pad, Y(i / 8)); mctx.lineTo(pad + R, Y(i / 8)); mctx.stroke(); }
+  mctx.fillStyle = '#5b5f66'; mctx.font = '13px system-ui'; mctx.fillText(`${S.roomW} ft × ${S.roomL} ft`, pad, pad - 10);
+  // ignore zones
+  for (const z of zoneDraft ? [...zones, zoneDraft] : zones) { mctx.fillStyle = 'rgba(255,60,60,0.12)'; mctx.strokeStyle = 'rgba(255,90,90,0.6)'; const x = X(Math.min(z.x0, z.x1)), y = Y(Math.min(z.y0, z.y1)), w = Math.abs(z.x1 - z.x0) * R, h = Math.abs(z.y1 - z.y0) * R; mctx.fillRect(x, y, w, h); mctx.strokeRect(x, y, w, h); mctx.fillStyle = '#ff8080'; mctx.font = '11px system-ui'; mctx.fillText('ignored', x + 4, y + 13); }
+  // rejected shapes
+  if (mode === 'camera' && $('why').checked) for (const b of blobsShown) { if (b.track && (b.track.id === who.A || b.track.id === who.B)) continue; mctx.strokeStyle = 'rgba(255,90,90,0.7)'; mctx.strokeRect(X(b.box[0]), Y(b.box[1]), (b.box[2] - b.box[0]) * R, (b.box[3] - b.box[1]) * R); mctx.fillStyle = '#ff8080'; mctx.font = '11px system-ui'; mctx.fillText(b.why === 'ok' ? 'spare person?' : b.why, X(b.box[0]), Y(b.box[1]) - 4); }
+  // speakers
+  speakers.slice(0, +$('spkN').value).forEach((s, i) => { mctx.fillStyle = '#e8e8ea'; mctx.fillRect(X(s.x) - 9, Y(s.y) - 12, 18, 24); mctx.fillStyle = '#0a0b0c'; mctx.beginPath(); mctx.arc(X(s.x), Y(s.y) + 3, 5, 0, 7); mctx.fill(); mctx.fillStyle = '#8d9098'; mctx.fillText(i + 1, X(s.x) + 13, Y(s.y) + 5); });
+  if (!st.present) { mctx.fillStyle = '#5b5f66'; mctx.font = '18px system-ui'; mctx.textAlign = 'center'; mctx.fillText(mode === 'camera' ? 'waiting for two people…' : 'press Demo, Drag mode, or start the camera', W / 2, W / 2); mctx.textAlign = 'left';
+    if (P.A) dot(P.A, '#ff8a3d', 'A'); return; }
+  const mx = X(st.mx), my = Y(st.my);
+  // glow
+  const gr = 40 + st.c * R * 0.35, g = mctx.createRadialGradient(mx, my, 0, mx, my, gr);
+  g.addColorStop(0, `rgba(255,214,150,${0.05 + 0.45 * st.c})`); g.addColorStop(1, 'rgba(255,214,150,0)'); mctx.fillStyle = g; mctx.beginPath(); mctx.arc(mx, my, gr, 0, 7); mctx.fill();
+  // orbit wheel: chord sectors around the midpoint
+  const wr = 70 + 40 * st.c;
+  for (let k = 0; k < nCh * 2; k++) { const a0 = (k * 180 / nCh) * Math.PI / 180, a1 = ((k + 1) * 180 / nCh) * Math.PI / 180; const on = (k % nCh) === Math.floor(st.ang / (180 / nCh)) % nCh;
+    mctx.strokeStyle = on ? 'rgba(255,214,150,0.9)' : 'rgba(255,255,255,0.12)'; mctx.lineWidth = on ? 5 : 2; mctx.beginPath(); mctx.arc(mx, my, wr, a0 + 0.04, a1 - 0.04); mctx.stroke();
+    const am = (a0 + a1) / 2; mctx.fillStyle = on ? '#ffd696' : '#7d828a'; mctx.font = '12px system-ui'; mctx.textAlign = 'center'; mctx.fillText(chordAt(k % nCh).name, mx + Math.cos(am) * (wr + 16), my + Math.sin(am) * (wr + 16) + 4); }
+  mctx.textAlign = 'left';
+  // line between them
+  mctx.strokeStyle = `rgba(255,255,255,${0.2 + 0.6 * st.c})`; mctx.lineWidth = 1 + 3 * st.c; mctx.setLineDash([6, 6]); mctx.beginPath(); mctx.moveTo(X(P.A.x), Y(P.A.y)); mctx.lineTo(X(P.B.x), Y(P.B.y)); mctx.stroke(); mctx.setLineDash([]);
+  dot(P.A, '#ff8a3d', 'A'); dot(P.B, '#3dd6c6', 'B');
+  function dot(p, col, t) { mctx.fillStyle = col; mctx.fillRect(X(p.x) - 13, Y(p.y) - 13, 26, 26); mctx.fillStyle = '#000'; mctx.font = 'bold 14px system-ui'; mctx.textAlign = 'center'; mctx.fillText(t, X(p.x), Y(p.y) + 5); mctx.textAlign = 'left'; }
+}
+
+// ================= MIDI =================
+let midiOut = null, midiAcc = null, lastCC = {};
+if (navigator.requestMIDIAccess) navigator.requestMIDIAccess().then(acc => { midiAcc = acc; const fill = () => { const cur = $('midiSel').value; $('midiSel').innerHTML = '<option value="">Off</option>' + [...acc.outputs.values()].map(o => `<option value="${o.id}">${o.name}</option>`).join(''); $('midiSel').value = cur; }; fill(); acc.onstatechange = fill; }).catch(() => {});
+$('midiSel').onchange = () => { midiOut = midiAcc && $('midiSel').value ? midiAcc.outputs.get($('midiSel').value) : null; lastCC = {}; };
+function sendMidi(st) {
+  if (!midiOut) return;
+  const vals = { 20: st.c, 21: st.present ? st.ang / 180 : 0, 22: st.mx, 23: st.my };
+  for (const cc in vals) { const v = Math.round(clamp(vals[cc]) * 127); if (lastCC[cc] !== v) { midiOut.send([0xB0, +cc, v]); lastCC[cc] = v; } }
+}
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
