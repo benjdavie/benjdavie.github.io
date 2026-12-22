@@ -1,6 +1,48 @@
 {
  "videos": [
   {
+   "id": "iih6o9YYnZM",
+   "title": "Defending The \u2588\u2588\u2588\u2588\u2588 of H3",
+   "channel": "Destiny",
+   "published": "2026-12-22T23:00:15+00:00",
+   "seconds": 6661
+  },
+  {
+   "id": "DKwv9nyTbVw",
+   "title": "FORTNITE CEO THINKS AI CAN REPLACE ALL OF HIS DEVELOPERS",
+   "channel": "HasanAbi",
+   "published": "2026-12-22T22:45:07+00:00",
+   "seconds": 1317
+  },
+  {
+   "id": "odkT5NL7iJI",
+   "title": "12-20-26 Advent 4  Trusting the God Who is Aways Faithful",
+   "channel": "Good Samaritan",
+   "published": "2026-12-22T21:57:02+00:00",
+   "seconds": 1441
+  },
+  {
+   "id": "kR0jhMItCiU",
+   "title": "This Christmas movie is a 90 minute Disney commercial",
+   "channel": "Drew Gooden",
+   "published": "2026-12-22T20:00:07+00:00",
+   "seconds": 1287
+  },
+  {
+   "id": "Ol-OcBYRLCo",
+   "title": "2027 Will Be A Psychic War",
+   "channel": "Art Chad",
+   "published": "2026-12-22T19:45:57+00:00",
+   "seconds": 2189
+  },
+  {
+   "id": "SMBGu2eHc5s",
+   "title": "Celebs Caught Embarrassing Themselves on Camera",
+   "channel": "Cody & Ko",
+   "published": "2026-12-22T18:01:22+00:00",
+   "seconds": 1825
+  },
+  {
    "id": "epIKlpNrEew",
    "title": "THE HOGS ARE TURNING ON TRUMP",
    "channel": "HasanAbi",
@@ -23,7 +65,7 @@
   },
   {
    "id": "4GMTBVa3p3c",
-   "title": "China\u2019s Plan to Invade Taiwan",
+   "title": "The Taiwan War Explained Before It Happens",
    "channel": "fern",
    "published": "2026-12-21T20:53:27+00:00",
    "seconds": 2267
@@ -407,13 +449,6 @@
    "seconds": 1413
   },
   {
-   "id": "Neo6KQdp3gs",
-   "title": "Destiny Challenges Trump\u2019s Ex-Lawyer",
-   "channel": "Destiny",
-   "published": "2026-12-16T11:00:29+00:00",
-   "seconds": 6067
-  },
-  {
    "id": "ANm4-IrOjDw",
    "title": "playing deadlock because people on league of legends are psych ward escapees",
    "channel": "KneeCaps",
@@ -433,13 +468,6 @@
    "channel": "Josh Johnson",
    "published": "2026-12-16T02:00:06+00:00",
    "seconds": 2620
-  },
-  {
-   "id": "JbOHAJPgPUY",
-   "title": "Meet the Fine People On Both Sides",
-   "channel": "Destiny",
-   "published": "2026-12-15T23:00:09+00:00",
-   "seconds": 3269
   },
   {
    "id": "WbyuIZfZRcs",
@@ -496,13 +524,6 @@
    "channel": "48 Hours",
    "published": "2026-12-15T12:00:08+00:00",
    "seconds": 2498
-  },
-  {
-   "id": "-RFdg-ol8Ew",
-   "title": "CLAVICULAR CRASHED OUT OVER MY ADVICE",
-   "channel": "HasanAbi",
-   "published": "2026-12-15T03:23:30+00:00",
-   "seconds": 1483
   },
   {
    "id": "WMrR9Wose-A",
@@ -636,13 +657,6 @@
    "channel": "Alex O'Connor",
    "published": "2026-12-11T20:02:36+00:00",
    "seconds": 4583
-  },
-  {
-   "id": "LeZyG1AN4d8",
-   "title": "Death on the Stairs: What really happened to Erica Carpenter? | Case by Case | \"48 Hours\" Podcast",
-   "channel": "48 Hours",
-   "published": "2026-12-11T18:17:45+00:00",
-   "seconds": 1540
   },
   {
    "id": "PdM4jXUD01Q",
@@ -1241,7 +1255,7 @@
   },
   {
    "id": "tDBQMHW0a_k",
-   "title": "this metal gear essay cites 14 books, 75 articles & 8 japanese films",
+   "title": "What's Left Unsaid About Metal Gear Solid",
    "channel": "lowercasejai",
    "published": "2026-11-27T18:00:02+00:00",
    "seconds": 15140
@@ -1385,20 +1399,6 @@
    "channel": "Marc Rebillet",
    "published": "2026-11-22T20:03:31+00:00",
    "seconds": 5831
-  },
-  {
-   "id": "6p2u-HnL4RE",
-   "title": "Mom Leaves Bar With Stranger - Hours Later She's Found Dead",
-   "channel": "Red Tree Crime",
-   "published": "2026-11-22T19:07:18+00:00",
-   "seconds": 2305
-  },
-  {
-   "id": "jI9_auoadBY",
-   "title": "This is What Happens When VFX Artists Play D&D",
-   "channel": "Corridor Crew",
-   "published": "2026-11-22T17:00:33+00:00",
-   "seconds": 5209
   }
  ],
  "failed": []
