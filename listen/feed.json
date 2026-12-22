@@ -1,6 +1,27 @@
 {
  "videos": [
   {
+   "id": "KyTg0-zV3FM",
+   "title": "Where Did All the Color Go?",
+   "channel": "NationSquid",
+   "published": "2026-12-22T02:40:02+00:00",
+   "seconds": 1424
+  },
+  {
+   "id": "4GMTBVa3p3c",
+   "title": "China\u2019s Plan to Invade Taiwan",
+   "channel": "fern",
+   "published": "2026-12-21T20:53:27+00:00",
+   "seconds": 2267
+  },
+  {
+   "id": "QENH2OZgdng",
+   "title": "THE REVOLT HAPPENING INSIDE THE REPUBLICAN PARTY",
+   "channel": "HasanAbi",
+   "published": "2026-12-21T20:15:31+00:00",
+   "seconds": 2151
+  },
+  {
    "id": "Wa5YloWjtVw",
    "title": "The End of MKULTRA - Conspiracies, Secret Weapons, & Absurdity",
    "channel": "Wendigang",
@@ -205,7 +226,7 @@
   },
   {
    "id": "9iMTAKRCtkw",
-   "title": "Watching Zade Survive the Horniest First Date Ever",
+   "title": "Reacting to My Editor's Horny First Date",
    "channel": "Cody & Ko",
    "published": "2026-12-18T18:00:21+00:00",
    "seconds": 2975
@@ -443,7 +464,7 @@
   },
   {
    "id": "Clan6smuA_o",
-   "title": "Unfortunately, This Man Is STILL on TikTok",
+   "title": "Unfortunately, TikTok\u2019s Biggest Red Flag Is STILL Posting",
    "channel": "Cody & Ko",
    "published": "2026-12-15T18:00:36+00:00",
    "seconds": 2250
@@ -601,13 +622,6 @@
    "channel": "48 Hours",
    "published": "2026-12-12T14:03:23+00:00",
    "seconds": 1569
-  },
-  {
-   "id": "DYtuKJT0JSE",
-   "title": "FOX NEWS IS WOKE CANCELLING ME",
-   "channel": "HasanAbi",
-   "published": "2026-12-12T13:00:43+00:00",
-   "seconds": 1383
   },
   {
    "id": "LuX45jlNWRg",
@@ -800,7 +814,7 @@
   },
   {
    "id": "9QszAYrOjkk",
-   "title": "Why the best ideas always come at the worst times\u2026",
+   "title": "I tried to fix my creative block (and it actually worked)",
    "channel": "The Thread Theory",
    "published": "2026-12-07T01:12:07+00:00",
    "seconds": 1312
@@ -1385,20 +1399,6 @@
    "channel": "Corridor Crew",
    "published": "2026-11-22T17:00:33+00:00",
    "seconds": 5209
-  },
-  {
-   "id": "JegS4XcmTQw",
-   "title": "Westside Gunn's Best Album? \"Heelmatic\" analysis",
-   "channel": "Professor Skye's Record Review",
-   "published": "2026-11-22T17:00:13+00:00",
-   "seconds": 2770
-  },
-  {
-   "id": "grBaH7LMnEY",
-   "title": "The iPhone Battery Conspiracy",
-   "channel": "fern",
-   "published": "2026-11-22T15:00:19+00:00",
-   "seconds": 2239
   }
  ],
  "failed": []
