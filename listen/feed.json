@@ -1,6 +1,34 @@
 {
  "videos": [
   {
+   "id": "6O5Tq_OJnqg",
+   "title": "How to Miss the Point of a Classic | Netflix's East of Eden",
+   "channel": "Unsolicited advice",
+   "published": "2026-12-23T17:30:02+00:00",
+   "seconds": 3633
+  },
+  {
+   "id": "9PTfGiYroqI",
+   "title": "The Death of Jacky Liang",
+   "channel": "Channel 5 with Andrew Callaghan",
+   "published": "2026-12-23T16:53:03+00:00",
+   "seconds": 1907
+  },
+  {
+   "id": "_3Dqkoj99Es",
+   "title": "Hollywood's Roaring Twenties Cold Case: Who Killed William Desmond Taylor?",
+   "channel": "48 Hours",
+   "published": "2026-12-23T14:05:27+00:00",
+   "seconds": 1787
+  },
+  {
+   "id": "au1EYpAauas",
+   "title": "The Fake Romanticism of Key Lento",
+   "channel": "Jack Saint",
+   "published": "2026-12-23T12:48:53+00:00",
+   "seconds": 1801
+  },
+  {
    "id": "2zpoKaBU4VU",
    "title": "The Lindsay Clancy Retrospective",
    "channel": "Destiny",
@@ -289,7 +317,7 @@
   },
   {
    "id": "9iMTAKRCtkw",
-   "title": "Reacting to My Editor's Horny First Date",
+   "title": "Reacting to My Editor's Unhinged Blind Date",
    "channel": "Cody & Ko",
    "published": "2026-12-18T18:00:21+00:00",
    "seconds": 2975
@@ -643,13 +671,6 @@
    "channel": "Captain Disillusion",
    "published": "2026-12-12T16:11:13+00:00",
    "seconds": 1548
-  },
-  {
-   "id": "cxf65MJXGsA",
-   "title": "Who Shot MJ? | Post Mortem",
-   "channel": "48 Hours",
-   "published": "2026-12-12T14:03:23+00:00",
-   "seconds": 1569
   },
   {
    "id": "LuX45jlNWRg",
@@ -1378,27 +1399,6 @@
    "channel": "Unsolicited advice",
    "published": "2026-11-23T18:00:35+00:00",
    "seconds": 2729
-  },
-  {
-   "id": "of60wacXiTQ",
-   "title": "Old trams waste power on purpose. Here's why (*this is mostly an excuse for a tram driving contest)",
-   "channel": "Tom Scott",
-   "published": "2026-11-23T16:00:11+00:00",
-   "seconds": 1631
-  },
-  {
-   "id": "gPiC2cOHMRM",
-   "title": "Good Samaritan Live Stream 11/22/26",
-   "channel": "Good Samaritan",
-   "published": "2026-11-23T04:50:22+00:00",
-   "seconds": 7371
-  },
-  {
-   "id": "Xw5AwB05u5M",
-   "title": "The robot that wants to take control of your life",
-   "channel": "Drew Gooden",
-   "published": "2026-11-22T22:39:23+00:00",
-   "seconds": 2024
   }
  ],
  "failed": []
