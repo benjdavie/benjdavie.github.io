@@ -1,6 +1,13 @@
 {
  "videos": [
   {
+   "id": "2zpoKaBU4VU",
+   "title": "The Lindsay Clancy Retrospective",
+   "channel": "Destiny",
+   "published": "2026-12-23T11:00:04+00:00",
+   "seconds": 4706
+  },
+  {
    "id": "iih6o9YYnZM",
    "title": "Defending The \u2588\u2588\u2588\u2588\u2588 of H3",
    "channel": "Destiny",
@@ -254,7 +261,7 @@
   },
   {
    "id": "Oezk9NzLFPE",
-   "title": "Actually Defective",
+   "title": "The Master Race Strikes Yet Again",
    "channel": "Destiny",
    "published": "2026-12-18T23:35:53+00:00",
    "seconds": 2396
@@ -1392,13 +1399,6 @@
    "channel": "Drew Gooden",
    "published": "2026-11-22T22:39:23+00:00",
    "seconds": 2024
-  },
-  {
-   "id": "HshZon82nqo",
-   "title": "NOTHING TO IT BUT TO DO IT",
-   "channel": "Marc Rebillet",
-   "published": "2026-11-22T20:03:31+00:00",
-   "seconds": 5831
   }
  ],
  "failed": []
