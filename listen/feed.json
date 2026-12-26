@@ -1,6 +1,13 @@
 {
  "videos": [
   {
+   "id": "Noiqoz9SpQM",
+   "title": "Mannequins Lined the Windows of an Abandoned Farmhouse",
+   "channel": "Sam Hyde",
+   "published": "2026-12-26T01:00:23+00:00",
+   "seconds": 2380
+  },
+  {
    "id": "Bzy_pE_ErZw",
    "title": "Swoozie Returns, Destiny Responds ( to @CerosTelevision )",
    "channel": "Destiny",
@@ -405,6 +412,13 @@
    "channel": "HasanAbi",
    "published": "2026-12-19T01:00:06+00:00",
    "seconds": 6608
+  },
+  {
+   "id": "Oezk9NzLFPE",
+   "title": "The Master Race Strikes Yet Again",
+   "channel": "Destiny",
+   "published": "2026-12-18T23:35:53+00:00",
+   "seconds": 2396
   },
   {
    "id": "NwpJ8xFpuHY",
@@ -1212,13 +1226,6 @@
    "seconds": 2992
   },
   {
-   "id": "FcVp_P_yqVo",
-   "title": "The Sam Hyde Show: This is India with Lasse Jonas Lund",
-   "channel": "Sam Hyde",
-   "published": "2026-12-01T00:00:08+00:00",
-   "seconds": 3809
-  },
-  {
    "id": "9u5MviEEhRU",
    "title": "The Obelisk & the Monsters We Can't Remember",
    "channel": "Wendigoon",
@@ -1392,13 +1399,6 @@
    "channel": "Wendigang",
    "published": "2026-11-25T17:45:07+00:00",
    "seconds": 2674
-  },
-  {
-   "id": "syEMmlIRbJo",
-   "title": "They\u2019re Making a New Charlie Kirk",
-   "channel": "Genetically Modified Skeptic",
-   "published": "2026-11-24T17:23:53+00:00",
-   "seconds": 1563
   }
  ],
  "failed": []
