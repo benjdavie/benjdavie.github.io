@@ -246,6 +246,10 @@
       grid-template-columns: repeat(5, 1fr);
       gap: var(--gap);
     }
+    .grid { grid-auto-flow: dense; }
+    .grid li.big { grid-column: span 2; grid-row: span 2; }   /* 24 cells: full rows at 3 and 2 across, one spot free at 5 */
+    .grid li.big button { height: 100%; }
+    .grid li.big img, .grid li.big video { image-rendering: pixelated; }
     .grid li { will-change: transform; }
     .grid button {
       display: block; width: 100%; aspect-ratio: 1 / 1;
@@ -716,6 +720,15 @@
       ],
       media: ['yt:hITHfD19n6w&start=42', P+'auxo-duo.jpg', P+'auxo-listening-cafe.jpg']
     },
+    'auxo-fm1': {
+      title: 'AUXO. <em>FM-1</em>',
+      credits: [['Based on', 'SLOOP by isod89', 'https://github.com/isod89/sloop-fm1'], ['Original firmware', 'Felucca by Leo Kuroshita', 'https://github.com/hugelton/Felucca'], ['Code written with', 'Claude']],
+      tags: ['Interface', 'Sound Design', 'Firmware', 'Open Source'],
+      hero: P+'fm1-spin.mp4', heroPoster: P+'fm1-spin-poster.png',
+      desc: 'A pocket synth, the M-VAVE FM-1, rebuilt as an AUXO. instrument. The vocals, bass and drums inside it are cut from our own songs, so playing it means playing with pieces of our records. It has break patterns to chop, a DJ mode that puts an effect on every key, a reverb that takes about 15 seconds to fade, and the AUXO. logo spinning in 3D to the beat. The look is neon color, thick outlines and rounded shapes on white, drawn for a 240 pixel screen. It’s free and open source, and it installs from the browser.',
+      links: [['See it, hear it and install it', '/FM1/'], ['Open source projects', '/open-source#fm-1']],
+      media: [P+'fm1-tracks.png', P+'fm1-breaks.png', P+'fm1-dj.png', P+'fm1-fx.png']
+    },
     'deep-map': {
       title: 'Deep Map <em>Sound Journey</em>',
       tags: ['Sound Design', 'Acrylic', 'Laser Cutting', 'Mapping'],
@@ -852,6 +865,7 @@
     ['02-duffel-bag.jpg',         'the-grit',            'Black Grit duffel bag with merch and patches'],
     ['03-baseball-team.jpg',      'plus-money',          'Baseball team wearing the Gold Rush jerseys designed for Plus Money'],
     ['04-controller.jpg',         'keyboard-redesign',   'Black keyboard with green pads and a thumbwheel'],
+    ['21-fm1.png',                'auxo-fm1',            'The AUXO. logo in 3D over a looping line drawing, from the screen of the AUXO. FM-1 synth'],
     ['05-sticker-book.jpg',       'auxo',                'Sticker-covered AUXO. CD package on ivy leaves'],
     ['06-fog-installation.jpg',   'design-clinic',       'Figure in a white suit walking through the Design Clinic installation'],
     ['07-chain-bag.jpg',          'elevator-carryall',   'Elevator Carryall, a translucent bag with an orange top and white chain strap'],
@@ -879,6 +893,7 @@
     const li = document.createElement('li');
     li.className = 'pending';
     li.dataset.slug = slug;
+    if (slug === 'auxo-fm1') li.classList.add('big');
     const num = String(order.indexOf(slug) + 1).padStart(2, '0');
     li.innerHTML = `<button type="button" aria-label="Open ${projects[slug].title.replace(/<[^>]+>/g, '')}"><img src="/bendavieportfolio/images/${file}" alt="${alt}"><span class="cap" aria-hidden="true"><span class="cap-title">${projects[slug].title}</span><span class="cap-num">${num}</span></span></button>`;
     if (tilePos[file]) li.querySelector('img').style.objectPosition = tilePos[file];
@@ -1706,9 +1721,9 @@
     if (!grid) return;
     // each list is the order those projects line up in when that role is clicked
     const ROLES = {
-      artist:   ['live-set', 'auxo', 'stone-chords', 'angel-tech', 'design-clinic', 'shaped-by-water', 'deep-map', 'dream-catcher', 'capital-story', 'barriers'],
-      designer: ['angel-tech', 'the-grit', 'plus-money', 'keyboard-redesign', 'auxo', 'design-clinic', 'elevator-carryall', 'pojilnir', 'lost-toy-speaker', 'shaped-by-water', 'kyote-flowstate', 'deep-map', 'dream-catcher', 'desk-lamp', 'stone-chords', 'twinthesizer', 'airbnb-redesign'],
-      product:  ['angel-tech', 'keyboard-redesign', 'elevator-carryall', 'pojilnir', 'lost-toy-speaker', 'kyote-flowstate', 'desk-lamp', 'twinthesizer', 'barriers']
+      artist:   ['live-set', 'auxo', 'auxo-fm1', 'stone-chords', 'angel-tech', 'design-clinic', 'shaped-by-water', 'deep-map', 'dream-catcher', 'capital-story', 'barriers'],
+      designer: ['angel-tech', 'the-grit', 'plus-money', 'keyboard-redesign', 'auxo-fm1', 'auxo', 'design-clinic', 'elevator-carryall', 'pojilnir', 'lost-toy-speaker', 'shaped-by-water', 'kyote-flowstate', 'deep-map', 'dream-catcher', 'desk-lamp', 'stone-chords', 'twinthesizer', 'airbnb-redesign'],
+      product:  ['angel-tech', 'keyboard-redesign', 'auxo-fm1', 'elevator-carryall', 'pojilnir', 'lost-toy-speaker', 'kyote-flowstate', 'desk-lamp', 'twinthesizer', 'barriers']
     };
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const original = [...grid.children];
