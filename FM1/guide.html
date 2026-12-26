@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUXO. FM-1 user guide</title>
+<meta name="description" content="How to use everything the AUXO. firmware adds to the M-VAVE FM-1: named songs, DJ mode, breaks, the effects list and more.">
+<meta property="og:title" content="AUXO. FM-1 user guide">
+<meta property="og:description" content="Everything the AUXO. firmware adds to the FM-1, and which buttons do it.">
+<meta property="og:image" content="https://auxo.love/FM1/video.jpg">
+<link rel="canonical" href="https://auxo.love/FM1/guide.html">
+<link rel="icon" href="/v2/logos/auxo-shield.png">
+<style>
+body{background:#fff;color:#000;font-family:"Neue Haas Grotesk Display Pro","Helvetica Neue","Cabinet Grotesk",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45;margin:16px auto;padding:0 16px 40px;max-width:760px}
+a{color:#0000ee}a:visited{color:#551a8b}
+a:focus-visible{outline:2px dotted #000;outline-offset:2px}
+h1{font-weight:300;font-size:clamp(34px,8vw,52px);letter-spacing:-.02em;line-height:1.05;margin:26px 0 10px}
+h2{font-weight:300;font-size:30px;letter-spacing:-.01em;margin:34px 0 8px}
+.logo{width:190px;display:block}
+.scr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.hero{width:100%;max-width:480px;height:auto;display:block;margin:20px 0;image-rendering:pixelated}
+.scr img{width:100%;height:auto;display:block;image-rendering:pixelated}
+.go{display:inline-block;background:#000;color:#fff;padding:13px 22px;font-size:19px;text-decoration:none;margin:4px 14px 8px 0}
+.go:visited{color:#fff}.go:hover{background:#ffff00;color:#000}
+audio{width:100%}li{margin:5px 0}small{font-size:13px}
+hr{border:0;border-top:2px solid #000;margin:30px 0 14px}
+.row{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}.row>div{min-width:0}.row img{width:100%;height:auto;display:block;image-rendering:pixelated;margin-top:6px}
+.row ol,.row ul{margin-top:4px;padding-left:22px}.keys{overflow-x:auto;margin:14px 0}.keys svg{min-width:680px;width:100%;height:auto;display:block;font-family:inherit}
+table{border-collapse:collapse;width:100%;margin:10px 0}td{border-top:1px solid #000;padding:7px 10px 7px 0;vertical-align:top}td:first-child{width:46%}b{font-weight:600}.toc{columns:2;padding-left:20px}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:4px}.row img{width:240px}.toc{columns:1}}
+</style>
+</head>
+<body>
+<a href="/"><img class="logo" src="logo.svg" alt="AUXO. home"></a>
+<h1>FM-1 user guide</h1>
+<p>Everything the AUXO. firmware adds to the FM-1, and which buttons do it. This is for version 1.3. <a href="./">Back to the FM-1 page</a></p>
+<ul class="toc">
+<li><a href="#cheat">Cheat sheet</a></li><li><a href="#songs">Save and open songs</a></li><li><a href="#clear">Clear everything</a></li><li><a href="#sounds">Find a sound</a></li><li><a href="#breaks">Breaks</a></li><li><a href="#fx">Effects</a></li><li><a href="#dj">DJ mode</a></li><li><a href="#logo">The spinning logo</a></li><li><a href="#rec">Click while recording</a></li><li><a href="#voice">Your voice and samples</a></li><li><a href="#stuck">If something goes wrong</a></li>
+</ul>
+
+<h2 id="cheat">Cheat sheet</h2>
+<table>
+<tr><td><b>Hold SAVE</b> 1 second</td><td>Name and save your song</td></tr>
+<tr><td><b>Tap SAVE</b></td><td>Your saved songs</td></tr>
+<tr><td><b>Hold the lowest and highest keys</b> 4 seconds</td><td>Clear everything</td></tr>
+<tr><td><b>Hold the highest key, turn PRESETS</b></td><td>Jump to the next kind of sound</td></tr>
+<tr><td><b>Tap FX</b></td><td>The list of all 46 effects</td></tr>
+<tr><td><b>Hold FX, tap HOME</b></td><td>DJ mode</td></tr>
+<tr><td><b>HOME, then HOME again</b></td><td>The spinning logo</td></tr>
+<tr><td><b>Hold EDIT, press OCT&minus;</b></td><td>Undo</td></tr>
+</table>
+
+<h2 id="songs">Save and open songs</h2>
+<div class="row"><div><img src="g-name.png" width="480" height="480" alt="The naming screen, with a letter on each key"></div><div>
+<p>To save:</p>
+<ol><li>Hold SAVE for about a second, until NAME IT comes up.</li><li>Type with the keys. Each key is a letter, shown on the screen, and the highest one is a space.</li><li>OCT&minus; erases. OCT+ adds a number. Turning a knob changes the last character.</li><li>Press SAVE. If a song is playing, it stops to save.</li></ol>
+<p>Save again later and it offers the same name. Keep it to update that song, or type a new one to make a copy.</p></div></div>
+<div class="row"><div><img src="g-songs.png" width="480" height="480" alt="The list of saved songs"></div><div>
+<p>To open or delete:</p>
+<ol><li>Tap SAVE.</li><li>Turn SELECT to pick a song.</li><li>Press PLAY to open it, or OCT&minus; twice to delete it.</li></ol>
+<p>There's room for 20. When it's full, it asks you to delete one and then finishes your save. If the song you're in isn't saved, it asks before opening another.</p></div></div>
+<p>Good to know:</p>
+<ul><li>The four sections, A to D, still work. Hold SAVE and tap one of the first four lower keys to play a section, or one of the next four to save into it. They belong to the synth, not to a named song.</li>
+<li>The first time you open the list, anything in your sections gets copied in as SONG A, SONG B and so on.</li>
+<li>Named songs aren't part of the editor's backup file yet. For a song you can't lose, save it into a section too, then back up.</li>
+<li>Songs share space with sample slot USR4, so you can't put a sample there while you have saved songs.</li></ul>
+
+<h2 id="clear">Clear everything</h2>
+<div class="row"><div><img src="g-clear.png" width="480" height="480" alt="The All Clear countdown"></div><div>
+<ol><li>Press HOME so you're on the tracks screen.</li><li>Hold the lowest and highest keys together.</li><li>Keep holding through the countdown, about 4 seconds in all. Let go early to cancel.</li></ol>
+<p>All four tracks and their effects go back to the start. Your saved songs, sections and sounds stay.</p></div></div>
+
+<h2 id="sounds">Find a sound</h2>
+<div class="row"><div><img src="g-presets.png" width="480" height="480" alt="The sounds list, colored by kind"></div><div>
+<ul><li>ALGORITHM picks the track. PRESETS changes its sound.</li><li>Every kind has its own color: bass, keys, organ, pad, lead, pluck, stab, FX. Ours come first in each.</li><li>Hold the highest key and turn PRESETS to jump a whole kind at a time.</li><li>On the drum track, PRESETS changes the kit. With the highest key held, it skips 8 kits at a time.</li></ul></div></div>
+
+<h2 id="breaks">Breaks</h2>
+<div class="row"><div><img src="g-breaks.png" width="480" height="480" alt="The breaks page showing AMEN"></div><div>
+<ol><li>Pick the drum track with ALGORITHM and tap SEQ.</li><li>Tap SEQ until the corner says BREAKS.</li><li>KNOB 1 picks one of the 28 breaks. It also loads the kit that goes with it.</li><li>KNOB 2 chops it: half time, double time, or 7 different cut-ups.</li><li>KNOB 3 sets the ghost notes, from off to busy.</li><li>KNOB 4 adds a fill at the end.</li></ol>
+<p>This writes over the drum pattern you had. To get it back, hold EDIT and press OCT&minus;.</p></div></div>
+
+<h2 id="fx">Effects</h2>
+<div class="row"><div><img src="g-fxlist.png" width="480" height="480" alt="The list of effects"></div><div>
+<ol><li>Tap FX for the list. Turn SELECT to pick one.</li><li>KNOB 2 sets how much of it you hear, right from the list.</li><li>Tap FX again to open it and get all its knobs. Tap FX once more to go back.</li></ol>
+<p>TRK effects are for the track you're on, MIX is for the whole song, and LIVE ones open in DJ mode. A green dot means it's on.</p></div></div>
+
+<h2 id="dj">DJ mode</h2>
+<div class="row"><div><img src="g-dj.png" width="480" height="480" alt="DJ mode on the screen"></div><div>
+<ol><li>Press PLAY.</li><li>Hold FX and tap HOME, then let go of both.</li><li>Tap a key to leave its effect on. Tap it again to turn it off. Or hold a key to use it only while you hold.</li><li>KNOB 1 is a filter. KNOBS 2, 3 and 4 are low, mid and high.</li><li>To leave, press any button except PLAY, REC, OCT&minus; or OCT+.</li></ol></div></div>
+<p>What each key does:</p>
+<div class="keys"><svg viewBox="0 0 808 262" role="img" aria-label="The FM-1 keys and the effect on each in DJ mode. Lower row, left to right: loop 4, loop 8, loop 16, loop 32, stutter, reverse, stop, half, low pass, high pass, phone, crush, void, gate, echo, wobble. Upper row, left to right: kill low, kill mid, kill high, rewind, oct up, flanger, build up, freeze, loop 8t, echo out, fade out."><rect x="32" y="4" width="44" height="122" rx="22" fill="#ffe200" stroke="#000" stroke-width="2"/><text transform="translate(59 65) rotate(-90)" text-anchor="middle" font-size="15">KILL LOW</text><rect x="82" y="4" width="44" height="122" rx="22" fill="#ffe200" stroke="#000" stroke-width="2"/><text transform="translate(109 65) rotate(-90)" text-anchor="middle" font-size="15">KILL MID</text><rect x="132" y="4" width="44" height="122" rx="22" fill="#ffe200" stroke="#000" stroke-width="2"/><text transform="translate(159 65) rotate(-90)" text-anchor="middle" font-size="15">KILL HIGH</text><rect x="232" y="4" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(259 65) rotate(-90)" text-anchor="middle" font-size="15">REWIND</text><rect x="282" y="4" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(309 65) rotate(-90)" text-anchor="middle" font-size="15">OCT UP</text><rect x="382" y="4" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(409 65) rotate(-90)" text-anchor="middle" font-size="15">FLANGER</text><rect x="432" y="4" width="44" height="122" rx="22" fill="#ffe200" stroke="#000" stroke-width="2"/><text transform="translate(459 65) rotate(-90)" text-anchor="middle" font-size="15">BUILD UP</text><rect x="482" y="4" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(509 65) rotate(-90)" text-anchor="middle" font-size="15">FREEZE</text><rect x="582" y="4" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(609 65) rotate(-90)" text-anchor="middle" font-size="15">LOOP 8T</text><rect x="632" y="4" width="44" height="122" rx="22" fill="#ffe200" stroke="#000" stroke-width="2"/><text transform="translate(659 65) rotate(-90)" text-anchor="middle" font-size="15">ECHO OUT</text><rect x="732" y="4" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(759 65) rotate(-90)" text-anchor="middle" font-size="15">FADE OUT</text><rect x="4" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(31 197) rotate(-90)" text-anchor="middle" font-size="15">LOOP 4</text><rect x="54" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(81 197) rotate(-90)" text-anchor="middle" font-size="15">LOOP 8</text><rect x="104" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(131 197) rotate(-90)" text-anchor="middle" font-size="15">LOOP 16</text><rect x="154" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(181 197) rotate(-90)" text-anchor="middle" font-size="15">LOOP 32</text><rect x="204" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(231 197) rotate(-90)" text-anchor="middle" font-size="15">STUTTER</text><rect x="254" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(281 197) rotate(-90)" text-anchor="middle" font-size="15">REVERSE</text><rect x="304" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(331 197) rotate(-90)" text-anchor="middle" font-size="15">STOP</text><rect x="354" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(381 197) rotate(-90)" text-anchor="middle" font-size="15">HALF</text><rect x="404" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(431 197) rotate(-90)" text-anchor="middle" font-size="15">LOW PASS</text><rect x="454" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(481 197) rotate(-90)" text-anchor="middle" font-size="15">HIGH PASS</text><rect x="504" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(531 197) rotate(-90)" text-anchor="middle" font-size="15">PHONE</text><rect x="554" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(581 197) rotate(-90)" text-anchor="middle" font-size="15">CRUSH</text><rect x="604" y="136" width="44" height="122" rx="22" fill="#ffe200" stroke="#000" stroke-width="2"/><text transform="translate(631 197) rotate(-90)" text-anchor="middle" font-size="15">VOID</text><rect x="654" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(681 197) rotate(-90)" text-anchor="middle" font-size="15">GATE</text><rect x="704" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(731 197) rotate(-90)" text-anchor="middle" font-size="15">ECHO</text><rect x="754" y="136" width="44" height="122" rx="22" fill="#fff" stroke="#000" stroke-width="2"/><text transform="translate(781 197) rotate(-90)" text-anchor="middle" font-size="15">WOBBLE</text></svg></div>
+<p>Try these first:</p>
+<ul><li><b>BUILD UP</b> into a drop. Leave it on, then turn it off right on the beat.</li><li><b>VOID</b> drops the whole song into a huge reverb that rings for about 15 seconds after you let go.</li><li><b>ECHO OUT</b> to end a song or get to the next one.</li><li><b>KILL LOW</b>, MID and HIGH take out the bass, middle or top.</li></ul>
+<p>You can also just hold FX and press a key any time, without DJ mode.</p>
+
+<h2 id="logo">The spinning logo</h2>
+<ul><li>From the tracks screen, press HOME. From anywhere else, press it twice.</li><li>The logo spins in 3D and bounces to the beat. If you see something else, turn SELECT until it says AUXO. There are 12 to choose from.</li></ul>
+
+<h2 id="rec">Click while recording</h2>
+<ul><li>The metronome clicks while you record, and it isn't saved in your song.</li><li>To change it, tap GLO, find the GLOBAL page and set CLICK to REC, OFF or ON.</li></ul>
+
+<h2 id="voice">Your voice and samples</h2>
+<p>The FM-1 has no mic, so this uses your computer's.</p>
+<ol><li>Plug the FM-1 in and open <a href="editor.html">the editor</a> in Chrome or Edge.</li><li>Go to samples and press Record vocals. A take can be about 7 seconds.</li><li>Send it to the FM-1, then pick it as the sound on a SAMPLE track.</li></ol>
+
+<h2 id="stuck">If something goes wrong</h2>
+<ul><li><b>Stuck in an effect:</b> press HOME. That also leaves DJ mode.</li><li><b>Made a mess:</b> hold EDIT and press OCT&minus; to undo.</li><li><b>No clue what happened:</b> open your last save. Tap SAVE, pick it, press PLAY.</li><li><b>It won't start:</b> hold OCT&minus; while switching it on, then run <a href="install.html">the installer</a> again.</li></ul>
+<hr>
+<p><small>Everything else works like SLOOP, the firmware this is based on. Its <a href="https://github.com/isod89/sloop-fm1">page</a> has the full manual.</small></p>
+</body>
+</html>
