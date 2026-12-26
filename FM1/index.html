@@ -7,7 +7,7 @@
 <meta name="description" content="Free AUXO. firmware for the M-VAVE FM-1 synth, with sounds cut from our songs.">
 <meta property="og:title" content="AUXO. FM-1 firmware">
 <meta property="og:description" content="Free firmware for the M-VAVE FM-1: sounds cut from our songs, breaks, a DJ mode and a spinning logo.">
-<meta property="og:image" content="https://auxo.love/FM1/logo-spin.jpg">
+<meta property="og:image" content="https://auxo.love/FM1/video.jpg">
 <link rel="canonical" href="https://auxo.love/FM1/">
 <link rel="icon" href="/v2/logos/auxo-shield.png">
 <style>
@@ -19,6 +19,7 @@ h2{font-weight:300;font-size:30px;letter-spacing:-.01em;margin:34px 0 8px}
 .logo{width:190px;display:block}
 .scr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
 .hero{width:100%;max-width:480px;height:auto;display:block;margin:20px 0;image-rendering:pixelated}
+.film{width:100%;height:auto;display:block;margin:20px 0 6px;background:#f1f1ef}
 .scr img{width:100%;height:auto;display:block;image-rendering:pixelated}
 .go{display:inline-block;background:#000;color:#fff;padding:13px 22px;font-size:19px;text-decoration:none;margin:4px 14px 8px 0}
 .go:visited{color:#fff}.go:hover{background:#ffff00;color:#000}
@@ -30,7 +31,9 @@ hr{border:0;border-top:2px solid #000;margin:30px 0 14px}
 <a href="/"><img class="logo" src="logo.svg" alt="AUXO. home"></a>
 <h1>AUXO. for the FM-1</h1>
 <p>Free firmware for the M-VAVE FM-1 synth. Vocals, bass, synths and drums cut from 4LOVE, TELL ME THAT U UUUU GLUKKKK, bodies (slow) and JUG DNB, plus our own synth sounds, break kits and a DJ mode for the whole track.</p>
-<p><a class="go" href="install.html">Install it</a> <a href="editor.html">Open the editor</a></p>
+<p><a class="go" href="install.html">Install it</a> <a href="guide.html">User guide</a> &nbsp; <a href="editor.html">Editor</a></p>
+<video controls playsinline preload="none" poster="video.jpg" width="1920" height="1080" class="film" aria-label="A 33 second film of the AUXO. FM-1, with a song made on it"><source src="video.mp4" type="video/mp4"></video>
+<p><small>The song was made on it. The synth here is a 3D rendering: the real one comes in solid colors, not clear.</small></p>
 <video autoplay muted loop playsinline poster="logo-spin.jpg" width="480" height="480" class="hero" aria-label="The FM-1 screen: the AUXO. logo spinning in 3D over a moving line drawing of the music"><source src="logo-spin.mp4" type="video/mp4"></video>
 <h2>What's in it</h2>
 <ul>
@@ -39,7 +42,9 @@ hr{border:0;border-top:2px solid #000;margin:30px 0 14px}
 <li>DJ mode: run the whole track through build-ups, loops, echo outs and a low / mid / high kill</li>
 <li>VOID, a reverb that rings for about 15 seconds after you let go</li>
 <li>All 46 effects in one list</li>
+<li>Songs with names: hold SAVE, type it on the keys, done. Room for 20</li>
 </ul>
+<p>How to use all of it: <a href="guide.html">the user guide</a>.</p>
 <div class="scr"><img src="tracks.png" width="480" height="480" alt="The tracks screen with DNB REESE, AUXO SAW, AUXO VOX and AUXO drums"><img src="breaks.png" width="480" height="480" alt="The breaks screen showing the AMEN pattern"><img src="fx.png" width="480" height="480" alt="The list of effects"><img src="dj.png" width="480" height="480" alt="DJ mode, with an effect on every key"></div>
 <h2>Hear it</h2>
 <p>The sounds:</p>
@@ -49,6 +54,7 @@ hr{border:0;border-top:2px solid #000;margin:30px 0 14px}
 <h2>How to install</h2>
 <ol>
 <li>Already running SLOOP? Save a backup first: open the editor, connect, then go to song &amp; sections.</li>
+<li>Already on an older AUXO. version? Your sections, sounds and settings stay put.</li>
 <li>Plug the FM-1 straight into a computer with a USB data cable.</li>
 <li>Open <a href="install.html">the installer</a> in Chrome or Edge, press Install and allow MIDI.</li>
 <li>Don't unplug it until it says it's done.</li>
@@ -57,6 +63,6 @@ hr{border:0;border-top:2px solid #000;margin:30px 0 14px}
 <p>In <a href="editor.html">the editor</a>, go to samples and press Record vocals. It uses your computer's mic, then sends the take to the FM-1. Nothing is uploaded.</p>
 <hr>
 <p><small>Unofficial, and installed at your own risk. If the FM-1 won't start, hold OCT&minus; while switching it on. Not affiliated with M-VAVE.<br>
-A modified version of <a href="https://github.com/isod89/sloop-fm1">SLOOP</a> by isod89, based on <a href="https://github.com/hugelton/Felucca">Felucca</a> by Leo Kuroshita. Version 1.2.3, GPL-3.0: <a href="auxo-fm1-source.zip">download the source</a>. The song samples are &copy; AUXO.</small></p>
+A modified version of <a href="https://github.com/isod89/sloop-fm1">SLOOP</a> by isod89, based on <a href="https://github.com/hugelton/Felucca">Felucca</a> by Leo Kuroshita. Version 1.3, GPL-3.0: <a href="auxo-fm1-source.zip">download the source</a>. The song samples are &copy; AUXO.</small></p>
 </body>
 </html>
