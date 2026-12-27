@@ -372,13 +372,6 @@
    "seconds": 16326
   },
   {
-   "id": "rcjq97UQCss",
-   "title": "It Got Worse",
-   "channel": "Destiny",
-   "published": "2026-12-19T20:30:10+00:00",
-   "seconds": 15504
-  },
-  {
    "id": "gOCzAmv6E7o",
    "title": "Unfortunately, Gone With The Wind is a Masterpiece - Part 2",
    "channel": "Atun-Shei Films",
@@ -524,13 +517,6 @@
    "channel": "48 Hours",
    "published": "2026-12-17T12:00:39+00:00",
    "seconds": 2485
-  },
-  {
-   "id": "DfqWvbahnYk",
-   "title": "My Thoughts On The DSA Candidates Voting For Hakeem Jeffries",
-   "channel": "HasanAbi",
-   "published": "2026-12-17T12:00:06+00:00",
-   "seconds": 1331
   },
   {
    "id": "QpHTT-5MLzQ",
@@ -1399,6 +1385,20 @@
    "channel": "Snazzy Labs",
    "published": "2026-11-25T20:09:45+00:00",
    "seconds": 1205
+  },
+  {
+   "id": "2lVUEUvixcw",
+   "title": "Kidnapped Twice & Lost Forever - Cynthia Ann Parker, The White Comanche",
+   "channel": "Wendigang",
+   "published": "2026-11-25T17:45:07+00:00",
+   "seconds": 2674
+  },
+  {
+   "id": "syEMmlIRbJo",
+   "title": "They\u2019re Making a New Charlie Kirk",
+   "channel": "Genetically Modified Skeptic",
+   "published": "2026-11-24T17:23:53+00:00",
+   "seconds": 1563
   }
  ],
  "failed": []
