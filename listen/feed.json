@@ -1,6 +1,34 @@
 {
  "videos": [
   {
+   "id": "SnT6kCtYiqk",
+   "title": "We tried to understand God, Christianity, and the Bible",
+   "channel": "The Ben and Emil Show",
+   "published": "2026-12-31T19:00:36+00:00",
+   "seconds": 3920
+  },
+  {
+   "id": "iZhrsrhUCjI",
+   "title": "ISRAEL GOT THE USA INTO ANOTHER WAR",
+   "channel": "HasanAbi",
+   "published": "2026-12-31T18:48:07+00:00",
+   "seconds": 2591
+  },
+  {
+   "id": "7_tzOuaCDXU",
+   "title": "Let's Watch Karens and Pick Sides",
+   "channel": "Cody & Ko",
+   "published": "2026-12-31T18:00:44+00:00",
+   "seconds": 2429
+  },
+  {
+   "id": "PmGNld8iiK0",
+   "title": "Trump Hijacks Red Cross HQ",
+   "channel": "LegalEagle",
+   "published": "2026-12-31T17:38:02+00:00",
+   "seconds": 1656
+  },
+  {
    "id": "DZYNzqSPs5k",
    "title": "Secrets, Lies and Alibis | Full Episode",
    "channel": "48 Hours",
@@ -16,7 +44,7 @@
   },
   {
    "id": "lPwzSoYYsP0",
-   "title": "Why Every Country Is Now Preparing for the Worst",
+   "title": "Why Is Every Country Preparing for the Worst?",
    "channel": "Moon",
    "published": "2026-12-30T22:45:14+00:00",
    "seconds": 1230
@@ -246,13 +274,6 @@
    "seconds": 2380
   },
   {
-   "id": "Bzy_pE_ErZw",
-   "title": "Swoozie Returns, Destiny Responds ( to @CerosTelevision )",
-   "channel": "Destiny",
-   "published": "2026-12-25T20:32:10+00:00",
-   "seconds": 4765
-  },
-  {
    "id": "0RS5ZkiHXfc",
    "title": "12-24-26 Christmas Eve, Will you say YES",
    "channel": "Good Samaritan",
@@ -477,25 +498,11 @@
    "seconds": 1265
   },
   {
-   "id": "n_n1de_98kc",
-   "title": "THEO VON BEGS THE INTERNET TO STOP MAKING AI MEMES OF HIM",
-   "channel": "HasanAbi",
-   "published": "2026-12-21T01:05:48+00:00",
-   "seconds": 2483
-  },
-  {
    "id": "-Qpd8GokEMI",
    "title": "Prison Guard Doesn\u2019t Realize CCTV Caught Everything",
    "channel": "Red Tree Crime",
    "published": "2026-12-20T18:07:16+00:00",
    "seconds": 1631
-  },
-  {
-   "id": "4pe9G90FqCM",
-   "title": "Charges For ICE Agent Who Shot Alex Pretti",
-   "channel": "LegalEagle",
-   "published": "2026-12-20T18:00:32+00:00",
-   "seconds": 1801
   },
   {
    "id": "9MaZtmK6zRg",
@@ -643,13 +650,6 @@
    "channel": "DarkMatter2525",
    "published": "2026-12-17T16:00:14+00:00",
    "seconds": 4383
-  },
-  {
-   "id": "Te8BchekJQw",
-   "title": "The Sweetheart Murders | Full Episode",
-   "channel": "48 Hours",
-   "published": "2026-12-17T12:00:39+00:00",
-   "seconds": 2485
   },
   {
    "id": "QpHTT-5MLzQ",
@@ -1121,13 +1121,6 @@
    "seconds": 9497
   },
   {
-   "id": "M9X1NOhguLo",
-   "title": "Dating Someone Who Doesn't Exist",
-   "channel": "Cody & Ko",
-   "published": "2026-12-04T18:00:05+00:00",
-   "seconds": 2267
-  },
-  {
    "id": "6soUT5miC68",
    "title": "11-15-26 Sermon Dcn. Steve",
    "channel": "Good Samaritan",
@@ -1399,6 +1392,13 @@
    "channel": "Denz1000",
    "published": "2026-11-27T13:04:40+00:00",
    "seconds": 5735
+  },
+  {
+   "id": "wA2DRkzGfr4",
+   "title": "The Worst New YouTube Sponsor",
+   "channel": "fern",
+   "published": "2026-11-26T19:36:36+00:00",
+   "seconds": 2231
   }
  ],
  "failed": []
