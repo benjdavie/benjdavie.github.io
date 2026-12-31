@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AUXO. FM-1 stems and MIDI</title>
-<meta name="description" content="Plug in your FM-1 and download every song on it as stems and MIDI, in one zip.">
+<meta name="description" content="Plug in your FM-1, pick your songs and download them as stems and MIDI, in one zip.">
 <meta property="og:title" content="AUXO. FM-1 stems and MIDI">
-<meta property="og:description" content="Every song on your FM-1 as stems and MIDI, in one zip.">
+<meta property="og:description" content="Pick songs on your FM-1 and get them as stems and MIDI, in one zip.">
 <meta property="og:image" content="https://auxo.love/FM1/video.jpg">
 <link rel="canonical" href="https://auxo.love/FM1/stems.html">
 <link rel="icon" href="/v2/logos/auxo-shield.png">
@@ -25,17 +25,22 @@ hr{border:0;border-top:2px solid #000;margin:30px 0 14px}
 #say{min-height:1.45em;margin:10px 0}
 #bar{height:14px;border:2px solid #000;margin:10px 0}#bar i{display:block;height:100%;width:0;background:#000}
 table{border-collapse:collapse;width:100%;margin:10px 0}td{border-top:1px solid #000;padding:7px 10px 7px 0;vertical-align:top}td:last-child{text-align:right;padding-right:0}
+td label,.all{display:block;cursor:pointer}td label{margin:-7px 0;padding:7px 0}input[type=checkbox]{width:20px;height:20px;margin:0 8px 0 0;vertical-align:-4px;accent-color:#000}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <a href="/"><img class="logo" src="logo.svg" alt="AUXO. home"></a>
 <h1>Stems and MIDI</h1>
-<p>Every song on your FM-1, split into stems and MIDI, in one zip. <a href="./">Back to the FM-1 page</a></p>
-<p><button class="go" id="go">Get my songs</button> <a id="again" class="go" hidden>Download the zip</a></p>
+<p>Every song on your FM-1, split into stems and MIDI. Pick the ones you want and get them in one zip. <a href="./">Back to the FM-1 page</a></p>
+<p><button class="go" id="go">Find my songs</button></p>
 <div id="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
-<p id="say" role="status">Plug the FM-1 straight into your computer, then press the button and allow MIDI.</p>
-<table id="list" hidden><tbody></tbody></table>
+<p id="say" role="status">Plug the FM-1 straight into your computer, then press the button and allow MIDI. You pick what to download next.</p>
+<div id="pick" hidden>
+<p><label class="all"><input type="checkbox" id="all" checked> All of them</label></p>
+<table id="list"><tbody></tbody></table>
+<p><button class="go" id="dl">Download</button> <a id="again" hidden>Download it again</a></p>
+</div>
 <h2>What you get</h2>
 <p>A folder for each song, with its name and BPM:</p>
 <ul>
@@ -48,7 +53,7 @@ table{border-collapse:collapse;width:100%;margin:10px 0}td{border-top:1px solid 
 <h2>Good to know</h2>
 <ul>
 <li>It works in Chrome or Edge on a computer.</li>
-<li>It gets your named songs, sections A to D and whatever is open right now. Doubles are skipped.</li>
+<li>It finds your named songs, sections A to D and whatever is open right now. Doubles are skipped.</li>
 <li>It only reads. Nothing on the synth changes, and nothing is uploaded: the sound is made in your browser by the same code that runs on the FM-1.</li>
 <li>Your knob moves and DJ mode aren't recorded, only what's saved in the song.</li>
 <li>Close the editor first if it's open.</li>
@@ -57,7 +62,7 @@ table{border-collapse:collapse;width:100%;margin:10px 0}td{border-top:1px solid 
 <p><small>For FM-1s running AUXO. or SLOOP 2.8. Named songs need AUXO. 1.3: <a href="install.html">install it</a>. GPL-3.0, <a href="auxo-fm1-source.zip">download the source</a>.</small></p>
 <script type="module">
 import { crc32 } from './stems-worker.js';
-const $ = id => document.getElementById(id), go = $('go'), again = $('again');
+const $ = id => document.getElementById(id), go = $('go'), again = $('again'), dl = $('dl'), all = $('all');
 const say = (t, html) => { if (html) $('say').innerHTML = t; else $('say').textContent = t; };
 const bar = f => { $('bar').hidden = f == null; if (f != null) { $('bar').firstChild.style.width = f * 100 + '%'; $('bar').setAttribute('aria-valuenow', Math.round(f * 100)); } };
 class Stop extends Error {}
@@ -110,8 +115,7 @@ async function connect() {
 
 const eq = (a, b) => { if (a.length !== b.length) return false; for (let i = 8; i < a.length - 4; i++) if (a[i] !== b[i] && (i < 72 || i >= 76)) return false; return true; };
 const SECTOR = 4096;
-async function readAll() {
-  say('Looking for the FM-1…'); bar(0);
+async function open() {
   const { port, list } = await connect();
   if (list[0]) throw new Stop('The FM-1 couldn\'t read its memory. Turn it off and on, then try again.');
   const obj = {};
@@ -122,11 +126,15 @@ async function readAll() {
     for (let k = 0; k < 2; k++) { const b = await get(port, id, 0, obj[id].len); if (b && crc32(b) === obj[id].crc) return b; }
     throw new Stop(`Couldn't read ${what} properly. Try again.`);
   };
-  const now = await whole(0, 'the open song');
+  return { port, whole };
+}
+async function readSongs() {
+  say('Looking for the FM-1…'); bar(0);
+  const { port, whole } = await open(), now = await whole(0, 'the open song');
   const songs = [], add = (name, bytes) => { if (!songs.some(s => eq(s.bytes, bytes))) songs.push({ name, bytes }); };
   const named = []; let bad = 0;
   for (let k = 0; k < 20; k++) {
-    say('Reading your named songs…'); bar(.02 + .4 * k / 20);
+    say('Reading your named songs…'); bar(.02 + .8 * k / 20);
     const h = await get(port, 64 + k, 0, 32);
     if (!h) break;                                     /* before 1.3 */
     const v = new DataView(h.buffer), len = v.getUint32(8, true);
@@ -138,13 +146,15 @@ async function readAll() {
     if (b) named.push({ name, bytes: b, seq: v.getUint32(4, true) }); else bad++;
   }
   named.sort((a, b) => b.seq - a.seq).forEach(s => add(s.name, s.bytes));
-  for (let k = 0; k < 4; k++) { bar(.44 + k * .02); const b = await whole(2 + k, `section ${'ABCD'[k]}`); if (b) add(`Section ${'ABCD'[k]}`, b); }
+  for (let k = 0; k < 4; k++) { bar(.84 + k * .03); const b = await whole(2 + k, `section ${'ABCD'[k]}`); if (b) add(`Section ${'ABCD'[k]}`, b); }
   if (now) add('Open Song', now);
-  const data = { samples: [], bank: null, kits: null };
-  for (let k = 0; k < 4; k++) { bar(.52 + k * .11); data.samples.push(await whole(32 + k, `your samples (${k + 1} of 4)`)); }
+  return { songs, bad };
+}
+async function readSounds() {                          /* what the songs may play: your samples, patches and kits */
+  const { whole } = await open(), data = { samples: [], bank: null, kits: null };
+  for (let k = 0; k < 4; k++) { bar(.05 + k * .05); data.samples.push(await whole(32 + k, `your samples (${k + 1} of 4)`)); }
   data.bank = await whole(8, 'your FM6 patches'); data.kits = await whole(9, 'your drum kits');
-  bar(1);
-  return { songs, data, bad };
+  return data;
 }
 
 /* ---- the engine, on a few threads */
@@ -257,36 +267,59 @@ async function song(p, s, data, zip, used, tick) {
 }
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-let url = null;
+let url = null, found = [];                            /* { name, bytes, box, note } of each song listed */
+const picked = () => found.filter(s => s.box.checked);
+function count() {
+  const n = picked().length, can = found.filter(s => !s.off).length;
+  dl.textContent = n ? `Download ${plural(n, 'song')}` : 'Download'; dl.disabled = !n;
+  all.checked = n === can; all.indeterminate = n > 0 && n < can;
+}
+const busy = on => { go.disabled = on; dl.disabled = on; all.disabled = on; for (const s of found) s.box.disabled = on || s.off; if (!on) { bar(null); if (found.length) count(); } };
+const failed = e => { if (!(e instanceof Stop)) console.error(e); say(e instanceof Stop ? e.message : 'Something went wrong. Reload the page and try again.'); };
+all.onchange = () => { for (const s of found) if (!s.off) s.box.checked = all.checked; count(); };
+
 go.onclick = async () => {
-  go.disabled = true; again.hidden = true;
-  const tb = $('list').tBodies[0]; tb.textContent = ''; $('list').hidden = true;
+  busy(true); again.hidden = true; $('pick').hidden = true; found = [];
+  const tb = $('list').tBodies[0]; tb.textContent = '';
   try {
-    const { songs, data, bad } = await readAll();
+    const { songs, bad } = await readSongs();
     if (!songs.length) throw new Stop('There are no songs on this FM-1 yet.');
-    say('Starting the sound engine…'); bar(0);
-    const p = await engines(), zip = new Zip(), used = new Set(); let made = 0, broke = bad;
-    const rows = songs.map(s => { const r = tb.insertRow(); r.insertCell().textContent = s.name; r.insertCell().textContent = 'waiting'; return r.cells[1]; });
-    $('list').hidden = false;
+    const p = await engines(), infos = await Promise.all(songs.map(s => p.run({ info: true, song: s.bytes, data: {} })));
+    songs.forEach((s, i) => {
+      const inf = infos[i], r = tb.insertRow(), l = document.createElement('label');
+      s.off = !inf || !inf.steps.some(n => n);
+      s.box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: !s.off, onchange: count });
+      l.append(s.box, s.name); r.insertCell().append(l); s.note = r.insertCell();
+      s.note.textContent = !inf ? 'can\'t be read' : s.off ? 'empty' : `${inf.bpm} BPM, ${plural(inf.sixteenths / 16, 'bar')}`;
+    });
+    if (songs.every(s => s.off)) throw new Stop('None of the songs on this FM-1 have any notes in them yet.');
+    found = songs; $('pick').hidden = false; go.textContent = 'Look again';
+    say('Tick the songs you want.' + (bad ? ` ${plural(bad, 'song')} couldn't be read.` : ''));
+  } catch (e) { failed(e); }
+  busy(false);
+};
+
+dl.onclick = async () => {
+  const songs = picked(); busy(true); again.hidden = true; bar(0);
+  try {
+    say('Getting your samples…');
+    const data = await readSounds(), p = await engines(), zip = new Zip(), used = new Set(); let made = 0, broke = 0;
     for (let i = 0; i < songs.length; i++) {
-      say(`Making stems for ${songs[i].name} (${i + 1} of ${songs.length})…`); rows[i].textContent = 'working…';
+      const s = songs[i];
+      say(`Making stems for ${s.name} (${i + 1} of ${songs.length})…`);
       try {
-        const r = await song(p, songs[i], data, zip, used, f => bar((i + f) / songs.length));
-        if (typeof r === 'string') { rows[i].textContent = r; if (r.startsWith('could')) broke++; }
-        else { made++; rows[i].textContent = `${r.bpm} BPM, ${plural(r.bars, 'bar')}, ${plural(r.stems, 'stem')}, ${plural(r.midi, 'MIDI track')}`; }
-      } catch (e) { if (e instanceof Stop) throw e; console.error(e); rows[i].textContent = 'didn\'t work'; broke++; }
-      bar((i + 1) / songs.length);
+        const r = await song(p, s, data, zip, used, f => bar(.25 + .75 * (i + f) / songs.length));
+        if (typeof r === 'string') { s.note.textContent = r; broke++; }
+        else { made++; s.note.textContent = `${r.bpm} BPM, ${plural(r.bars, 'bar')}, ${plural(r.stems, 'stem')}, ${plural(r.midi, 'MIDI track')}`; }
+      } catch (e) { if (e instanceof Stop) throw e; console.error(e); s.note.textContent = 'didn\'t work'; broke++; }
     }
-    if (!made) throw new Stop('None of the songs on this FM-1 have any notes in them yet.');
+    if (!made) throw new Stop('That didn\'t work. Press Look again and try once more.');
     if (url) URL.revokeObjectURL(url);
     const b = zip.blob(); url = URL.createObjectURL(b);
-    again.href = url; again.download = 'FM-1 Songs.zip'; again.hidden = false; again.click();
-    say(`Done. ${plural(made, 'song')} in the zip, ${Math.max(1, Math.round(b.size / 1e6))} MB. Look in your downloads.` + (broke ? ` ${plural(broke, 'song')} couldn't be read.` : ''));
-  } catch (e) {
-    if (!(e instanceof Stop)) console.error(e);
-    say(e instanceof Stop ? e.message : 'Something went wrong. Reload the page and try again.');
-  }
-  bar(null); go.disabled = false;
+    again.href = url; again.download = songs.length === 1 ? `${nice(songs[0].name)}.zip` : 'FM-1 Songs.zip'; again.hidden = false; again.click();
+    say(`Done. ${plural(made, 'song')}, ${Math.max(1, Math.round(b.size / 1e6))} MB. Look in your downloads.` + (broke ? ` ${plural(broke, 'song')} didn't work.` : ''));
+  } catch (e) { failed(e); }
+  busy(false);
 };
 if (!navigator.requestMIDIAccess) say('This browser can\'t talk to the FM-1. Open this page in Chrome or Edge on a computer.');
 </script>
