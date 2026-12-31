@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUXO. FM-1 stems and MIDI</title>
+<meta name="description" content="Plug in your FM-1 and download every song on it as stems and MIDI, in one zip.">
+<meta property="og:title" content="AUXO. FM-1 stems and MIDI">
+<meta property="og:description" content="Every song on your FM-1 as stems and MIDI, in one zip.">
+<meta property="og:image" content="https://auxo.love/FM1/video.jpg">
+<link rel="canonical" href="https://auxo.love/FM1/stems.html">
+<link rel="icon" href="/v2/logos/auxo-shield.png">
+<style>
+body{background:#fff;color:#000;font-family:"Neue Haas Grotesk Display Pro","Helvetica Neue","Cabinet Grotesk",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45;margin:16px auto;padding:0 16px 40px;max-width:760px}
+a{color:#0000ee}a:visited{color:#551a8b}
+a:focus-visible,button:focus-visible{outline:2px dotted #000;outline-offset:2px}
+h1{font-weight:300;font-size:clamp(34px,8vw,52px);letter-spacing:-.02em;line-height:1.05;margin:26px 0 10px}
+h2{font-weight:300;font-size:30px;letter-spacing:-.01em;margin:34px 0 8px}
+.logo{width:190px;display:block}
+.go{display:inline-block;background:#000;color:#fff;padding:13px 22px;font:inherit;font-size:19px;border:0;border-radius:0;cursor:pointer;text-decoration:none;margin:4px 14px 8px 0}
+.go:visited{color:#fff}.go:hover{background:#ffff00;color:#000}.go:disabled{background:#767676;color:#fff;cursor:default}
+li{margin:5px 0}small{font-size:13px}
+hr{border:0;border-top:2px solid #000;margin:30px 0 14px}
+#say{min-height:1.45em;margin:10px 0}
+#bar{height:14px;border:2px solid #000;margin:10px 0}#bar i{display:block;height:100%;width:0;background:#000}
+table{border-collapse:collapse;width:100%;margin:10px 0}td{border-top:1px solid #000;padding:7px 10px 7px 0;vertical-align:top}td:last-child{text-align:right;padding-right:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a href="/"><img class="logo" src="logo.svg" alt="AUXO. home"></a>
+<h1>Stems and MIDI</h1>
+<p>Every song on your FM-1, split into stems and MIDI, in one zip. <a href="./">Back to the FM-1 page</a></p>
+<p><button class="go" id="go">Get my songs</button> <a id="again" class="go" hidden>Download the zip</a></p>
+<div id="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
+<p id="say" role="status">Plug the FM-1 straight into your computer, then press the button and allow MIDI.</p>
+<table id="list" hidden><tbody></tbody></table>
+<h2>What you get</h2>
+<p>A folder for each song, with its name and BPM:</p>
+<ul>
+<li>The full mix</li>
+<li>A stem for each synth track</li>
+<li>All the drums, plus the kick, snare, hats and the rest on their own</li>
+<li>MIDI for each track, and one file with all of them</li>
+</ul>
+<p>The files are 24-bit WAV at 44.1 kHz. Each one is exactly one loop long, so they line up at bar 1 and repeat cleanly. The stems add up to the mix. If the song uses DUST, they come very close.</p>
+<h2>Good to know</h2>
+<ul>
+<li>It works in Chrome or Edge on a computer.</li>
+<li>It gets your named songs, sections A to D and whatever is open right now. Doubles are skipped.</li>
+<li>It only reads. Nothing on the synth changes, and nothing is uploaded: the sound is made in your browser by the same code that runs on the FM-1.</li>
+<li>Your knob moves and DJ mode aren't recorded, only what's saved in the song.</li>
+<li>Close the editor first if it's open.</li>
+</ul>
+<hr>
+<p><small>For FM-1s running AUXO. or SLOOP 2.8. Named songs need AUXO. 1.3: <a href="install.html">install it</a>. GPL-3.0, <a href="auxo-fm1-source.zip">download the source</a>.</small></p>
+<script type="module">
+import { crc32 } from './stems-worker.js';
+const $ = id => document.getElementById(id), go = $('go'), again = $('again');
+const say = (t, html) => { if (html) $('say').innerHTML = t; else $('say').textContent = t; };
+const bar = f => { $('bar').hidden = f == null; if (f != null) { $('bar').firstChild.style.width = f * 100 + '%'; $('bar').setAttribute('aria-valuenow', Math.round(f * 100)); } };
+class Stop extends Error {}
+
+/* ---- the FM-1 over USB: BK_LIST and BK_GET (EDITOR_PROTOCOL.md), which only read */
+let access = null;
+const ID = [125, 70, 76], PORT = /fm-?1|felucca|sloop|clipper|composite|sinco|usb-midi/i;
+function request(port, cmd, args, ms = 1500, ok = () => true) {
+  return new Promise((res, rej) => {
+    const end = () => { clearTimeout(t); port.input.removeEventListener('midimessage', on); };
+    const on = ({ data: d }) => { if (d[0] === 0xF0 && d[1] === ID[0] && d[2] === ID[1] && d[3] === ID[2] && d[4] === cmd) { const p = d.slice(5, -1); if (ok(p)) { end(); res(p); } } };
+    const t = setTimeout(() => { end(); rej(new Error('timeout')); }, ms);
+    port.input.addEventListener('midimessage', on);
+    try { port.output.send([0xF0, ...ID, cmd, ...args, 0xF7]); } catch (e) { end(); rej(e); }
+  });
+}
+async function ask(port, cmd, args, ok) {
+  for (let k = 0; ; k++) try { return await request(port, cmd, args, 1500, ok); }
+  catch (e) { if (k === 3 || port.input.state === 'disconnected') throw new Stop('The FM-1 stopped answering. Check the cable, close the editor if it\'s open, then try again.'); }
+}
+const u35 = v => [0, 7, 14, 21, 28].map(s => Math.floor(v / 2 ** s) & 127);
+const num = (p, i) => p[i] + p[i + 1] * 128 + p[i + 2] * 16384 + p[i + 3] * 2097152 + p[i + 4] * 268435456;
+async function get(port, id, off, len) {               /* null: the FM-1 has no such object */
+  const out = new Uint8Array(len);
+  for (let o = 0; o < len;) {
+    const n = Math.min(256, len - o), at = off + o;
+    const p = await ask(port, 35, [id, ...u35(at), n & 127, n >> 7], q => q[0] === id && (q[1] || num(q, 2) === at));
+    if (p[1]) return null;
+    let w = 0;
+    for (let i = 9; i < p.length && w < n; i += 8) for (let k = 0; k < 7 && i + 1 + k < p.length && w < n; k++) out[o + w++] = p[i + 1 + k] | ((p[i] >> k) & 1) << 7;
+    if (w !== n) throw new Stop('The FM-1 sent a broken answer. Try again.');
+    o += n;
+  }
+  return out;
+}
+async function connect() {
+  if (!navigator.requestMIDIAccess) throw new Stop('This browser can\'t talk to the FM-1. Open this page in Chrome or Edge on a computer.');
+  if (!access) try { access = await navigator.requestMIDIAccess({ sysex: true }); }
+  catch { throw new Stop('MIDI is blocked for this page. Allow it from the icon next to the address, then try again.'); }
+  const outs = [...access.outputs.values()], all = [...access.inputs.values()].filter(i => i.state !== 'disconnected' && PORT.test(i.name || ''));
+  for (const input of all) {
+    const output = outs.find(o => o.name === input.name && o.state !== 'disconnected') || outs.find(o => PORT.test(o.name || ''));
+    if (!output) continue;
+    const port = { input, output };
+    try { await input.open(); await output.open(); } catch { throw new Stop('Something else is using the FM-1. Close the editor or your music app, then try again.'); }
+    for (let k = 0; k < 3; k++) try { return { port, list: await request(port, 34, [], 1200) }; } catch { /* the first one can get lost */ }
+  }
+  throw new Stop(all.length ? 'The FM-1 is there but isn\'t answering. Turn it off and on, then try again.' : 'No FM-1 found. Plug it straight into this computer with a USB data cable, turn it on, then try again.');
+}
+
+const eq = (a, b) => { if (a.length !== b.length) return false; for (let i = 8; i < a.length - 4; i++) if (a[i] !== b[i] && (i < 72 || i >= 76)) return false; return true; };
+const SECTOR = 4096;
+async function readAll() {
+  say('Looking for the FM-1…'); bar(0);
+  const { port, list } = await connect();
+  if (list[0]) throw new Stop('The FM-1 couldn\'t read its memory. Turn it off and on, then try again.');
+  const obj = {};
+  for (let i = 0; i < list[1]; i++) obj[list[2 + i * 11]] = { len: num(list, 3 + i * 11), crc: num(list, 8 + i * 11) };
+  const whole = async (id, what) => {
+    if (!obj[id] || !obj[id].len) return null;
+    say(`Reading ${what}…`);
+    for (let k = 0; k < 2; k++) { const b = await get(port, id, 0, obj[id].len); if (b && crc32(b) === obj[id].crc) return b; }
+    throw new Stop(`Couldn't read ${what} properly. Try again.`);
+  };
+  const now = await whole(0, 'the open song');
+  const songs = [], add = (name, bytes) => { if (!songs.some(s => eq(s.bytes, bytes))) songs.push({ name, bytes }); };
+  const named = []; let bad = 0;
+  for (let k = 0; k < 20; k++) {
+    say('Reading your named songs…'); bar(.02 + .4 * k / 20);
+    const h = await get(port, 64 + k, 0, 32);
+    if (!h) break;                                     /* before 1.3 */
+    const v = new DataView(h.buffer), len = v.getUint32(8, true);
+    if (v.getUint32(0, true) !== 0x31474E53 || crc32(h.subarray(0, 28)) !== v.getUint32(28, true) || len > SECTOR - 256) continue;
+    const name = String.fromCharCode(...h.subarray(16, 28)).split('\0')[0].trim() || 'SONG';
+    say(`Reading ${name}…`);
+    let b = null;
+    for (let t = 0; t < 2 && !b; t++) { const g = await get(port, 64 + k, 256, len); if (g && crc32(g) === v.getUint32(12, true)) b = g; }
+    if (b) named.push({ name, bytes: b, seq: v.getUint32(4, true) }); else bad++;
+  }
+  named.sort((a, b) => b.seq - a.seq).forEach(s => add(s.name, s.bytes));
+  for (let k = 0; k < 4; k++) { bar(.44 + k * .02); const b = await whole(2 + k, `section ${'ABCD'[k]}`); if (b) add(`Section ${'ABCD'[k]}`, b); }
+  if (now) add('Open Song', now);
+  const data = { samples: [], bank: null, kits: null };
+  for (let k = 0; k < 4; k++) { bar(.52 + k * .11); data.samples.push(await whole(32 + k, `your samples (${k + 1} of 4)`)); }
+  data.bank = await whole(8, 'your FM6 patches'); data.kits = await whole(9, 'your drum kits');
+  bar(1);
+  return { songs, data, bad };
+}
+
+/* ---- the engine, on a few threads */
+let pool = null;
+async function engines() {
+  if (pool) return pool;
+  const r = await fetch('stems.wasm');
+  if (!r.ok) throw new Stop('The sound engine didn\'t load. Reload the page and try again.');
+  const wasm = await r.arrayBuffer(), n = Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 2) - 1));
+  const p = { free: [], wait: [], seq: 0 };
+  p.run = async job => {
+    const w = p.free.pop() || await new Promise(res => p.wait.push(res));
+    try {
+      return await new Promise((res, rej) => {
+        w.onmessage = ({ data }) => data.error ? rej(new Error(data.error)) : res(data.result);
+        w.onerror = e => rej(new Error(e.message || 'the sound engine stopped'));
+        w.postMessage({ id: ++p.seq, ...job });
+      });
+    } finally { const q = p.wait.shift(); q ? q(w) : p.free.push(w); }
+  };
+  const ws = Array.from({ length: n }, () => new Worker('stems-worker.js', { type: 'module' }));
+  await Promise.all(ws.map(w => new Promise((res, rej) => { w.onmessage = ({ data }) => data.error ? rej(new Error(data.error)) : res(); w.onerror = () => rej(new Stop('The sound engine didn\'t start. Reload the page and try again.')); w.postMessage({ wasm }); })));
+  p.free = ws;
+  return pool = p;
+}
+
+/* ---- MIDI: 480 ticks a beat, the second pass of the loop */
+const PPQ = 480;
+function notes(ev, ch, frames, bpm) {
+  const tick = s => Math.round(s * bpm * PPQ / (60 * 44100)), end = tick(frames), on = new Map(), out = [];
+  const snap = t => { const g = Math.round(t / 120) * 120; return Math.abs(g - t) <= 6 ? g : t; };
+  for (let i = 0; i < ev.length; i += 2) {
+    const pos = ev[i], c = ev[i + 1] >> 16, n = ev[i + 1] >> 8 & 127, v = ev[i + 1] & 127;
+    if (c !== ch || pos >= 2 * frames) continue;
+    const t = pos - frames;
+    if (on.has(n)) { const a = on.get(n); on.delete(n); if (a.t >= 0) out.push({ n, v: a.v, a: a.t, b: Math.max(a.t + 1, Math.min(end, snap(tick(t)))) }); }
+    if (v) on.set(n, { t: t < 0 ? (t > -64 ? 0 : -1) : snap(tick(t)), v });
+  }
+  for (const [n, a] of on) if (a.t >= 0) out.push({ n, v: a.v, a: a.t, b: end });
+  return out.filter(o => o.a < end).sort((x, y) => x.a - y.a);
+}
+const vlq = v => { const b = [v & 127]; while (v >>= 7) b.unshift(v & 127 | 128); return b; };
+const text = s => [...s].map(c => c.charCodeAt(0) & 127);
+const chunk = b => [77, 84, 114, 107, b.length >>> 24, b.length >> 16 & 255, b.length >> 8 & 255, b.length & 255, ...b];
+function midi(name, bpm, end, tracks) {
+  const us = Math.round(6e7 / bpm);
+  const parts = [chunk([0, 255, 3, name.length, ...text(name), 0, 255, 81, 3, us >> 16 & 255, us >> 8 & 255, us & 255, 0, 255, 88, 4, 4, 2, 24, 8, ...vlq(end), 255, 47, 0])];
+  for (const t of tracks) {
+    const e = [], b = [0, 255, 3, t.name.length, ...text(t.name)];
+    for (const o of t.notes) e.push([o.a, 1, 0x90 | t.ch, o.n, o.v], [o.b, 0, 0x80 | t.ch, o.n, 0]);
+    e.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+    let at = 0;
+    for (const [t0, , ...m] of e) { for (const c of vlq(t0 - at)) b.push(c); b.push(...m); at = t0; }
+    for (const c of vlq(end - at)) b.push(c);
+    b.push(255, 47, 0); parts.push(chunk(b));
+  }
+  return Uint8Array.from([77, 84, 104, 100, 0, 0, 0, 6, 0, 1, 0, parts.length, PPQ >> 8, PPQ & 255, ...parts.flat()]);
+}
+
+/* ---- the zip: stored, a list of blobs, so a lot of songs still fit */
+class Zip {
+  constructor() { this.parts = []; this.dir = []; this.at = 0; const d = new Date(); this.t = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1; this.d = (d.getFullYear() - 1980) << 9 | (d.getMonth() + 1) << 5 | d.getDate(); }
+  add(name, bytes, crc = crc32(bytes)) {
+    if (this.at + bytes.length > 4.2e9) throw new Stop('That\'s more than fits in one zip (4 GB).');
+    const n = new TextEncoder().encode(name), h = new DataView(new ArrayBuffer(30)), c = new DataView(new ArrayBuffer(46));
+    const f = (v, o) => { v.setUint16(o, 20, true); v.setUint16(o + 2, 0x800, true); v.setUint16(o + 6, this.t, true); v.setUint16(o + 8, this.d, true); v.setUint32(o + 10, crc, true); v.setUint32(o + 14, bytes.length, true); v.setUint32(o + 18, bytes.length, true); v.setUint16(o + 22, n.length, true); };
+    h.setUint32(0, 0x04034b50, true); f(h, 4);
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); f(c, 6); c.setUint32(42, this.at, true);
+    this.parts.push(h.buffer, n, new Blob([bytes])); this.dir.push(c.buffer, n); this.at += 30 + n.length + bytes.length;
+  }
+  blob() {
+    const e = new DataView(new ArrayBuffer(22)), n = this.dir.length / 2, size = this.dir.reduce((a, b) => a + b.byteLength, 0);
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, n, true); e.setUint16(10, n, true); e.setUint32(12, size, true); e.setUint32(16, this.at, true);
+    return new Blob([...this.parts, ...this.dir, e.buffer], { type: 'application/zip' });
+  }
+}
+
+const nice = s => s.replace(/[^\w .+-]+/g, ' ').replace(/\s+/g, ' ').replace(/^[ .]+|[ .]+$/g, '') || 'Song';
+const PARTS = [['Kick', 0x3], ['Snare', 0x104], ['Clap', 0x8], ['Hats', 0x70], ['Rim', 0x80], ['Toms', 0x600], ['Cymbals', 0x1800], ['Shaker', 0x2000], ['Conga', 0x4000], ['Cowbell', 0x8000]];
+
+async function song(p, s, data, zip, used, tick) {
+  const inf = await p.run({ info: true, song: s.bytes, data });
+  if (!inf) return 'couldn\'t be read';
+  if (!inf.steps.some(n => n)) return 'empty, skipped';
+  const base = `${nice(s.name)} - ${inf.bpm} BPM`; let dir = base;
+  for (let k = 2; used.has(dir.toLowerCase()); k++) dir = `${base} (${k})`;
+  used.add(dir.toLowerCase());
+  const mix = await p.run({ song: s.bytes, data, units: 15, lanes: 0xFFFF, tex: true });
+  /* every track muted: the mix is silent, the stems still come */
+  if (mix.wav) zip.add(`${dir}/Full Mix.wav`, mix.wav, mix.crc);
+  const gain = mix.gain || 0.15, jobs = [], tracks = [];
+  for (let k = 0; k < 4; k++) if (inf.steps[k]) {
+    const name = (k < 3 ? `Track ${k + 1} - ${nice(inf.names[k])}` : 'Drums') + (inf.muted[k] ? ' (muted)' : '');
+    jobs.push({ k, name, units: 1 << k, lanes: 0xFFFF });
+    if (k === 3) { const on = PARTS.filter(([, m]) => inf.lanes & m); if (on.length > 1) for (const [n, m] of on) jobs.push({ name: `Drums - ${n}`, units: 8, lanes: m }); }
+  }
+  if (inf.texture) jobs.push({ name: 'Texture', units: 0, lanes: 0xFFFF, tex: true });
+  let done = 1, stems = 0; tick(done / (jobs.length + 1));
+  const got = await Promise.all(jobs.map(async j => { const r = await p.run({ song: s.bytes, data, units: j.units, lanes: j.lanes, tex: j.tex, gain }); tick(++done / (jobs.length + 1)); return r; }));
+  const end = inf.sixteenths * PPQ / 4;
+  got.forEach((r, i) => {
+    const j = jobs[i];
+    if (r.wav) { zip.add(`${dir}/${j.name}.wav`, r.wav, r.crc); stems++; }
+    if (j.k == null) return;
+    const ch = j.k === 3 ? 9 : j.k, t = { name: j.name, ch, notes: notes(r.events, ch, r.frames, inf.bpm) };
+    if (t.notes.length) { tracks.push(t); zip.add(`${dir}/MIDI/${j.name}.mid`, midi(j.name, inf.bpm, end, [t])); }
+  });
+  if (tracks.length) zip.add(`${dir}/MIDI/All Tracks.mid`, midi(nice(s.name), inf.bpm, end, tracks));
+  return { stems, midi: tracks.length, bpm: inf.bpm, bars: inf.sixteenths / 16 };
+}
+
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+let url = null;
+go.onclick = async () => {
+  go.disabled = true; again.hidden = true;
+  const tb = $('list').tBodies[0]; tb.textContent = ''; $('list').hidden = true;
+  try {
+    const { songs, data, bad } = await readAll();
+    if (!songs.length) throw new Stop('There are no songs on this FM-1 yet.');
+    say('Starting the sound engine…'); bar(0);
+    const p = await engines(), zip = new Zip(), used = new Set(); let made = 0, broke = bad;
+    const rows = songs.map(s => { const r = tb.insertRow(); r.insertCell().textContent = s.name; r.insertCell().textContent = 'waiting'; return r.cells[1]; });
+    $('list').hidden = false;
+    for (let i = 0; i < songs.length; i++) {
+      say(`Making stems for ${songs[i].name} (${i + 1} of ${songs.length})…`); rows[i].textContent = 'working…';
+      try {
+        const r = await song(p, songs[i], data, zip, used, f => bar((i + f) / songs.length));
+        if (typeof r === 'string') { rows[i].textContent = r; if (r.startsWith('could')) broke++; }
+        else { made++; rows[i].textContent = `${r.bpm} BPM, ${plural(r.bars, 'bar')}, ${plural(r.stems, 'stem')}, ${plural(r.midi, 'MIDI track')}`; }
+      } catch (e) { if (e instanceof Stop) throw e; console.error(e); rows[i].textContent = 'didn\'t work'; broke++; }
+      bar((i + 1) / songs.length);
+    }
+    if (!made) throw new Stop('None of the songs on this FM-1 have any notes in them yet.');
+    if (url) URL.revokeObjectURL(url);
+    const b = zip.blob(); url = URL.createObjectURL(b);
+    again.href = url; again.download = 'FM-1 Songs.zip'; again.hidden = false; again.click();
+    say(`Done. ${plural(made, 'song')} in the zip, ${Math.max(1, Math.round(b.size / 1e6))} MB. Look in your downloads.` + (broke ? ` ${plural(broke, 'song')} couldn't be read.` : ''));
+  } catch (e) {
+    if (!(e instanceof Stop)) console.error(e);
+    say(e instanceof Stop ? e.message : 'Something went wrong. Reload the page and try again.');
+  }
+  bar(null); go.disabled = false;
+};
+if (!navigator.requestMIDIAccess) say('This browser can\'t talk to the FM-1. Open this page in Chrome or Edge on a computer.');
+</script>
+</body>
+</html>
